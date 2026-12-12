@@ -1,0 +1,53 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Lifting a Singular Quadratic Root}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Lifting a Singular Quadratic Root},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+A singular root of $x(N-x)$ modulo $p^k$ has either every possible lift or no lift modulo $p^{k+1}$.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+\begin{theorem}
+Let $p$ be prime, $k\ge1$, and $N,x\in\NN$ with $x<p^k$. Put $F(X)=X(N-X)$ and evaluate it in $\ZZ$. Suppose $p^k\mid F(x)$ and $p\mid N-2x$. Then the number of digits $0\le t<p$ for which $p^{k+1}\mid F(x+tp^k)$ is
+\[
+ \begin{cases}
+ p,&p^{k+1}\mid F(x),\\
+ 0,&p^{k+1}\nmid F(x).
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+The difference between the lifted and original values is
+\[
+ F(x+tp^k)-F(x)=tp^k(N-2x-tp^k).
+\]
+The factor in parentheses is divisible by $p$, using $p\mid N-2x$ and $k\ge1$. So the difference is divisible by $p^{k+1}$ independently of $t$. The divisibility test therefore has the same truth value for every digit. In Lean the products and differences are integers, and the injection from natural numbers to integers preserves the cardinality of the candidate digit set \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.AlpogeProbeLiftSingularFan} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to quietsmile \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{AlpogeProbeLiftSingularFan.lean}. Originating commit \texttt{8aeff2a4674b}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeLiftSingularFan/lean/Conjectures/Goldbach/AlpogeProbeLiftSingularFan.lean#L8}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-lift-singular-fan}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c5bf68d44acf9224162f8c28c2e36f3760828fd3}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Sharper Dimension Bound for Homogeneous Divisibility Reduction}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Sharper Dimension Bound for Homogeneous Divisibility Reduction},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Exact counting of witness coordinates improves the dimension bound in the finite reduction of homogeneous divisibility systems.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+\begin{theorem}
+Consider the homogeneous system on $n>0$ positive integer variables in \cite{original}, with homogeneous linear tests and prescribed gcd divisibility predicates. If group $i$ has $\ell_i$ rows in its gcd, the dimension of every terminal system can be bounded by
+\[
+ 0<d\le n+\sum_i(\ell_i+2).
+\]
+Terminal solutions map to original solutions by an integer linear map. Each original solution has a positive integer multiple in the image of a terminal solution. The ordering, support, and rational closure conditions agree with the original statement.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For a true gcd divisibility test, one coefficient per row expresses the numerator as an integer linear combination. For a false test, the shared certificate uses a common divisor, a quotient, and a strictly positive remainder. The certificate slots accommodate both cases in $\ell_i+2$ coordinates. The construction also handles zero rows and empty lists.
+
+The Lean lemma \path{exact_size} counts the finite type of all certificate slots. The lemma \path{tight_family} supplies that count to the existing dimension-reduction argument. Ordering the positive parameters and restricting to lower-dimensional spaces preserve the upper bound. The multiplier and quotient statements of the parent proof also carry over \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{TighterHomogeneousDivisibilityReduction} \cite{lean}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{Tighter.lean}. Parent proof commit \texttt{a3520bda0835}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TighterHomogeneousDivisibilityReduction/lean/Tighter.lean#L137}{Source}.
+\bibitem{original} \emph{Finite Reduction of Homogeneous Divisibility Systems}. Companion proof note. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HomogeneousDivisibilityReduction/proof.en.pdf}{Source}.
+\end{thebibliography}
+\end{document}

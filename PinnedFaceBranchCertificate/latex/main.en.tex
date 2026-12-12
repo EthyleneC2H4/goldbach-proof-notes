@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Branch Certificate for a Pinned Face}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Branch Certificate for a Pinned Face},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Congruences reduce the pinned-phase problem for nineteen runners to a finite grid. Small-period branching and large-period bisection certify the search.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $v_1,\ldots,v_{19}$ be positive integer speeds. Require each phase to lie in $(1/20,19/20)$ or to equal a specified endpoint $e_i/20$, where $e_i\in\{1,19\}$. At most nine coordinates are open. Let $g$ be the gcd of the pinned speeds.
+
+\begin{theorem}
+At most one $0\le c<20$ satisfies $c(v_i/g)\equiv e_i\pmod{20}$ on all pinned coordinates. A positive face time exists exactly when some such $c$ and $0\le j<g$ give $(c+20j)/(20g)$ satisfying the open coordinates. For compatible $c$, the search finds a point or certifies emptiness. With $r$ unchecked coordinates it uses at most
+\[
+ \prod_{i=0}^{r-1}\left\lfloor\frac{10(i+1)}{9-i}\right\rfloor
+\]
+leaves.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The pinned equalities make every $20v_i t$ integral, hence $20gt$ is integral by B\'ezout's identity. The reduced speeds have gcd one, giving uniqueness of $c$ modulo $20$. Reducing $j$ modulo $g$ preserves the phases, and compatibility gives $c\ne0$ and a positive grid time.
+
+Write $j=j_0+Lk$ with $L\mid g$ and $0\le k<g/L$. If a coordinate has period $d_i=g/\gcd(g,Lv_i)\le\lfloor10r/(10-r)\rfloor$, branch on $k\bmod d_i$, discard bad classes, and remove the coordinate on the other branches. If all periods exceed the threshold, the sum of closed bad-arc counts is strictly below the interval length. Additivity of the floor-sum counts preserves the strict inequality on at least one half at each bisection until a point is found. With no unchecked coordinates, one point suffices. Induction on $r$ proves correctness and the leaf bound \cite{lean,largeperiod}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.LonelyRunner.PinnedFaceBranchCertificate} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The platform publication uses the archived proof \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{PinnedFaceBranchCertificate.lean}. Originating commit \texttt{84b948fcc6bc}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/PinnedFaceBranchCertificate/lean/Conjectures/LonelyRunner/PinnedFaceBranchCertificate.lean#L1089}{Source}.
+\bibitem{largeperiod} yuukiyuri-code. Lean source for the large-period bisection certificate. The archive adapts auxiliary lemmas under Apache 2.0. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c17d9a413b4b59ad0eb52eae98843a8b181da68a}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-pinned-face-branch-certificate}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/86432d5b7057ce23683fa112d8c9314f71b8c4e9}{Source}.
+\end{thebibliography}
+\end{document}

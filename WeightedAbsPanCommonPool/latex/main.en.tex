@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Weighted Pan Remainder Bound with a Common Main Term}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Weighted Pan Remainder Bound with a Common Main Term},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+For moduli supported on the sieve primes, the switched prime triples have a common coprime population. This gives a weighted remainder estimate with the same population in every main term.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $\alpha=251/1000$, and let $T(X)$ be the ordered prime triples $(a,b,c)$ with $a,b,c>X^\alpha$ and $4abc+1\le X$. Let $A_d(X)$ count those with $4abc+1\equiv53\pmod{240}$ and $d\mid4abc+1$.
+
+\begin{theorem}
+There are $b,C>0$ such that for all sufficiently large $X$ the following holds. Let $z\le X^\alpha$, and let
+\[
+ S\subseteq\{1\le d\le\sqrt X/(\log X)^b:(d,240)=1\}.
+\]
+If each $d\in S$ divides the archived sieve-prime product $P_{240}(z)$ and $|w(d)|\le1$, then
+\[
+ \sum_{d\in S}|w(d)|\left|A_d(X)-\frac{|T(X)|}{16\varphi(d)}\right|
+ \le \frac{CX}{(\log X)^3}.
+\]
+\end{theorem}
+
+\begin{proof}
+For large $X$, each prime factor of a triple exceeds both $60$ and $z$. It is therefore coprime to $60$ and to every $d$ supported on the sieve-prime product. For these moduli, the coprime population in the switched count is the entire set $T(X)$. Also $(d,240)=1$ gives
+$\varphi(60d)=\varphi(60)\varphi(d)=16\varphi(d)$.
+
+Substitute this main term into the Pan estimate of \cite{pan}. Restricting the sum of absolute deviations to $S$ and multiplying by weights of absolute value at most one can only decrease it. Lean checks the support condition and the two finite-sum comparisons \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.HeathBrownArtin.weightedAbsPan_commonPool} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{CommonMassPan.lean}. Originating commit \texttt{f9e90b7c250b}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedAbsPanCommonPool/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/CommonMassPan.lean#L38}{Source}.
+\bibitem{pan} \emph{A Pan Remainder Bound for the Switched Prime-Triple Count}. Companion proof note. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SwitchedTriplePanEstimate/proof.en.pdf}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{Source}.
+\end{thebibliography}
+\end{document}

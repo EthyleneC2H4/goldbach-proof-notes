@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{An Additive Energy Bound for Goldbach Prime Pairs}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={An Additive Energy Bound for Goldbach Prime Pairs},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+A uniform sieve for four prime shifts bounds the additive energy of the Goldbach prime-pair set on sufficiently large even scales.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $S_N=\{1\le x\le N-1:x,\ N-x\text{ are prime}\}$ and set
+\[
+ r_N(t)=|\{x\in S_N:x\le t,\ t-x\in S_N\}|,\qquad
+ E(N)=\sum_{t=0}^{2N}r_N(t)^2 .
+\]
+
+\begin{theorem}
+There is $N_0$ such that for every even integer $N\ge N_0$,
+$E(N)(\log N)^7\le N^3$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For $t\notin\{0,N,2N\}$, a counted $x$ has four prime values $x,N-x,t-x,N-t+x$. For sufficiently large primes avoiding $Nt|t-N|(2N-t)$, these forms forbid four distinct residue classes. After removing the cases in which one of the four values is a small prime, construct orthogonal sieve weights by the Chinese remainder theorem. A logarithmic first-moment bound truncates the product, and a bound for the prime divisors of the discriminant controls the loss. This yields
+\[
+ r_N(t)(\log N)^4\le C N(\log\log N)^8
+\]
+uniformly in $t$, with the at most $4z$ small-prime exceptions included.
+
+For the three exceptional sums, use $r_N(t)\le N$. The nonexceptional energy is at most $C'N^3(\log\log N)^{16}/(\log N)^8$ and the other contribution is at most $3N^2$. Each is bounded by $N^3/(2(\log N)^7)$ for sufficiently large $N$. The Lean lemmas \path{energy_finite} and \path{PairSieve.estimate} give the finite bound and the eventual threshold \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.AlpogeProbePairAdditiveEnergy} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to gfhdhytghd \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{AlpogeProbePairAdditiveEnergy.lean}. Originating commit \texttt{adfa9d667489}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbePairAdditiveEnergy/lean/Conjectures/Goldbach/AlpogeProbePairAdditiveEnergy.lean#L133}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-pair-additive-energy}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8c9eb62ef7117768b51178c93cf458edf041b69d}{Source}.
+\end{thebibliography}
+\end{document}

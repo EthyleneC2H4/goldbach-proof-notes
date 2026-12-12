@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Common-Unit Coefficient Bound from Short Relations}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Common-Unit Coefficient Bound from Short Relations},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Nine short sparse relations constrain eleven residues to the reduction of a rank-two integer lattice. A short lattice vector handles large primes, and averaging centered representatives handles smaller primes.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+\begin{theorem}
+Let $p\ge10^{12}$ be prime and $u\in(\ZZ/p\ZZ)^{11}$ have all coordinates nonzero. Suppose there are nine integer rows $h_i$ that are linearly independent modulo $p$ and satisfy $h_i\cdot u=0$. Each row has at most three nonzero entries of absolute value at most $19$. Then there are $U\ne0$ and nonzero integers $a_j$ with
+\[
+ u_j=a_jU\pmod p,\qquad
+ \left(\sum_j |a_j|\right)^2\le575029477442178\,p.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Set $C=52275407040198$. For $p\le C$, average the sum of the absolute values of the centered representatives of $\lambda u$ over $\lambda\ne0$. Every coordinate runs through the nonzero residues, so some sum is at most $11(p+1)/4$. Its square is at most $11Cp$ for $11\le p\le C$. Take $U=\lambda^{-1}$.
+
+For $p>C$, the integer kernel of the nine rows is a rank-two lattice whose reduction spans the kernel modulo $p$. The preimage of the line through $u$ is an index-$p$ sublattice. The Gram determinant estimate bounds the squared area of a basis of the kernel lattice by $(3\cdot19^2)^9$. Passage to the sublattice multiplies squared area by $p^2$.
+
+Choose a pair of the prescribed positive area with the first vector $a$ as short as possible. Subtract a nearest integer multiple of $a$ from the second vector to obtain $3\|a\|_2^4\le4p^2(3\cdot19^2)^9$. Thus $\|a\|_2^2\le Cp<p^2$, which excludes zero reduction modulo $p$. The vector reduces to a nonzero multiple of $u$. Invert that multiplier to get $U$, and use $\|a\|_1^2\le11\|a\|_2^2$ with $11C=575029477442178$ \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.LonelyRunner.ShortRelationCommonUnitCoefficientBound} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to sputnikl957 \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{ShortRelationCommonUnitCoefficientBound.lean}. Originating commit \texttt{e298baba0886}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationCommonUnitCoefficientBound/lean/Conjectures/LonelyRunner/ShortRelationCommonUnitCoefficientBound.lean#L638}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-short-relation-common-unit-coefficient-bound}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/14d9b259cd94796f988f76bd0b770635741524b2}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{The Arithmetic Main Term for Chen's First Singleton Band}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Arithmetic Main Term for Chen's First Singleton Band},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The normalized prime sum for the first singleton band converges to an upper-sieve integral. A certified rational upper sum gives the constant $3.31733$.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Set $a=.090$, $b=.152$, and $\vartheta=.499$. Write $V_N$ for the sieve Euler product at cutoff $N^a$ and $H_N$ for the Chen scale \path{ChenCore.mainScale N 1}. Let $F$ be the archived upper-sieve function and $u_F$ its integral normalization. Put $\operatorname{li}_2(N)=\int_2^N dt/\log t$ and
+\[
+ M_0(N)=\tfrac12\operatorname{li}_2(N)V_N
+ \!\!\!\sum_{\substack{N^a\le r<N^b\\r\ \mathrm{prime},\ r\nmid N}}
+ \frac{F((\vartheta-\log r/\log N)/a)}{r-1}.
+\]
+
+\begin{theorem}
+Along the even integers tending to infinity, $M_0(N)/H_N$ converges to
+\[
+ I_0=2\int_a^b\frac{u_F((\vartheta-t)/a)}{t(\vartheta-t)}\,dt.
+\]
+Then $I_0<3.31733$, and $M_0(N)<3.31733H_N$ for all sufficiently large even $N$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Use the logarithmic variable $t=\log r/\log N$ in the upstream weighted prime-band theorem. Combining its limit with the normalized limits of the sieve Euler product and $\operatorname{li}_2$ gives the kernel and the factor $2$, which includes the singleton weight $1/2$.
+
+Divide $[a,b]$ into $24$ intervals. On each, bound the sieve function by its certified mesh envelope and bound the reciprocal kernel by a secant. The rational areas sum to less than $3.31733$. With $H_N>0$, convergence and the strict gap imply the claimed eventual main-term bound \cite{chen,lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ChenComplementResearch.FirstSingle.arithmeticMain_eventually_lt} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{FirstSingleQuadrature.lean}. Originating commit \texttt{67ac9e71e5d3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FirstSingletonArithmeticMain/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/FirstSingleQuadrature.lean#L138}{Source}.
+\bibitem{chen} Z. Guo, N. Z. Li, Z. Luo, Z. Shen, and Z. Yan. \emph{An explicit threshold for $(1+1.70)$ in Goldbach's problem and a bound for all even integers}. arXiv:2612.04463 (2026). \href{https://arxiv.org/abs/2612.04463}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{Source}.
+\end{thebibliography}
+\end{document}

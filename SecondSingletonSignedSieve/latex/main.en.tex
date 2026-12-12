@@ -1,0 +1,53 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Rosser Upper-Sieve Bound with a Signed Remainder}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Rosser Upper-Sieve Bound with a Signed Remainder},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The composition of a pre-sieve and the Rosser--Iwaniec upper sieve preserves the signs in the double remainder sum. Its absolute value is bounded by the corresponding sum of absolute deviations.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $Q,P'$ be disjoint finite prime sets and $a_n\ge0$ a finitely supported weight. Let $X\ge0$ be the scale and $g$ the sieve density. Put $A_m=\sum_{m\mid n}a_n$ and let $g_m$ be the product of the prime-factor densities of $m$. Let $1<z\le D$ and $s=\log D/\log z$. Assume $V(g,Q)\ge0$, all primes in $P'$ are below $z$, and their densities lie in $[0,1]$ and satisfy the all-levels Mertens condition with $0<\varepsilon\le1/74$. Write $V(g,Q\cup P')$ for the sieve Euler product and $U_\varepsilon(s)$ for the explicit upper-sieve function in Lean.
+
+\begin{theorem}
+Under these hypotheses the sifted mass satisfies
+\[
+ S(a,Q\cup P')\le U_\varepsilon(s)X V(g,Q\cup P')+R_\pm,
+\]
+where $m(S,T)=\prod_{p\in S\cup T}p$ and
+\[
+ R_\pm=\sum_{S\subseteq Q}
+       \sum_{\substack{T\subseteq P'\\D^+(D,T)}}
+       (-1)^{|S|+|T|}\bigl(A_{m(S,T)}-g_{m(S,T)}X\bigr).
+\]
+The absolute value of $R_\pm$ is bounded by the sum of the absolute deviations over the same indices.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Expand the pre-sieve by inclusion--exclusion and apply the pointwise Rosser upper bound to the remaining primes. Disjointness makes $m(S,T)$ squarefree, and the two signs combine as $(-1)^{|S|+|T|}$. Split each divisor mass into $g_mX$ and its deviation. Multiplicativity separates the main term, to which the explicit upper-sieve estimate applies. The signed deviations remain in the displayed sum. The triangle inequality gives the comparison with absolute remainders. The Lean file also checks the empty and singleton cases, including $D^+(D,\{p\})$ if and only if $p^3<D$ \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ChenComplementResearch.SecondSingle.upper_explicit_with_X_signed} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{SecondSingleSigned.lean}. Originating commit \texttt{67ac9e71e5d3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SecondSingletonSignedSieve/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/SecondSingleSigned.lean#L171}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{Source}.
+\end{thebibliography}
+\end{document}

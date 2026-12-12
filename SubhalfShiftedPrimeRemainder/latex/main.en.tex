@@ -1,0 +1,49 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Shifted-Prime Remainder Below the Half Level}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Shifted-Prime Remainder Below the Half Level},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Prime distribution in reduced residue classes gives an average error bound for divisibility counts of $N-p$ below any fixed level less than one half.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $P_N=\{p<N:p\text{ is prime},\ p\nmid N\}$ and $A_d(N)=|\{p\in P_N:d\mid N-p\}|$.
+
+\begin{theorem}
+Fix $0<\sigma<1/2$ and $A>0$. There are $C>0$ and $N_0$ such that for all $N\ge N_0$, all $S\subseteq\{1\le d\le N^\sigma:(d,N)=1\}$, and all $|w(d)|\le1$,
+\[
+ \sum_{d\in S}|w(d)|\left|A_d(N)-\frac{|P_N|}{\varphi(d)}\right|
+ \le \frac{CN}{(\log N)^A}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Begin with the full prime set up to $N$. The condition $d\mid N-p$ is equivalent to $p\equiv N\pmod d$, a reduced residue class when $(d,N)=1$. The upstream estimate \path{PrimeBV.max_prime_bv_weighted} controls the progression count around $\operatorname{li}_2(N)/\varphi(d)$. The prime number theorem error and a bound on the reciprocal-totient sum replace the logarithmic integral by the actual full prime count.
+
+Deleting the prime divisors of $N$ changes both the counts and their centers by amounts bounded in terms of the divisor count of $N$. Sum these changes over $d\le N^\sigma$ and apply the power bound for the divisor function to absorb them into $N/(\log N)^A$. Restricting to $S$ and applying the bounded weights preserves the estimate \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ChenComplementResearch.subhalf_shifted_prime_remainder} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{SubhalfRemainder.lean}. Originating commit \texttt{67ac9e71e5d3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SubhalfShiftedPrimeRemainder/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/SubhalfRemainder.lean#L108}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{Source}.
+\end{thebibliography}
+\end{document}

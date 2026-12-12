@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Fixed Base in the Three-Base Primitive Root Bound}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Fixed Base in the Three-Base Primitive Root Bound},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+A quantitative lower bound for the union of the primitive-root primes of three candidate bases yields one fixed base with one third of the lower-bound constant on an unbounded set of scales.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+For $a\in\{2,3,5\}$, let
+\[
+ P_a(X)=\{p\in[2,X]:p\text{ is prime},
+                 \ \operatorname{ord}_{\ZZ/p\ZZ}(a)=p-1\}.
+\]
+The archived proof uses the formalized three-base union bound in \cite{v2}. See \cite{artin} for the primitive-root problem.
+
+\begin{theorem}
+There are $a\in\{2,3,5\}$ and $c>0$ such that for every $B\in\NN$ there is an integer $X\ge\max(3,B)$ with
+\[
+ |P_a(X)|\ge cX/(\log X)^2.
+\]
+\end{theorem}
+
+\begin{proof}
+The upstream result gives the lower bound $KX/(\log X)^2$ for the union for every $X\ge X_0$, with $K>0$. Set $c=K/3$. If each base failed the conclusion, for each $a$ there would be a threshold $B_a$ beyond which $|P_a(X)|<cX/(\log X)^2$. Choose $X\ge\max(3,X_0,B_2,B_3,B_5)$. Then
+\[
+ \begin{aligned}
+ KX/(\log X)^2&\le |P_2(X)\cup P_3(X)\cup P_5(X)|\\
+ &\le\sum_{a\in\{2,3,5\}}|P_a(X)|<3cX/(\log X)^2,
+ \end{aligned}
+\]
+contradicting $3c=K$. Lean proves the reduction from an unbounded sequence of union bounds and then supplies those bounds from the upstream theorem. The existential quantifier on $a$ precedes the choice of scale \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.HeathBrownArtinFixedBaseLimsup} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to gfhdhytghd \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{HeathBrownArtinFixedBaseLimsup.lean}. Originating commit \texttt{395b7ba376ea}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeathBrownArtinFixedBaseLimsup/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup.lean#L77}{Source}.
+\bibitem{v2} gfhdhytghd. Upstream Lean formalization of the quantitative three-base union bound. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ee556a1fb181d53f86fc05c7c9b04e07a79c3271}{Source}.
+\bibitem{artin} D. R. Heath-Brown. \emph{Artin's conjecture for primitive roots}. Quart. J. Math. 37 (1986), 27--38. \href{https://doi.org/10.1093/qmath/37.1.27}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/cafcb575bf3b60dc26f013841b6a3de2c7675ec9}{Source}.
+\end{thebibliography}
+\end{document}

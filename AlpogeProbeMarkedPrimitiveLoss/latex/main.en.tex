@@ -1,0 +1,48 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{The Radical Under Common Scaling}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Radical Under Common Scaling},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The radical of the product of three commonly scaled terms changes by a factor determined by the overlap in prime support.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+For a positive integer $n$, let $R(n)=\prod_{p\mid n}p$, where the product runs over distinct prime divisors. In particular $R(1)=1$.
+
+\begin{theorem}
+For positive integers $a,b,d$, put $M=ab(a+b)$. Then
+\[
+ R\big((da)(db)(d(a+b))\big)R(\gcd(d,M))=R(d)R(M).
+\]
+\end{theorem}
+
+\begin{proof}
+The scaled product is $d^3M$, so it has the same prime support as $dM$. Let $A$ and $B$ be the sets of prime divisors of $d$ and $M$. The support of $dM$ is $A\cup B$, and that of $\gcd(d,M)$ is $A\cap B$. The product over the union gives one copy of each prime that occurs, and the product over the intersection supplies the second copy precisely for primes occurring on both sides. Thus the two products have the same prime multiplicities. Lean applies the finite-set product identity for unions and intersections to these supports \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.AlpogeProbeMarkedPrimitiveLoss} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to zhupengshao-star \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{AlpogeProbeMarkedPrimitiveLoss.lean}. Originating commit \texttt{be280c6e1570}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeMarkedPrimitiveLoss/lean/Conjectures/Goldbach/AlpogeProbeMarkedPrimitiveLoss.lean#L4}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-marked-primitive-loss}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/1c313f480de12e5debc62475632c43618df487ae}{Source}.
+\end{thebibliography}
+\end{document}

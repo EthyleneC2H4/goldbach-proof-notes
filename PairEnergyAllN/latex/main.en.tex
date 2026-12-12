@@ -1,0 +1,44 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{An Additive Energy Bound Without a Parity Restriction}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={An Additive Energy Bound Without a Parity Restriction},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The sieve estimate for the additive energy of the Goldbach prime-pair set applies to all sufficiently large natural numbers.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $S_N=\{1\le x\le N-1:x,\ N-x\text{ are prime}\}$. Write $r_N(t)$ for the number of ordered pairs in $S_N^2$ with sum $t$ and put $E(N)=\sum_{0\le t\le2N}r_N(t)^2$.
+
+\begin{theorem}
+There is $N_0\in\NN$ such that $E(N)(\log N)^7\le N^3$ for every natural number $N\ge N_0$.
+\end{theorem}
+
+\begin{proof}
+Apply the four-residue-class sieve away from $t=0,N,2N$ and the direct fiber bound at those three values, as in \cite{original}. The discriminant estimate, sieve weights, truncation, and final growth bounds depend on the size of $N$. The Lean lemma \path{PairSieve.estimate} therefore gives the energy inequality eventually along all natural numbers.
+
+Use \path{Filter.eventually_atTop.mp} to turn this eventual statement into a threshold $N_0$. The archived file checks both the original even-scale statement and the strengthened declaration for all sufficiently large $N$, using the accompanying local sieve modules \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{PairEnergyAllN} \cite{lean}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{AllN.lean}. Parent proof commit \texttt{adfa9d667489}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/PairEnergyAllN/lean/AllN.lean#L14}{Source}.
+\bibitem{original} \emph{An Additive Energy Bound for Goldbach Prime Pairs}. Companion proof note. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbePairAdditiveEnergy/proof.en.pdf}{Source}.
+\end{thebibliography}
+\end{document}

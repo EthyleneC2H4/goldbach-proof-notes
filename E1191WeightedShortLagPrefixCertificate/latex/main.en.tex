@@ -1,0 +1,48 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Weighted Short-Difference Certificate for Erdős \#1191}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Weighted Short-Difference Certificate for Erdős \#1191},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+If a potential can only increase by charging unused short differences, a terminal requirement above the total available budget rules out a Sidon extension of the given prefix.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $U\le X$, with window width $H$, prefix $B$, costs $w(d)\in\NN$, and quotas $q(t)$. Write $D_B$ for the set of positive differences in $B$ and $D=[1,H]\setminus D_B$ for the set of available short differences. The total budget is $\sum_{d\in D}w(d)$.
+
+\begin{theorem}
+Let $\Phi(t,R,k)$ start at zero for the initial window and $k=0$. A skip step at $t+1$ does not increase the potential if $q(t+1)\le k$. A take step with $q(t+1)\le k+1$ increases it by at most $\sum_{a\in R}w(t+1-a)$ when every difference $t+1-b$ for $b\in B$ avoids $D_B$. The window at time $t$ retains points with $t<a+H$. Suppose every terminal state meeting the quota has potential strictly above the budget. Then no $A\subseteq[1,X]$ extends $B$ as its prefix, has distinct positive differences, and meets all quotas.
+\end{theorem}
+
+\begin{proof}
+Scan a hypothetical extension in increasing order. At time $t$, track its current window $R_t$, its number $k_t$ of added points, and the set $D_t$ of differences already charged. Initially $D_U=\varnothing$. A skip step leaves $D_t$ unchanged. Taking $t+1$ introduces differences in $[1,H]$ to the previous window points. The uniqueness of positive differences guarantees that these are pairwise distinct and avoid $D_B$ and $D_t$. Every difference already in $D_t$ had a realizing pair with right endpoint at most $t$.
+
+Induction gives $\Phi(t,R_t,k_t)\le\sum_{d\in D_t}w(d)$. At $X$, inclusion $D_X\subseteq D$ bounds the potential by the budget, contrary to the terminal requirement. Lean makes the two updates, quotas, and terminal requirement explicit \cite{lean}. See \cite{sidon} for background on Sidon sets.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Erdos.E1191WeightedShortLagPrefixCertificate} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The platform publication uses the archived proof \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{E1191WeightedShortLagPrefixCertificate.lean}. Originating commit \texttt{ce225765e812}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/E1191WeightedShortLagPrefixCertificate/lean/Conjectures/Erdos/E1191WeightedShortLagPrefixCertificate.lean#L6}{Source}.
+\bibitem{sidon} K. O'Bryant. \emph{On the Thickness of Infinite Generalized Sidon Sets, II}. arXiv:2607.23795v2 (2026). \href{https://arxiv.org/abs/2607.23795v2}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-erdos-e1191-weighted-short-lag-prefix-certificate}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/3f5a99b61b559e661d4aadf54bf96bbf4de151e9}{Source}.
+\end{thebibliography}
+\end{document}

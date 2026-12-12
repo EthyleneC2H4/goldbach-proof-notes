@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Counting Closed Bad-Arc Hits on a Face Subgrid}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Counting Closed Bad-Arc Hits on a Face Subgrid},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The phases of an integer speed on a face subgrid form a cyclic grid with uniform fibers. This yields a bound for the number and proportion of hits on the closed bad arc.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $g,L$ be positive integers with $L\mid g$, let $v\in\ZZ$, and let $a\in\RR$. Write $\{x\}$ for the fractional part and set
+\[
+ h=g/L,\qquad d=g/\gcd(g,|Lv|),\qquad
+ \phi(k)=\{a+Lvk/g\}\quad(0\le k<h).
+\]
+Let $B$ contain the indices with $\phi(k)\le 1/20$ or $\phi(k)\ge 19/20$.
+
+\begin{theorem}
+We have $d>0$ and $d\mid h$. Every phase $\{a+j/d\}$ with $0\le j<d$ has exactly $h/d$ preimages under $\phi$, and all other phases have empty fibers. Moreover,
+\[
+ |B|\le(h/d)(\lfloor d/10\rfloor+1),
+ \qquad |B|/h\le 1/10+1/d .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $c=\gcd(h,|v|)$. Then $h=cd$ and $v=cu$, with $\gcd(d,|u|)=1$. The phase depends only on $uk\bmod d$. Multiplication by $u$ permutes these residue classes, and each occurs $c$ times as $k$ ranges from $0$ to $h-1$. This includes the constant phase when $d=1$.
+
+Lift the closed bad arc to $[-1/20,1/20]$ in $\RR$. After translation and scaling by $d$, the grid points in the lift give distinct integers in a closed interval of length $d/10$. There are at most $\lfloor d/10\rfloor+1$ such integers. Multiplying by the fiber size gives the count, and division by $h$ gives the proportion \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.LonelyRunner.FaceSubgridClosedBadCount} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to yuukiyuri-code \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{FaceSubgridClosedBadCount.lean}. Originating commit \texttt{799dd9a540f3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FaceSubgridClosedBadCount/lean/Conjectures/LonelyRunner/FaceSubgridClosedBadCount.lean#L137}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-face-subgrid-closed-bad-count}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7dc0e934a2d5a950478b9438e82ea8af04ed2811}{Source}.
+\end{thebibliography}
+\end{document}

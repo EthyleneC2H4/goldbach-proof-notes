@@ -1,0 +1,53 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Chen Witness Counting with Eight-Band Weights}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Chen Witness Counting with Eight-Band Weights},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Subtracting the positive weight on complements with at least three prime factors turns the eight-band weighted sum into a lower bound for the number of distinct prime witnesses.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+For a prime $p\le N$, put $n=N-p$. The weight $W_N(n)$ is nonzero only when $n>1$ is squarefree and all ratios $\log q/\log N$ for prime divisors $q$ lie in $[.090,1)$. The eight bands have endpoints
+\[
+ .090,\ .152,\ .176,\ .196,\ .212,\ .218,\ .234,\ .292,\ 1.
+\]
+The base score is $10$, or $8$ if the first band occurs. The single-factor debits are $(5,6,6,5,5,4,3,0)$ and the pair credits are those of the symmetric table in Lean. The weight is the resulting score divided by $10$. Let $\Omega(n)$ denote the length of the prime-factor list, with multiplicity. Let $V_N$ be the set of primes $p$ with $N=p+rq$, where $q$ is prime, $r=1$ or $r$ is prime, and $r\le q$.
+
+\begin{theorem}
+For every natural number $N$,
+\[
+ \sum_{\substack{p\le N\\p\ \mathrm{prime}}}W_N(N-p)
+ -\!\!\sum_{\substack{p\le N,\ p\ \mathrm{prime}\\\Omega(N-p)\ge3}}
+     \max(W_N(N-p),0)\le |V_N|.
+\]
+\end{theorem}
+
+\begin{proof}
+When $\Omega(n)\ge3$, subtracting the positive part leaves a nonpositive contribution. For $\Omega(n)\le2$, a nonzero contribution requires $n>1$, and its one or two prime factors yield $r,q$ with $r\le q$. Each such contribution is at most one. The base score is at most $10$, the single-factor debits are nonnegative, and any pair credit is bounded by the sum of the two debits. Lean checks all eight single debits and all $8\times8$ pair entries. Summing the pointwise bounds counts each witness $p$ once \cite{chen,lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ChenComplementResearch.EightBand.initial_weight_sum_le_witnesses} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{EightBandWeight.lean}. Originating commit \texttt{67ac9e71e5d3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/EightBandWitnessCount/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/EightBandWeight.lean#L93}{Source}.
+\bibitem{chen} Z. Guo, N. Z. Li, Z. Luo, Z. Shen, and Z. Yan. \emph{An explicit threshold for $(1+1.70)$ in Goldbach's problem and a bound for all even integers}. arXiv:2612.04463 (2026). \href{https://arxiv.org/abs/2612.04463}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{Source}.
+\end{thebibliography}
+\end{document}

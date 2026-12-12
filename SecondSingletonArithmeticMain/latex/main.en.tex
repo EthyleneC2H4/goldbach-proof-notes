@@ -1,0 +1,54 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{The Arithmetic Main Term for Chen's Second Singleton Band}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Arithmetic Main Term for Chen's Second Singleton Band},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Keeping the sieve cutoff at $N^{.090}$ and moving the marking band to $[N^{.152},N^{.176})$ yields a separate integral bound for the second singleton main term.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Set $a=.090$, $\ell=.152$, $b=.176$, and $\vartheta=.559$. Let $V_N$ be the sieve Euler product at cutoff $N^a$ and $H_N$ the Chen scale. Let $F$ and $u_F$ be the archived upper-sieve function and its integral normalization. Define
+\[
+ M_1(N)=\tfrac35\operatorname{li}_2(N)V_N
+ \!\!\!\sum_{\substack{N^\ell\le r<N^b\\r\ \mathrm{prime},\ r\nmid N}}
+    \frac{F((\vartheta-\log r/\log N)/a)}{r-1}.
+\]
+
+\begin{theorem}
+Along the even integers tending to infinity, $M_1(N)/H_N$ converges to
+\[
+ I_1=\tfrac{12}{5}\int_\ell^b
+      \frac{u_F((\vartheta-t)/a)}{t(\vartheta-t)}\,dt.
+\]
+Moreover, $I_1<1.1074$ and every sufficiently large even $N$ satisfies $M_1(N)<1.1075H_N$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The weighted prime-band sum gives the limit for the mark variable. The sieve Euler product and $\operatorname{li}_2$ supply the remaining normalization. Partition the interval at $x_j=(152+2j)/1000$ for $0\le j\le12$. At the right endpoint of each part, round the sieve argument down on the mesh with spacing $1/189$ and use the certified upper value. The first and last mesh indices are $850$ and $804$. Combine these values with the piecewise reciprocal-kernel bound. The rational sum is less than $1.1074$, and the limiting inequality gives the eventual pointwise main-term bound with $1.1075$ \cite{chen,lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ChenComplementResearch.SecondSingle.arithmeticMain_eventually_lt} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{SecondSingleQuadrature.lean}. Originating commit \texttt{67ac9e71e5d3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SecondSingletonArithmeticMain/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/SecondSingleQuadrature.lean#L156}{Source}.
+\bibitem{chen} Z. Guo, N. Z. Li, Z. Luo, Z. Shen, and Z. Yan. \emph{An explicit threshold for $(1+1.70)$ in Goldbach's problem and a bound for all even integers}. arXiv:2612.04463 (2026). \href{https://arxiv.org/abs/2612.04463}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{Source}.
+\end{thebibliography}
+\end{document}

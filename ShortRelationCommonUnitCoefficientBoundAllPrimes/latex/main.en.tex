@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{The Common-Unit Coefficient Bound for Every Prime Modulus}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Common-Unit Coefficient Bound for Every Prime Modulus},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The common-unit bound for eleven residues holds for every prime modulus under the same nine short relation hypotheses.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+\begin{theorem}
+Let $p$ be prime and let $u\in(\ZZ/p\ZZ)^{11}$ have all coordinates nonzero. Assume there are nine integer rows $h_i$, linearly independent modulo $p$, with $h_i\cdot u=0$. Each row has at most three nonzero entries, all of absolute value at most $19$. Then there are $U\ne0$ and nonzero integers $a_j$ with
+\[
+ u_j=a_jU\pmod p,\qquad
+ \left(\sum_j |a_j|\right)^2\le575029477442178\,p.
+\]
+\end{theorem}
+
+\begin{proof}
+For $p\ge11$, use the two lemmas of the parent proof. At or below $C=52275407040198$, averaging centered representatives of nonzero multiples yields the coefficient bound. Above $C$, the nine relations give the rank-two lattice bound \cite{original}.
+
+For $p<11$, take $U=1$ and take $a_j$ to be the centered representative of $u_j$. Each is nonzero, and $|a_j|\le\lfloor p/2\rfloor$ gives $\sum_j|a_j|\le55$. Since $p\ge2$, the square $55^2$ is within the required bound. The new declaration covers these small primes and retains the original hypotheses on the relations \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ShortUnit.all_primes} \cite{lean}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{AllPrimes.lean}. Parent proof commit \texttt{e298baba0886}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationCommonUnitCoefficientBoundAllPrimes/lean/AllPrimes.lean#L19}{Source}.
+\bibitem{original} \emph{A Common-Unit Coefficient Bound from Short Relations}. Companion proof note. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationCommonUnitCoefficientBound/proof.en.pdf}{Source}.
+\end{thebibliography}
+\end{document}

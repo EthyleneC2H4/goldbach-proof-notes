@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Counting Bound for Chen's First Singleton Debit}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Counting Bound for Chen's First Singleton Debit},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+An ordinary upper sieve bounds the actual first-band singleton count. The arithmetic main term and a subhalf-level remainder together give the constant $3.3174$ for sufficiently large even integers.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+For a prime $p\le N$, put $n=N-p$. If $n>1$ is squarefree and every prime divisor is at least $N^{.090}$, charge $1/2$ for each distinct prime divisor $r$ in $[N^{.090},N^{.152})$. Let $B_0(N)$ be the total charge and let
+\[
+ H_N=\left(\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)\right)
+     \left(\prod_{\substack{p>2\\p\mid N}}\frac{p-1}{p-2}\right)
+     \frac{N}{(\log N)^2},
+\]
+where both products run over primes.
+
+\begin{theorem}
+There is $T\ge4$ such that every even $N\ge T$ satisfies $B_0(N)<3.3174H_N$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Exchange the finite sums over marks $r$ and source primes $p$. For $r\nmid N$, each divisor test in the upper sieve becomes a prime progression modulo $rd$. After pre-sieving, use total level $N^{.499}$ and moduli below $N^{.4995}$ for the distribution estimate. The divisor count controls the mark multiplicities at a given full modulus, so the weighted distribution theorem gives a remainder $o(H_N)$. The arithmetic main term is eventually below $3.31733H_N$ along the even integers \cite{firstmain}.
+
+If $r\mid N$ and $r\mid N-p$, then $p=r$. At most eleven prime divisors of $N$ lie in the band, with total charge at most $11/2$. The scale $H_N$ grows, so this contribution and the sieve remainder fit in the gap $3.3174-3.31733$. Lean also verifies the Euler-product expression used for $H_N$ \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ChenComplementResearch.FirstSingle.firstSingletonDebit_eventually_lt} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{FirstSingleCount.lean}. Originating commit \texttt{67ac9e71e5d3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FirstSingletonDebitBound/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/FirstSingleCount.lean#L206}{Source}.
+\bibitem{firstmain} \emph{The Arithmetic Main Term for Chen's First Singleton Band}. Companion proof note. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FirstSingletonArithmeticMain/proof.en.pdf}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{Source}.
+\end{thebibliography}
+\end{document}

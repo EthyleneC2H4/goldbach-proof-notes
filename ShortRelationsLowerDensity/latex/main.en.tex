@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Lower Density of Good Times Under Short Relations}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Lower Density of Good Times Under Short Relations},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The rational rank of short integer relations gives a lower bound for the density of good times for nineteen real speeds. The rank and height thresholds differ for arbitrary phases and zero phases.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $v=(v_i)_{i=1}^{19}$ have no zero coordinates, let $a$ be the initial phase vector, and write $\rho(x)=\min(\{x\},1-\{x\})$. Define
+\[
+ G_a(T)=\{t\in[0,T]: \rho(tv_i+a_i)\ge 1/20\text{ for all }i\}.
+\]
+Let $r_H$ be the dimension of the rational span of the integer rows $h$ satisfying $h\cdot v=0$ and $\|h\|_\infty\le H$.
+
+\begin{theorem}
+If $r_{838}\le8$, then for every $a$ there are $\epsilon,T_0>0$ such that $|G_a(T)|\ge(93927/10^8+\epsilon)T$ for all $T\ge T_0$, where $|\cdot|$ is Lebesgue measure. If $r_{6798}\le9$, the same conclusion holds for $a=0$ with $33460/10^8$ in place of $93927/10^8$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Use trigonometric polynomials with finitely many frequencies to bound the closed bad-arc indicator from above and below. A product with correction terms bounds the good-time indicator from below. Only terms of total frequency zero survive the time average. Choosing independent coordinates modulo the rational span of the short relations makes the corresponding product average factor, while the other coordinates are controlled separately.
+
+Rank at most eight gives a mean of at least $11/1000$ for arbitrary initial phases. At zero phase and rank nine, the proof uses a simultaneous return among $401$ times and $400$ grid points, a cosine bound when the first harmonic is absent, and small arcs for three-term relations with signed unit coefficients. These estimates give a mean of at least $1/1800$. Both requested constants lie strictly below the corresponding means, so convergence gives a positive margin and a time threshold \cite{lean,arcs}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.LonelyRunner.ShortRelationsLowerDensity} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to quietsmile \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{ShortRelationsLowerDensity.lean}. Originating commit \texttt{15a3a11d3bc3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationsLowerDensity/lean/Conjectures/LonelyRunner/ShortRelationsLowerDensity.lean#L4}{Source}.
+\bibitem{arcs} quietsmile. Trigonometric bounds for the closed bad arc. The archive adapts the relevant module under Apache 2.0. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/00540b3f74f1908e6fb328d8555c56dbc03d811f}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-short-relations-lower-density}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/470a2fcb12e2ecd2e4488a8a02c028150010d683}{Source}.
+\end{thebibliography}
+\end{document}

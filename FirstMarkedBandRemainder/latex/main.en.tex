@@ -1,0 +1,59 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Remainders and Main-Term Replacement in Chen's First Marked Band}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Remainders and Main-Term Replacement in Chen's First Marked Band},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Grouping first-band weights by the full modulus $q=rd$ gives a subhalf-level estimate for the actual remainder and a separate bound for changing the main term over a wider modulus range.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+For $N>1$ let $P_N=\{p<N:p\text{ is prime},\ p\nmid N\}$, $P_{N,q}=\{p\in P_N:(p,q)=1\}$, and $A_q=|\{p\in P_N:q\mid N-p\}|$. For $|w(r,d)|\le1$, put
+\[
+ W_q=\!\!\sum_{\substack{r\mid q,\ r\ \mathrm{prime}\\
+                      N^{.090}\le r<N^{.152}}} w(r,q/r).
+\]
+
+\begin{theorem}
+For fixed $0<\sigma<1/2$ and $A>0$, sufficiently large $N$, and $S\subseteq\{1\le q\le N^\sigma:(q,N)=1\}$, we have
+\[
+ \sum_{q\in S}|W_q|\left|A_q-\frac{|P_{N,q}|}{\varphi(q)}\right|
+ \ll_{\sigma,A} \frac{N}{(\log N)^A}.
+\]
+For every finite set $S$ of positive moduli at most $N^{.576}$, we also have
+\[
+ \sum_{q\in S}|W_q|\left|\frac{|P_N|-|P_{N,q}|}{\varphi(q)}\right|
+ \le6|S|.
+\]
+\end{theorem}
+
+\begin{proof}
+The product of the first-band prime divisors of $q$ divides $q$ and is at least $N^{.090}$ raised to their number. Thus $q\le N^{.576}$ permits at most six such divisors and $|W_q|\le6$. Each removed prime $p\mid q$ satisfies $p-1\mid\varphi(q)$, so the removed primes lie in $[2,\varphi(q)+1]$. The normalized main-term change is at most one. This proves the second bound.
+
+In the first range the number of marks is also uniformly bounded. Rescale the weights to apply the subhalf-level remainder estimate in \cite{subhalf}, and add the cost of changing the center. There are at most $N^\sigma$ moduli, so this cost is absorbed into $N/(\log N)^A$ \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{ChenComplementResearch.first_marked_subhalf} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{FirstMarkedBand.lean}. Originating commit \texttt{67ac9e71e5d3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FirstMarkedBandRemainder/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/FirstMarkedBand.lean#L104}{Source}.
+\bibitem{subhalf} \emph{A Shifted-Prime Remainder Below the Half Level}. Companion proof note. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SubhalfShiftedPrimeRemainder/proof.en.pdf}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{Source}.
+\end{thebibliography}
+\end{document}

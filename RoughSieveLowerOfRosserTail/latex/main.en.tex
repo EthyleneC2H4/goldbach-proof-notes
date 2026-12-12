@@ -1,0 +1,49 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Rough-Sieve Lower Bound from a Signed Rosser Tail}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Rough-Sieve Lower Bound from a Signed Rosser Tail},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+A main-term bound, an absolute low-modulus error bound, and a signed high-modulus error bound give a lower bound after applying the archived Rosser lower-sieve weights.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Set $\alpha=251/1000$ and $\theta=57/100$. Let $\mathcal R(X)$ be the primes $p\le X$ with $p\equiv53\pmod{240}$ for which every prime divisor of $(p-1)/4$ exceeds $X^\alpha$. For $(d,240)=1$, let $u_d\equiv53\pmod{240}$ and $u_d\equiv1\pmod d$, and put
+\[
+ E_d=\pi(X;240d,u_d)-\operatorname{li}_2(X)/\varphi(240d).
+\]
+Write $\lambda_X^-(d)$ for the archived Rosser lower-sieve weights and $M_X$ for the corresponding weighted main term over $1\le d\le X^\theta$, $(d,240)=1$.
+
+\begin{theorem}
+Suppose $L<c$ and $M_X\ge cX/(\log X)^2$ for all sufficiently large $X$. Suppose a cutoff $Q_0(X)$ gives upper bounds of order $X/(\log X)^3$ for the sum of $|E_d|$ over $240d\le Q_0(X)$ and for $-\sum\lambda_X^-(d)E_d$ over $240d>Q_0(X)$. Then $|\mathcal R(X)|\ge LX/(\log X)^2$ for all sufficiently large $X$.
+\end{theorem}
+
+\begin{proof}
+The pointwise Rosser inequality bounds its divisor-weight sum by the roughness indicator. Summing over primes and rewriting the divisibility conditions as arithmetic progressions gives
+$|\mathcal R(X)|\ge M_X+\sum_d\lambda_X^-(d)E_d$.
+On the low range, $|\lambda_X^-(d)|\le1$ gives a lower bound from the absolute error sum. On the high range the signed hypothesis bounds the loss directly. Absorb the resulting error of order $X/(\log X)^3$ into $(c-L)X/(\log X)^2$. Lean keeps the main-term and both error bounds as explicit hypotheses \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.HeathBrownArtin.rough_sieve_lower_of_rosser_tail} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{LowerSieveWeights.lean}. Originating commit \texttt{f9e90b7c250b}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSieveLowerOfRosserTail/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/LowerSieveWeights.lean#L163}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{Source}.
+\end{thebibliography}
+\end{document}

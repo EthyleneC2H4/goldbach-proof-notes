@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Local Valuation Compression}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Local Valuation Compression},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Bounds on minors compress the relative order of the prime valuations of integer linear forms. For sufficiently large primes avoiding the nonzero minors, rational row spans characterize realizability.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $F$ be an integer matrix with $f$ nonzero rows and $n>0$ columns. Assume it contains the coordinate rows and that its square minors have absolute value at most $H\ge1$. For a prime $q$, write $\nu_q(F_i x)$ for the exact valuation when $F_i x\ne0$.
+
+\begin{theorem}
+Let $K=1+(f-1)(1+\lfloor\log_2 H\rfloor)$. If an integer vector realizes the valuation pattern $a$, some $y$ with $0\le y_j<q^K$ realizes a pattern $b$ with $b_i<K$ and $a_i\le a_j$ if and only if $b_i\le b_j$.
+
+If $q>f$ and $q$ divides no nonzero minor, then $a$ is realizable if and only if each row $F_i$ lies outside the rational span of the rows $F_k$ with $a_k>a_i$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Choose a maximal-order nonzero minor $D$ among the higher-valuation rows. Cofactor expansion gives an integer vector with $D$ times the original row values there. Every common divisor of those original values divides each coordinate of the new vector. Write $D=q^sD'$ with $q\nmid D'$, so $s\le\lfloor\log_2H\rfloor$. Across a gap exceeding $1+\lfloor\log_2H\rfloor$, adding this vector divided by $q^{s+1}$ decreases each higher valuation by one and preserves the lower valuations.
+
+Minimize the sum of the valuations within the given weak order. This excludes such gaps. The coordinate rows allow simultaneous division by $q$ if all levels are positive, so the least level is zero. There are at most $f-1$ gaps, and reduction modulo $q^K$ preserves every resulting valuation.
+
+For the span criterion, a nonzero minor clears denominators with a factor invertible modulo $q$. Membership in the higher-row span would force a higher valuation. Conversely, nonzero augmented minors give directions that vanish on the higher rows. Each required nonzero residue excludes at most one correction coefficient. Since $q>f$, a coefficient exists at each step \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.LonelyRunner.LocalValuationCompression} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The platform publication uses the archived proof \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{LocalValuationCompression.lean}. Originating commit \texttt{4ce39807369d}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LocalValuationCompression/lean/Conjectures/LonelyRunner/LocalValuationCompression.lean#L615}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-local-valuation-compression}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/42278d7b1679a331086400009b6b7d0f39e29c1c}{Source}.
+\end{thebibliography}
+\end{document}

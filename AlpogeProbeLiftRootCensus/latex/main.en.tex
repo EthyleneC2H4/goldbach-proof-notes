@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Counting Roots of a Quadratic Congruence Modulo Prime Powers}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Counting Roots of a Quadratic Congruence Modulo Prime Powers},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The relation between $k$ and $2\nu_p(N)$ determines whether the roots of $x(N-x)\equiv0\pmod{p^k}$ occupy one residue class or two.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+\begin{theorem}
+Let $N>0$, let $p$ be prime, and let $k\ge1$. With $v=\nu_p(N)$, the number of $0\le x<p^k$ satisfying $p^k\mid x(N-x)$ is
+\[
+ \begin{cases}
+ p^{\lfloor k/2\rfloor},& k\le 2v,\\
+ 2p^v,& k>2v.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+If $k\le2v$, put $t=\lceil k/2\rceil\le v$. If the product is divisible by $p^k$, its two factors admit a split of the exponent $k$. At least one factor is divisible by $p^t$. Their sum is $N$, which is divisible by $p^t$, so both factors are divisible by $p^t$. Conversely their product is then divisible by $p^{2t}$, hence by $p^k$. The roots form the class $0\bmod p^t$, with $p^{k-t}$ representatives.
+
+If $k>2v$, put $t=k-v>v$. Both factors cannot be divisible by $p^{v+1}$ since they sum to $N$. A split of the exponent $k$ therefore forces one factor to be divisible by $p^t$. Conversely, if one factor is divisible by $p^t$, the other has exact valuation $v$. The roots are the disjoint classes $0,N\bmod p^t$, each with $p^{k-t}$ representatives. The Lean proof uses divisibility throughout, including when one factor is zero \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.AlpogeProbeLiftRootCensus} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to nuittk \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{AlpogeProbeLiftRootCensus.lean}. Originating commit \texttt{772828d3767c}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeLiftRootCensus/lean/Conjectures/Goldbach/AlpogeProbeLiftRootCensus.lean#L72}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-lift-root-census}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e3c5d747998752e0caaae92168da771931d541f7}{Source}.
+\end{thebibliography}
+\end{document}

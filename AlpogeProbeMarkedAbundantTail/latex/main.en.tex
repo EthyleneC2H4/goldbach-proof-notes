@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Tail Bound for Large Square Divisors}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Tail Bound for Large Square Divisors},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+A telescoping floor inequality bounds the number of points for which either $x$ or its complement $N-x$ has a large square divisor.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+\begin{theorem}
+For integers $N,D\ge2$, let
+\[
+ A=\{1\le x<N:\ \exists d\ge D,\ d^2\mid x
+                       \text{ or }d^2\mid N-x\}.
+\]
+Then $|A|(D-1)\le2N$.
+\end{theorem}
+
+\begin{proof}
+Among the positive integers at most $N$, a fixed square $d^2$ has $\lfloor N/d^2\rfloor$ multiples. Its positive multiples occur only when $d^2\le N$. For $d\ge2$,
+\[
+ \left\lfloor\frac{N}{d^2}\right\rfloor+
+ \left\lfloor\frac{N}{d}\right\rfloor
+ \le\left\lfloor\frac{N}{d-1}\right\rfloor .
+\]
+To see this, multiply the left side by $d(d-1)$. The first term contributes at most $N$, and the second at most $N(d-1)$, so the integer inequality follows by division.
+
+Telescoping over a finite range starting at $D$ shows that at most $\lfloor N/(D-1)\rfloor$ positive integers at most $N$ have a square divisor $d^2$ with $d\ge D$. Reflection by $x\mapsto N-x$ gives the same bound for the complementary condition. Apply the union bound and $(D-1)\lfloor N/(D-1)\rfloor\le N$ \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.AlpogeProbeMarkedAbundantTail} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to nuittk \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{AlpogeProbeMarkedAbundantTail.lean}. Originating commit \texttt{73efedc8e28c}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeMarkedAbundantTail/lean/Conjectures/Goldbach/AlpogeProbeMarkedAbundantTail.lean#L50}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-marked-abundant-tail}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/40b6a89573d41b67534e7191275a2471fd980b97}{Source}.
+\end{thebibliography}
+\end{document}

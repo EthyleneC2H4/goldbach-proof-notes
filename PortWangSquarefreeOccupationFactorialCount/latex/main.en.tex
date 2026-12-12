@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Factorial Multiplicity in Five-Band Squarefree Factorizations}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Factorial Multiplicity in Five-Band Squarefree Factorizations},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Permuting the prime factors of a squarefree integer within five bands produces exactly the product of the factorials of the band occupancies.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $N,m\in\NN$ with $m$ squarefree. Assign the prime factors of $m$ to bands $0,\ldots,4$ by successive strict comparisons with
+\[
+ N^{31/200},\qquad N^{25/128},\qquad N^{29/125},\qquad N^{29/100}.
+\]
+Write $L_i$ for the resulting factor list in band $i$ and $e_i$ for its length. Independently permute each $L_i$, then concatenate the five lists in the order $4,3,2,1,0$.
+
+\begin{theorem}
+The number of distinct concatenated lists is $\prod_{i=0}^{4}e_i!$.
+\end{theorem}
+
+\begin{proof}
+Squarefreeness makes the prime-factor list duplicate-free. Each $L_i$, being a filtered sublist, therefore has $e_i!$ distinct permutations. An empty band contributes the unique empty permutation. The tuples of permutations form a finite dependent product, so their cardinality is the product of the five counts.
+
+The concatenated list determines its tuple of permutations. Its first $e_4$ entries recover the first block, the next $e_3$ entries recover the second, and the known block lengths determine the rest. The concatenation map is therefore injective on the product. The Lean lemma \path{fiveBlockCard} proves this argument for an arbitrary five-way classification. The main declaration instantiates the classification with the four thresholds above \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.PortWangSquarefreeOccupationFactorialCount} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to qubyyang \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{PortWangSquarefreeOccupationFactorialCount.lean}. Originating commit \texttt{822eb2f3a418}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/PortWangSquarefreeOccupationFactorialCount/lean/Conjectures/Goldbach/PortWangSquarefreeOccupationFactorialCount.lean#L51}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-port-wang-squarefree-occupation-factorial-count}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/4b7de3ff8dbd615354201602ce8081ca49448d3d}{Source}.
+\end{thebibliography}
+\end{document}

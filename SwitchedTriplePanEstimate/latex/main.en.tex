@@ -1,0 +1,50 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Pan Remainder Bound for the Switched Prime-Triple Count}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Pan Remainder Bound for the Switched Prime-Triple Count},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Narrow inner and outer rectangles approximate the prime-triple product constraint. Their average remainders yield a bound of order $X/(\log X)^3$ below the square-root level.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $\alpha=251/1000$, and let $T(X)$ be the ordered prime triples $(a,b,c)$ with $a,b,c>X^\alpha$ and $4abc+1\le X$. Let $A_d(X)$ count those with $4abc+1\equiv53\pmod{240}$ and $d\mid4abc+1$. Let $B_d(X)$ count those with $\gcd(abc,60d)=1$.
+
+\begin{theorem}
+There are $b,C>0$ such that for all sufficiently large integers $X$,
+\[
+ \sum_{\substack{1\le d\le\sqrt X/(\log X)^b\\(d,240)=1}}
+   \left|A_d(X)-\frac{B_d(X)}{\varphi(60d)}\right|
+ \le \frac{CX}{(\log X)^3}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For $(d,240)=1$, the Chinese remainder theorem turns the two conditions on $4abc+1$ into one reduced residue class for $abc$ modulo $60d$. This gives the center $B_d(X)/\varphi(60d)$.
+
+Set $Y=\lfloor(X-1)/4\rfloor$ and partition the first factor into narrow intervals $[L,U]$. On such an interval, $bc\le\lfloor Y/U\rfloor$ gives an inner rectangle and $bc\le\lfloor Y/L\rfloor$ gives an outer rectangle. The rectangle distribution lemma bounds the sum of absolute remainders at each end by $O(X/(\log X)^{40})$. Their difference is controlled by the boundary product interval, using at most two ordered representations of a fixed product of two primes. Sum the boundary costs with the corresponding reciprocal-totient bounds and add the rectangle remainders. With the chosen logarithmic loss $b$, the combined error is at most $CX/(\log X)^3$ \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.HeathBrownArtin.switchedTriplePanEstimate_hbAlpha} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{TriplePanEstimate.lean}. Originating commit \texttt{f9e90b7c250b}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SwitchedTriplePanEstimate/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/TriplePanEstimate.lean#L784}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{Source}.
+\end{thebibliography}
+\end{document}

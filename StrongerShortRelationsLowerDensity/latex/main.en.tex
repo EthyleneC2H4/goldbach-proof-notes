@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{Stronger Lower Bounds for the Density of Good Times}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Stronger Lower Bounds for the Density of Good Times},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+The strict slack in the mean estimates for the short-relations proof raises the two good-time density constants to $1/100$ and $1/2000$.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $v_1,\ldots,v_{19}$ be nonzero real speeds. For $H\ge0$, let $r_H$ be the rational rank of the relations $\sum_i h_i v_i=0$ with $h_i\in\ZZ$ and $\|h\|_\infty\le H$. Let $G_a(T)$ be the times in $[0,T]$ at which every $tv_i+a_i$ is at distance at least $1/20$ from the nearest integer.
+
+\begin{theorem}
+If $r_{838}\le8$, then for every phase vector $a$ there are $\epsilon,T_0>0$ such that $|G_a(T)|\ge(1/100+\epsilon)T$ for each $T\ge T_0$. If $r_{6798}\le9$, there are $\epsilon,T_0>0$ such that $|G_0(T)|\ge(1/2000+\epsilon)T$ for each $T\ge T_0$. Here $|\cdot|$ denotes Lebesgue measure.
+\end{theorem}
+
+\begin{proof}
+The parent proof bounds the good-time measure by a trigonometric minorant with a convergent time average. The resulting lemma \path{ShortDensity.wide_density} allows any $c<11/1000$, and \path{ShortDensity.center_density} allows any $c<1/1800$ \cite{original}. The strict gap between $c$ and the mean yields a positive margin. Apply the lemmas using
+\[
+ 1/100<11/1000,\qquad 1/2000<1/1800.
+\]
+The separate Lean declaration keeps the original rank, phase, and measure conditions and the two positive parameters \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{StrongerShortRelationsLowerDensity} \cite{lean}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{Stronger.lean}. Parent proof commit \texttt{15a3a11d3bc3}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/StrongerShortRelationsLowerDensity/lean/Stronger.lean#L20}{Source}.
+\bibitem{original} \emph{Lower Density of Good Times Under Short Relations}. Companion proof note. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationsLowerDensity/proof.en.pdf}{Source}.
+\end{thebibliography}
+\end{document}

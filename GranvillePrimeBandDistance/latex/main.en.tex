@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{A Lower Bound for Granville's Prime-Band Distance}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Lower Bound for Granville's Prime-Band Distance},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+When a function has a pure phase on a band of primes, a reciprocal-prime estimate and a twisted-sum estimate give a uniform lower bound for the distance.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+Let $2\le Y\le U\le X$, $Q\ge1$, and $P=\{p:Y<p\le U,\ p\text{ is prime}\}$. Suppose $|f(p)|\le1$ on primes and $f(p)=p^{i\tau}$ on $P$. Assume
+\[
+ \left|\sum_{p\in P}\frac1p-(\log\log U-\log\log Y)\right|\le D.
+\]
+For every integer $1\le q\le Q$, Dirichlet character $\chi$ modulo $q$, and real $u$ with $|\tau|-X\le |u|\le|\tau|+X$, assume
+$\bigl|\operatorname{Re}\sum_{p\in P}\chi(p)p^{iu}/p\bigr|\le B$.
+
+\begin{theorem}
+Let $M$ be the infimum, over these moduli and characters and all $|t|\le X$, of
+\[
+ \sum_{p\le X}\frac{1-\operatorname{Re}
+             (f(p)\overline{\chi(p)p^{it}})}p,
+\]
+where the sum is over primes. Then $M\ge\log\log U-\log\log Y-D-B$.
+\end{theorem}
+
+\begin{proof}
+Every summand is nonnegative since the product inside the real part has modulus at most one. Keep just the terms in $P$. Taking the conjugate of the entire product preserves its real part, which on $P$ is $\operatorname{Re}(\chi(p)p^{i(t-\tau)})$. The triangle and reverse triangle inequalities put $u=t-\tau$ in the required range. The sum over $P$ is then at least the lower bound for its reciprocal-prime sum minus $B$. The trivial character modulo one and $t=0$ give a nonempty set for the infimum, so the same lower bound holds for $M$ \cite{granville,lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.GranvillePrimeBandDistance} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+The archive contains the local proof. The upstream version is credited to seancorliss39-maker \cite{public}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{GranvillePrimeBandDistance.lean}. Originating commit \texttt{19459da6a3fa}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GranvillePrimeBandDistance/lean/Conjectures/Goldbach/GranvillePrimeBandDistance.lean#L17}{Source}.
+\bibitem{granville} Goldbach-Proofs. Source manuscript for the Granville prime-band argument. \href{https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/granville.tex#L61-L85}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-prime-band-distance}{Source}.
+\bibitem{public} Goldbach upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ca391aafa825a7481d3cd4527373032bc8fd8f36}{Source}.
+\end{thebibliography}
+\end{document}

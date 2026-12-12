@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Proposition}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+
+\title{An Upper Bound for the Number of Ordered Prime Triples}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={An Upper Bound for the Number of Ordered Prime Triples},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\begin{abstract}
+Reciprocal-prime sums and a logarithmically weighted count bound the number of ordered prime triples under the Heath-Brown cutoff.
+\end{abstract}
+\maketitle
+
+\section{Statement and proof}
+\begin{theorem}
+Let $\alpha=251/1000$. For an integer $X$, let $T(X)$ consist of ordered prime triples $(a,b,c)$ with $a,b,c>X^\alpha$ and $4abc+1\le X$. Repeated coordinates are allowed. There is $X_0\ge3$ such that for every $X\ge X_0$,
+\[
+ |T(X)|\le\frac{29}{100}\frac{X}{\log X}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Every prime factor exceeds $X^{1/4}$, so admissible first pairs satisfy $ab<X^{3/4}$. Partition primes into fixed bands of $\log p/\log X$. Reciprocal-prime estimates on the bands and a finite sum over admissible pairs of bands give $\sum_{a,b}1/(ab)\le37/100$ for large $X$.
+
+For triples with product at most $R$, sum $\log c$ and use $\vartheta(y)\le(101/100)y$ at sufficiently large arguments. This gives an upper bound of $(101/100)R(37/100)$. For $R=X^{99/100}$, each weight exceeds $\tfrac14\log X$, so the small-product count times $\log X$ is at most $2X^{99/100}$. On the complementary set, $\log(abc)>(99/100)\log X$. By symmetry the full sum of $\log(abc)$ is three times the full sum of $\log c$. Use $R=X/4$ in the weighted bound to get at most $(57/200)X$ for the complementary count times $\log X$. The small-product term is absorbed for large $X$, giving $29/100$ \cite{lean}.
+\end{proof}
+
+\section{Lean formalization}
+The main declaration is \path{Conjectures.Goldbach.HeathBrownArtin.orderedFactorTriples_hbAlpha_card_le_29} \cite{lean}.
+The task statement and verification status are recorded in \cite{task}.
+\par\smallskip Codex prepared this English note from the Chinese note and the archived Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{lean} Archived Lean source, \path{OrderedTripleMass.lean}. Originating commit \texttt{f9e90b7c250b}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OrderedFactorTriplesMassBound/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/OrderedTripleMass.lean#L359}{Source}.
+\bibitem{task} Goldbach research desk. Task statement and status. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{Source}.
+\end{thebibliography}
+\end{document}
