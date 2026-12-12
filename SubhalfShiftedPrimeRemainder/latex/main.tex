@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{小于半水平的移位素数余项}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={小于半水平的移位素数余项},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+在任意固定的半水平以下，将素数算术级数分布估计移植到 $N-p$ 的整除计数，并以真实素数池作为主量。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+令 $P_N=\{p<N:p\text{ 为素数},\ p\nmid N\}$，并令 $A_d(N)=|\{p\in P_N:d\mid N-p\}|$。
+
+\begin{theorem}
+固定 $0<\sigma<1/2$ 和 $A>0$，则存在 $C>0$ 和门槛 $N_0$，使得对 $N\ge N_0$，对任意
+$S\subseteq\{1\le d\le N^\sigma:(d,N)=1\}$ 与 $|w(d)|\le1$，
+\[
+ \sum_{d\in S}|w(d)|
+ \left|A_d(N)-\frac{|P_N|}{\varphi(d)}\right|
+ \le \frac{CN}{(\log N)^A}.
+\]
+\end{theorem}
+
+\begin{proof}[证明要点]
+先以 $p\le N$ 的完整素数池计数。条件 $d\mid N-p$ 等价于 $p\equiv N\pmod d$，由于 $(d,N)=1$，这是减缩剩余类。上游的 \path{PrimeBV.max_prime_bv_weighted} 控制进展计数到 $\operatorname{li}_2(N)/\varphi(d)$ 的误差。素数定理余项及倒欧拉函数和，将主量联系到完整池的实际大小。
+
+从两个池中删除整除 $N$ 的素数，计数及主量的变化由约数个数控制。把该更改在 $d\le N^\sigma$ 上求和，并用约数函数的幂界及 $\sigma<1/2$，可在充分大 $N$ 时吸收到要求的对数误差。最后用 $|w(d)|\le1$ 和取子集不增，得到所述统一性 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{ChenComplementResearch.subhalf_shifted_prime_remainder}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{SubhalfRemainder.lean}。本地来源提交 \texttt{67ac9e71e5d3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SubhalfShiftedPrimeRemainder/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/SubhalfRemainder.lean#L108}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{查阅来源}。
+\end{thebibliography}
+\end{document}

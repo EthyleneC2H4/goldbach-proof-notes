@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{陈氏第一标记带的余项与主量替换}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={陈氏第一标记带的余项与主量替换},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+把陈氏第一标记带的权按总模数 $q=rd$ 合并。半水平以下控制真实余项，并在更宽模数范围内独立控制主量替换。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+对 $N>1$，令 $P_N=\{p<N:p\text{ 为素数},\ p\nmid N\}$，$P_{N,q}=\{p\in P_N:(p,q)=1\}$，而 $A_q=|\{p\in P_N:q\mid N-p\}|$。对 $|w(r,d)|\le1$，定义
+\[
+ W_q=\!\!\sum_{\substack{r\mid q,\ r\ \mathrm{prime}\\
+                      N^{.090}\le r<N^{.152}}}w(r,q/r).
+\]
+
+\begin{theorem}
+固定 $0<\sigma<1/2$ 与 $A>0$。对充分大的 $N$ 及任意
+$S\subseteq\{1\le q\le N^\sigma:(q,N)=1\}$，有
+\[
+ \sum_{q\in S}|W_q|\left|A_q-|P_{N,q}|/\varphi(q)\right|
+ \ll_{\sigma,A} N/(\log N)^A.
+\]
+此外，对任意只含 $1\le q\le N^{.576}$ 的有限集 $S$，
+\[
+ \sum_{q\in S}|W_q|
+       \left|\frac{|P_N|-|P_{N,q}|}{\varphi(q)}\right|\le6|S|.
+\]
+\end{theorem}
+
+\begin{proof}
+乘积 $\prod r$ 遍历 $q$ 的不同第一带素因子，既整除 $q$，又至少为 $N^{.090}$ 的相应幂。于是 $q\le N^{.576}$ 时至多六枚标记，故 $|W_q|\le6$。从 $P_N$ 删除的每个素数 $p\mid q$ 有 $p-1\mid\varphi(q)$，因此所有删除项都在 $[2,\varphi(q)+1]$ 内，归一化主量的改动至多 $1$。这给出第二式。
+
+在第一式的模数范围内，标记重数亦有统一界。以此重标权重，应用半水平素数余项界，再加上每个模数的有界主量改动。模数数目至多 $N^\sigma$，该代价可被 $N/(\log N)^A$ 吸收 \cite{subhalf,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{ChenComplementResearch.first_marked_subhalf}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{FirstMarkedBand.lean}。本地来源提交 \texttt{67ac9e71e5d3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FirstMarkedBandRemainder/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/FirstMarkedBand.lean#L104}{查阅来源}。
+\bibitem{subhalf} 小于半水平的移位素数余项。配套证明说明。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SubhalfShiftedPrimeRemainder/proof.pdf}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{查阅来源}。
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{局部素数赋值压缩}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={局部素数赋值压缩},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+有界子式可压缩整数线性形式的素数赋值次序。对避开全部非零子式的大素数，给定赋值向量还能用有理线性张成判别。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+令 $F$ 是 $f$ 行、$n>0$ 列的整数矩阵，每行非零，且包含所有坐标行。设各方形子式绝对值至多为 $H\ge1$。用 $\nu_q(F_i x)$ 表示非零整数 $F_i x$ 被素数 $q$ 整除的精确阶数。
+
+\begin{theorem}
+令 $K=1+(f-1)(1+\lfloor\log_2 H\rfloor)$。
+任一由整数向量实现的赋值向量 $a$，可换成由 $0\le y_j<q^K$ 实现的向量 $b$，使 $b_i<K$ 且
+$a_i\le a_j\iff b_i\le b_j$。
+若 $q>f$ 且 $q$ 不整除任何非零子式，则 $a$ 可实现当且仅当每个 $F_i$ 均不属于满足 $a_k>a_i$ 的行 $F_k$ 的有理张成。
+\end{theorem}
+
+\begin{proof}[证明要点]
+对给定高赋值行集合，选一个最大阶非零子式 $D$。余子式展开给出整数投影修正量 $z$，使高行在 $z$ 上的值等于相应原值乘 $D$，且高行值的公因子整除 $z$ 的每个坐标。写 $D=q^s D'$，则 $s\le\lfloor\log_2 H\rfloor$。若相邻赋值层的间距超过 $1+\lfloor\log_2 H\rfloor$，加入由 $z/q^{s+1}$ 得到的修正，可令高层各降一级，同时保持低层的精确阶数。选同一弱次序中赋值和最小的向量即可排除这种间距。坐标行允许在所有赋值均正时把向量同除 $q$，故最低层为零。沿至多 $f-1$ 个间距相加并逐坐标取模 $q^K$，即得第一部分。
+
+对第二部分，若一行在高层行的有理张成内，选非零子式清分母。该分母在模 $q$ 下可逆，使这行的赋值被迫更高。反向用非零增广子式构造在高层消失的方向，逐层选修正系数。模 $q$ 的每一条需要保持非零的条件至多禁用一个系数，$q>f$ 保证可选。相应构造分别由 \path{projection}、\path{dropGap} 和 \path{criterion} 核验 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.LonelyRunner.LocalValuationCompression}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+平台采用的源码见上游发布提交 \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{LocalValuationCompression.lean}。本地来源提交 \texttt{4ce39807369d}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LocalValuationCompression/lean/Conjectures/LonelyRunner/LocalValuationCompression.lean#L615}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-local-valuation-compression}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/42278d7b1679a331086400009b6b7d0f39e29c1c}{查阅来源}。
+\end{thebibliography}
+\end{document}

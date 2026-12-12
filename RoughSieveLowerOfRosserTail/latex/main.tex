@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{由 Rosser 余项推出的粗筛下界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={由 Rosser 余项推出的粗筛下界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+对固定的 Rosser 下筛权，将移位素数计数的主量、低模数绝对误差与高模数带符号误差接合，得到带明确前提的粗筛下界。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+固定 $\alpha=251/1000$ 和 $\theta=57/100$。令 $\mathcal R(X)$ 为模 $240$ 余 $53$ 的素数 $p\le X$ 中，$(p-1)/4$ 的每个素因子都严格大于 $X^\alpha$ 的集合。对 $(d,240)=1$，令 $u_d\equiv53\pmod{240}$ 且 $u_d\equiv1\pmod d$。记
+\[
+ E_d=\pi(X;240d,u_d)-\operatorname{li}_2(X)/\varphi(240d).
+\]
+写 $\lambda_X^-(d)$ 为归档的 Rosser 下筛权，$M_X$ 为对 $1\le d\le X^\theta$、$(d,240)=1$ 的加权主量。
+
+\begin{theorem}
+设 $L<c$，且充分大 $X$ 时 $M_X\ge cX/(\log X)^2$。若某个截点 $Q_0(X)$ 使低段 $240d\le Q_0(X)$ 的 $\sum|E_d|$ 与高段 $240d>Q_0(X)$ 的 $-\sum \lambda_X^-(d)E_d$ 各有 $O(X/(\log X)^3)$ 的上界，则充分大 $X$ 时
+$|\mathcal R(X)|\ge LX/(\log X)^2$。
+\end{theorem}
+
+\begin{proof}
+Rosser 点态不等式把下筛权的约数和界在粗筛指示函数之下。对素数求和，并用中国剩余定理写出进展计数，给出
+$|\mathcal R(X)|\ge M_X+\sum_d\lambda_X^-(d)E_d$。在低段利用 $|\lambda_X^-(d)|\le1$，在高段用带符号的上界，得到总损失为 $O(X/(\log X)^3)$。由于 $c-L>0$，可在充分大 $X$ 时吸收该损失。Lean 入口将两段误差界及主量下界均保留为假设 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.HeathBrownArtin.rough_sieve_lower_of_rosser_tail}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{LowerSieveWeights.lean}。本地来源提交 \texttt{f9e90b7c250b}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSieveLowerOfRosserTail/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/LowerSieveWeights.lean#L163}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{查阅来源}。
+\end{thebibliography}
+\end{document}

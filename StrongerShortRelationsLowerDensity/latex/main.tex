@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{短关系好时间密度的加强界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={短关系好时间密度的加强界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+使用本地短关系证明中已有的严格均值余量，把两个好时间密度常数提升到 $1/100$ 和 $1/2000$。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+对十九个非零实速度 $v_i$，记 $r_H$ 为 $\|h\|_\infty\le H$ 的整数关系 $\sum_i h_i v_i=0$ 的有理秩，记
+$G_a(T)$ 为 $[0,T]$ 中满足所有坐标到最近整数的距离至少为 $1/20$ 的时刻，其中第 $i$ 个坐标为 $tv_i+a_i$。
+
+\begin{theorem}
+若 $r_{838}\le8$，每个初相 $a$ 都有 $\epsilon,T_0>0$，使 $T\ge T_0$ 时
+$|G_a(T)|\ge(1/100+\epsilon)T$。
+若 $r_{6798}\le9$，在零初相下有 $\epsilon,T_0>0$，使 $T\ge T_0$ 时
+$|G_0(T)|\ge(1/2000+\epsilon)T$。
+\end{theorem}
+
+\begin{proof}
+原构造将好时间测度下界化为一个可取长时均值的三角多项式下界。具体接口 \path{ShortDensity.wide_density} 允许任意 $c<11/1000$，\path{ShortDensity.center_density} 允许任意 $c<1/1800$。两者都由均值下界与 $c$ 的严格差取得正余量。因此只需分别核对
+\[
+ 1/100<11/1000,\qquad 1/2000<1/1800,
+\]
+再应用对应的接口。Lean 使用与原本地证明相同的短秩条件、闭阈值和测度表达式，并保留正的 $\epsilon$ 与 $T_0$ \cite{original,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{StrongerShortRelationsLowerDensity}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{Stronger.lean}。本地加强版，母证明来源提交 \texttt{15a3a11d3bc3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/StrongerShortRelationsLowerDensity/lean/Stronger.lean#L20}{查阅来源}。
+\bibitem{original} 原命题的配套证明说明。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationsLowerDensity/proof.pdf}{查阅来源}。
+\end{thebibliography}
+\end{document}

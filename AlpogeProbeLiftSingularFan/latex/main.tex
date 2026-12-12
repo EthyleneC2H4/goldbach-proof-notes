@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{奇异同余根的提升数}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={奇异同余根的提升数},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+二次多项式 $x(N-x)$ 的奇异同余根，从模 $p^k$ 提升到模 $p^{k+1}$ 时，全部候选同时成功或同时失败。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+\begin{theorem}
+设 $N,x\in\NN$，$p$ 为素数，$k\ge1$，$x<p^k$。记 $F(X)=X(N-X)$，以整数理解其值。若 $p^k\mid F(x)$ 且 $p\mid N-2x$，则满足 $p^{k+1}\mid F(x+tp^k)$ 的 $0\le t<p$ 恰有
+\[
+ \begin{cases}p,&p^{k+1}\mid F(x),\\0,&p^{k+1}\nmid F(x)\end{cases}
+\]
+个。
+\end{theorem}
+
+\begin{proof}
+恒等式
+\[
+ F(x+tp^k)-F(x)=tp^k(N-2x-tp^k)
+\]
+右侧包含因子 $p^{k+1}$，因为 $k\ge1$ 且括号内每项的和被 $p$ 整除。于是对每个 $t$，新模数的整除条件等价于 $p^{k+1}\mid F(x)$。有限集过滤因此保留全部 $p$ 个指标或得到空集。Lean 在整数中处理 $N-x$，用自然数到整数的嵌入保持索引基数 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.AlpogeProbeLiftSingularFan}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 quietsmile \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{AlpogeProbeLiftSingularFan.lean}。本地来源提交 \texttt{8aeff2a4674b}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeLiftSingularFan/lean/Conjectures/Goldbach/AlpogeProbeLiftSingularFan.lean#L8}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-lift-singular-fan}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c5bf68d44acf9224162f8c28c2e36f3760828fd3}{查阅来源}。
+\end{thebibliography}
+\end{document}

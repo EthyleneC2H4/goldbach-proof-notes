@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{三个底数中的固定原根底数}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={三个底数中的固定原根底数},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+三个候选底数的原根素数并集若有定量下界，便可选定一个底数，使其在无界的一列尺度上继承三分之一的下界常数。本文说明选取底数时的量词顺序，以及与上游三底数定理的衔接。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+对 $a\in\{2,3,5\}$，记
+\[
+ P_a(X)=\{p\in[2,X]:p\text{ 为素数},\
+             \operatorname{ord}_{\mathbb Z/p\mathbb Z}(a)=p-1\}.
+\]
+归档入口采用上游形式化的三底数并集下界 \cite{v2}。原根素数问题的文献背景见 \cite{artin}。
+
+\begin{theorem}
+存在 $a\in\{2,3,5\}$ 和 $c>0$，使每个 $B\in\NN$ 都有某个整数 $X\ge\max(3,B)$ 满足
+\[
+ |P_a(X)|\ \ge\ cX/(\log X)^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+设并集的下界常数为 $K>0$。上游结论从某个 $X_0$ 起对每个 $X$ 成立，取 $X\ge \max(3,B,X_0)$ 即得无界尺度的版本。令 $c=K/3$。若三个底数都无法在无界的尺度上满足结论，则分别存在门槛 $B_2,B_3,B_5$，使每个候选在其门槛之后严格小于 $cX/(\log X)^2$。把门槛取最大值，再选一个并集下界成立的 $X$，得到
+\[
+ \begin{aligned}
+ KX/(\log X)^2
+ &\le \left|P_2(X)\cup P_3(X)\cup P_5(X)\right|\\
+ &\le \sum_{a\in\{2,3,5\}} |P_a(X)|
+ < 3cX/(\log X)^2 .
+ \end{aligned}
+\]
+这与 $3c=K$ 矛盾。Lean 将取并集的步骤写成独立的条件引理，再由上游声明提供并集估计。结论给出一个跨尺度固定的底数 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.HeathBrownArtinFixedBaseLimsup}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 gfhdhytghd \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{HeathBrownArtinFixedBaseLimsup.lean}。本地来源提交 \texttt{395b7ba376ea}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeathBrownArtinFixedBaseLimsup/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup.lean#L77}{查阅来源}。
+\bibitem{v2} gfhdhytghd. 三底数并集定量下界的上游形式化。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ee556a1fb181d53f86fc05c7c9b04e07a79c3271}{查阅来源}。
+\bibitem{artin} D. R. Heath-Brown. \emph{Artin's conjecture for primitive roots}. Quart. J. Math. 37 (1986), 27--38. \href{https://doi.org/10.1093/qmath/37.1.27}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/cafcb575bf3b60dc26f013841b6a3de2c7675ec9}{查阅来源}。
+\end{thebibliography}
+\end{document}

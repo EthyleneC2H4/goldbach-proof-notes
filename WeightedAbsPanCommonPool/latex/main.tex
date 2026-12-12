@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{共同三素因子主量的加权余项界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={共同三素因子主量的加权余项界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+在筛素数乘积所支撑的模数上，切换三元组的互素计数池可以换成一个与模数无关的共同计数池。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+设 $\alpha=251/1000$，$T(X)$ 是 $a,b,c>X^\alpha$、$4abc+1\le X$ 的有序素数三元组池。令 $A_d(X)$ 计数其中满足
+$4abc+1\equiv53\pmod{240}$ 且 $d\mid4abc+1$ 的元组。
+
+\begin{theorem}
+存在 $b,C>0$，使对充分大的 $X$、任意整数 $z\le X^\alpha$，以及任意
+\[
+ S\subseteq\{1\le d\le\sqrt X/(\log X)^b:(d,240)=1\}
+\]
+成立下述结论。若 $S$ 中每个 $d$ 整除归档筛素数乘积 $P_{240}(z)$，且 $|w(d)|\le1$，则
+\[
+ \sum_{d\in S}|w(d)|
+ \left|A_d(X)-\frac{|T(X)|}{16\,\varphi(d)}\right|
+ \le CX/(\log X)^3.
+\]
+\end{theorem}
+
+\begin{proof}
+充分大 $X$ 时三个素因子都超过 $60$ 和 $z$。因此它们与 $60$ 互素，也不可能是支撑 $d$ 的素数。对这些 $d$，原切换估计里与 $60d$ 互素的三元组池恰为全部 $T(X)$。再由 $(d,240)=1$ 得到
+$\varphi(60d)=\varphi(60)\varphi(d)=16\varphi(d)$。
+
+替换主量后，在 $S$ 上每个误差乘以 $|w(d)|$ 至多等于原绝对误差。扩大到全体容许模数即可应用已证的 Pan 余项界。依赖方式在 Lean 中保留为一个筛支撑前提和一次有限和的单调比较 \cite{pan,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.HeathBrownArtin.weightedAbsPan_commonPool}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{CommonMassPan.lean}。本地来源提交 \texttt{f9e90b7c250b}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedAbsPanCommonPool/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/CommonMassPan.lean#L38}{查阅来源}。
+\bibitem{pan} 切换三素因子计数的 Pan 余项界。配套证明说明。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SwitchedTriplePanEstimate/proof.pdf}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{查阅来源}。
+\end{thebibliography}
+\end{document}

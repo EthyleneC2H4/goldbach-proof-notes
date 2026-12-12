@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{短整数关系约束下的好时间密度}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={短整数关系约束下的好时间密度},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+短整数关系的有理秩限制可以转化为十九个速度的好时间下密度。任意初相与零初相采用不同的频率和秩阈值。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+令 $v=(v_i)_{i=1}^{19}$，每个 $v_i\ne0$，初相为 $a=(a_i)$。记 $\rho(x)=\min(\{x\},1-\{x\})$，
+\[
+ G_a(T)=\{t\in[0,T]:\ \rho(tv_i+a_i)\ge1/20
+                          \text{ 对每个 }i\text{ 成立}\}.
+\]
+令 $r_H$ 是所有满足 $h\cdot v=0$ 及 $\|h\|_\infty\le H$ 的整数行 $h$ 的有理张成维数。
+
+\begin{theorem}
+若 $r_{838}\le8$，则对每个 $a$ 有 $\epsilon,T_0>0$ 使所有 $T\ge T_0$ 满足
+$|G_a(T)|\ge(93927/10^8+\epsilon)T$，其中绝对值表示 Lebesgue 测度。若 $r_{6798}\le9$，则在 $a=0$ 时同样的结论以 $33460/10^8$ 作为密度常数成立。
+\end{theorem}
+
+\begin{proof}[证明要点]
+用有限频率的三角多项式包夹闭坏弧，并以乘积加补偿项构造好时间指示函数的下界。有限频率项的时间平均只保留总频率为零的项。模去短关系的有理张成后选一组独立坐标，可将这些坐标上的乘积均值分解，并逐一控制其余坐标的贡献。
+
+秩至多八时，对任意初相得到均值下界 $11/1000$。零初相的秩九情形用三类相关性估计补偿损失，包括 $401$ 个时刻对 $400$ 格点的共同回返、缺少一次谐波时的余弦估计，以及正负单位系数三项关系中的小弧。该情形的均值下界为 $1/1800$。分别取严格低于两个均值下界的密度常数，再由平均收敛取得正余量和时间门槛 \cite{lean,arcs}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.LonelyRunner.ShortRelationsLowerDensity}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 quietsmile \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{ShortRelationsLowerDensity.lean}。本地来源提交 \texttt{15a3a11d3bc3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationsLowerDensity/lean/Conjectures/LonelyRunner/ShortRelationsLowerDensity.lean#L4}{查阅来源}。
+\bibitem{arcs} quietsmile. 闭坏弧的三角多项式包夹。归档证明按 Apache 2.0 许可改编相关模块。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/00540b3f74f1908e6fb328d8555c56dbc03d811f}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-short-relations-lower-density}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/470a2fcb12e2ecd2e4488a8a02c028150010d683}{查阅来源}。
+\end{thebibliography}
+\end{document}

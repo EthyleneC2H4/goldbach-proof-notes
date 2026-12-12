@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{短关系下共同单位的系数上界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={短关系下共同单位的系数上界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+九条短稀疏关系把十一维余数向量限制在低秩整数格的模像中。对大模数用秩二格的短向量，对较小模数直接对非零倍数取平均。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+\begin{theorem}
+设 $p\ge10^{12}$ 为素数，$u\in(\ZZ/p\ZZ)^{11}$ 的每个坐标非零。假设有九条在模 $p$ 下线性无关的整数行 $h_i$，各行至多三个非零坐标，系数绝对值至多为 $19$，且 $h_i\cdot u=0$。则存在 $U\ne0$ 与非零整数 $a_1,\ldots,a_{11}$，使
+\[
+ u_j=a_jU\pmod p,\qquad
+ \left(\sum_j |a_j|\right)^2\le575029477442178\,p.
+\]
+\end{theorem}
+
+\begin{proof}[证明要点]
+设 $C=52275407040198$。若 $p\le C$，在非零 $\lambda$ 上平均 $\lambda u$ 各坐标的最小绝对代表。每个坐标遍历所有非零模类，故某个 $\lambda$ 的代表向量绝对值之和至多为 $11(p+1)/4$。代入 $11\le p\le C$ 得到所需平方界，取 $U=\lambda^{-1}$。
+
+若 $p>C$，九行的整数核是秩二格，其基的模像张成模 $p$ 的核。格中拉回 $\langle u\rangle$ 得到指数 $p$ 的子格。核基张成的平行四边形面积平方至多为 $(3\cdot19^2)^9$，上界来自行 Gram 行列式和整数核的行列式比较。转入子格后，该面积平方乘以 $p^2$。在面积平方固定且为正的向量对中取首向量最短者，从第二向量减去首向量的最近整数倍，得到
+$3\|a\|_2^4\le4p^2(3\cdot19^2)^9$，故 $\|a\|_2^2\le Cp$。
+
+若 $a$ 模 $p$ 为零，其平方范数至少为 $p^2$，与 $Cp<p^2$ 矛盾。于是 $a$ 模 $p$ 是 $u$ 的非零倍数。取倒数作 $U$，再用
+$\|a\|_1^2\le11\|a\|_2^2$ 和 $11C=575029477442178$ 完成证明 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.LonelyRunner.ShortRelationCommonUnitCoefficientBound}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 sputnikl957 \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{ShortRelationCommonUnitCoefficientBound.lean}。本地来源提交 \texttt{e298baba0886}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationCommonUnitCoefficientBound/lean/Conjectures/LonelyRunner/ShortRelationCommonUnitCoefficientBound.lean#L638}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-short-relation-common-unit-coefficient-bound}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/14d9b259cd94796f988f76bd0b770635741524b2}{查阅来源}。
+\end{thebibliography}
+\end{document}

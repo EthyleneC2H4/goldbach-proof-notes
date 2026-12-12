@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{陈氏第二带单标记的算术主项}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={陈氏第二带单标记的算术主项},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+保留筛截止 $N^{.090}$，将标记区间改为 $[N^{.152},N^{.176})$。第二带单标记的归一化算术主项有独立的积分和有理上界。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+令 $a=.090$、$\ell=.152$、$b=.176$、$\vartheta=.559$，$V_N$ 为筛截止 $N^a$ 的欧拉积，$H_N$ 为陈氏主尺度。用 $F,u_F$ 分别表示源码中的上筛函数和其积分归一化，令
+\[
+ M_1(N)=\tfrac35\operatorname{li}_2(N)V_N
+ \!\!\!\sum_{\substack{N^\ell\le r<N^b\\r\ \mathrm{prime},\ r\nmid N}}
+         \frac{F((\vartheta-\log r/\log N)/a)}{r-1}.
+\]
+
+\begin{theorem}
+沿偶数趋于无穷时，$M_1(N)/H_N$ 趋于
+\[
+ I_1=\tfrac{12}{5}\int_\ell^b
+       \frac{u_F((\vartheta-t)/a)}{t(\vartheta-t)}\,dt.
+\]
+有 $I_1<1.1074$，且每个充分大的偶数满足 $M_1(N)<1.1075H_N$。
+\end{theorem}
+
+\begin{proof}[证明要点]
+加权素数区间和给出标记变量的极限，筛欧拉积与 $\operatorname{li}_2$ 的极限给出剩余归一化系数。取 $12$ 个等宽段，其节点为 $x_j=(152+2j)/1000$。每段用右端 $x_{j+1}$ 在 $189$ 倍网格上向下取整的参数控制上筛函数，再用分母倒数的分段上界求出有理面积。首末网格索引为 $850$ 与 $804$，总有理上和小于 $1.1074$。严格的极限间隙给出 $1.1075$ 的逐点上界。本命题的量是算术主项 $M_1$ \cite{chen,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{ChenComplementResearch.SecondSingle.arithmeticMain_eventually_lt}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{SecondSingleQuadrature.lean}。本地来源提交 \texttt{67ac9e71e5d3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SecondSingletonArithmeticMain/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/SecondSingleQuadrature.lean#L156}{查阅来源}。
+\bibitem{chen} Z. Guo, N. Z. Li, Z. Luo, Z. Shen, and Z. Yan. \emph{An explicit threshold for $(1+1.70)$ in Goldbach's problem and a bound for all even integers}. arXiv:2612.04463 (2026). \href{https://arxiv.org/abs/2612.04463}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{查阅来源}。
+\end{thebibliography}
+\end{document}

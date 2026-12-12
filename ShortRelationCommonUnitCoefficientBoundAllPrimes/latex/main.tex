@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{任意素数模下的共同单位系数上界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={任意素数模下的共同单位系数上界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+在保持九条短稀疏关系的全部假设时，共同单位的系数界可推广到任意素数模数。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+\begin{theorem}
+设 $p$ 为素数，$u\in(\ZZ/p\ZZ)^{11}$ 的每个坐标非零。若模 $p$ 存在九条线性无关的整数关系 $h_i\cdot u=0$，且每行至多有三个非零系数、各系数绝对值至多 $19$，则存在 $U\ne0$ 与非零整数 $a_j$ 满足
+\[
+ u_j=a_jU\pmod p,\qquad
+ \left(\sum_j |a_j|\right)^2\le575029477442178\,p.
+\]
+\end{theorem}
+
+\begin{proof}
+当 $p\ge11$ 时，沿用归档母证明的两个内部引理。分界 $C=52275407040198$ 以下，以非零倍数的最小绝对代表均值得到共同单位。$p>C$ 时以九条关系构造平面格，并从子格的短向量取得相同的系数界。这两个接口覆盖 $p\ge11$ 的全区间 \cite{original}。
+
+当 $p<11$ 时，取 $U=1$，$a_j$ 为 $u_j$ 的最小绝对代表。每个 $a_j$ 非零且 $|a_j|\le\lfloor p/2\rfloor$，所以 $\sum_j|a_j|\le55$。直接比较 $55^2\le575029477442178\,p$ 即可。Lean 按 $p\ge11$ 分情况，并在独立入口中保留原题的全部关系假设 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{ShortUnit.all_primes}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{AllPrimes.lean}。本地加强版，母证明来源提交 \texttt{e298baba0886}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationCommonUnitCoefficientBoundAllPrimes/lean/AllPrimes.lean#L19}{查阅来源}。
+\bibitem{original} 原命题的配套证明说明。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ShortRelationCommonUnitCoefficientBound/proof.pdf}{查阅来源}。
+\end{thebibliography}
+\end{document}

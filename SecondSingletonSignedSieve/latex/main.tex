@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{保留带符号余项的 Rosser 上筛公式}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={保留带符号余项的 Rosser 上筛公式},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+在预筛与 Rosser--Iwaniec 上筛的组合中保留双重余项的原始符号，并证明其绝对值受原绝对余项表达式控制。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+设 $Q,P'$ 为互不相交的有限素数集合，$a_n\ge0$ 为有限权列，$X\ge0$ 为规模，$g$ 为筛密度。用 $A_m=\sum_{m\mid n}a_n$ 表示约数质量，$g_m$ 表示素因子密度积。取 $1<z\le D$，$s=\log D/\log z$。假设预筛欧拉积 $V(g,Q)\ge0$，$P'$ 中素数小于 $z$，密度在 $[0,1]$，并满足全水平 Mertens 条件，参数 $0<\varepsilon\le1/74$。记 $U_\varepsilon(s)$ 为源文件中的显式上筛函数。
+
+\begin{theorem}
+在上述上筛前提下，筛后质量满足
+\[
+ S(a,Q\cup P')\le U_\varepsilon(s)X V(g,Q\cup P')+R_\pm,
+\]
+其中
+\[
+ R_\pm=\sum_{S\subseteq Q}
+        \sum_{\substack{T\subseteq P'\\D^+(D,T)}}
+        (-1)^{|S|+|T|}(A_{m(S,T)}-g_{m(S,T)}X),
+ \qquad m(S,T)=\prod_{p\in S\cup T}p .
+\]
+此外 $|R_\pm|$ 至多为对相同指标逐项取绝对值的余项和。
+\end{theorem}
+
+\begin{proof}[证明要点]
+对预筛使用完整的容斥恒等式，对剩余素数应用 Rosser 上筛的点态不等式。由于 $Q,P'$ 不交，每个有效对 $(S,T)$ 对应平方自由的 $m(S,T)$，符号为预筛与上筛符号之积。展开 $A_m=g_mX+(A_m-g_mX)$，乘法性使主项分离，应用上筛的显式主项估计。原来的带符号余项原样保留，最后以三角不等式给出绝对值比较。源码还计算空集、单素数预筛，以及单素数时 $D^+(D,\{p\})\iff p^3<D$ 的边界 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{ChenComplementResearch.SecondSingle.upper_explicit_with_X_signed}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{SecondSingleSigned.lean}。本地来源提交 \texttt{67ac9e71e5d3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SecondSingletonSignedSieve/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/SecondSingleSigned.lean#L171}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{查阅来源}。
+\end{thebibliography}
+\end{document}

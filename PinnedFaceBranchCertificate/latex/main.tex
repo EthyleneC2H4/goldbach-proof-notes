@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{指定边界的分支证书}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={指定边界的分支证书},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+把十九个跑者中预先指定的边界相位转成有限同余条件，再用小周期拆分和大周期二分构造分支证书。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+设 $v_1,\ldots,v_{19}$ 为正整数。对每个坐标指定相位位于开区间 $(1/20,19/20)$ 或恰等于两个端点之一。记开坐标集为 $O$，假设 $|O|\le9$。令 $g$ 为其余速度的最大公因数，$e_i\in\{1,19\}$ 是边界坐标的端点分子。
+
+\begin{theorem}
+兼容的余类 $c\in[0,20)$ 至多一个，其中兼容指
+$c(v_i/g)\equiv e_i\pmod{20}$ 对每个边界坐标成立。存在满足指定面的正时间，当且仅当某个兼容 $c$ 和 $0\le j<g$ 使 $t=(c+20j)/(20g)$ 满足所有开坐标。对兼容 $c$，有限搜索给出解或空证书。剩余 $r$ 个坐标的子问题的叶数至多为
+\[
+ \prod_{i=0}^{r-1}\left\lfloor
+       \frac{10(i+1)}{9-i}\right\rfloor .
+\]
+\end{theorem}
+
+\begin{proof}[证明要点]
+每条边界等式使 $20v_i t$ 为整数，Bézout 恒等式给出 $20gt$ 为整数。约分后的边界速度互素，因而确定至多一个模 $20$ 余类。把 $j$ 减到模 $g$ 的代表元保留所有相位。兼容余类对应的时间为正，可直接用模 $20g$ 的严格不等式检查开坐标。
+
+一个子问题沿 $j=j_0+Lk$ 遍历，其中 $L\mid g$，且 $0\le k<g/L$。对待检查坐标 $i$，周期为 $d_i=g/\gcd(g,Lv_i)$。若某个 $d_i\le\lfloor 10r/(10-r)\rfloor$，按 $k\bmod d_i$ 分支。坏的余类可排除，好的余类递归时删去该坐标。若所有周期超过此阈值，在整段上以闭坏弧计数的和为预算，其值严格小于段长。该预算由整数取整和给出，对区间拆分可加，故二分时总有一个子段保留严格不等式，直至找到单点。对 $r$ 归纳给出叶数乘积以及每个返回值的正确性 \cite{lean,largeperiod}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.LonelyRunner.PinnedFaceBranchCertificate}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+平台采用的源码见上游发布提交 \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{PinnedFaceBranchCertificate.lean}。本地来源提交 \texttt{84b948fcc6bc}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/PinnedFaceBranchCertificate/lean/Conjectures/LonelyRunner/PinnedFaceBranchCertificate.lean#L1089}{查阅来源}。
+\bibitem{largeperiod} yuukiyuri-code. 大周期二分证书源文件。归档证明按 Apache 2.0 许可改编部分辅助引理。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c17d9a413b4b59ad0eb52eae98843a8b181da68a}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-pinned-face-branch-certificate}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/86432d5b7057ce23683fa112d8c9314f71b8c4e9}{查阅来源}。
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{齐次整除归约的改进维数界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={齐次整除归约的改进维数界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+重新跟踪齐次整除归约中的见证维数，把每组含 $\ell_i$ 条行时预留的坐标数收紧到 $\ell_i+2$。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+\begin{theorem}
+设原系统有 $n>0$ 个正整数变量，带齐次线性等式、严格正性条件及最大公因数整除或不整除谓词。若第 $i$ 组有 $\ell_i$ 条取最大公因数的行，则有限终端归约可取维数
+\[
+ 0<d\le n+\sum_i(\ell_i+2).
+\]
+每个终端解的整数线性像是原解，每个原解的某个正整数倍由终端解映出。终端整除闭包、最后支撑和有序正性条件与归档的原命题一致 \cite{original,lean}。
+\end{theorem}
+
+\begin{proof}[证明要点]
+在原构造的证书中，表达生成的整除等式时每条行只需一个乘数位置，表达不整除时使用公共除数、商与严格正余数对应的构造。两种情形的见证统一放入 $\ell_i+2$ 个附加位置。零行和空列表由原构造的边界情形处理。
+
+新入口保留乘子和商界两个命题。先由 \path{exact_size} 对所有证书位置的有限类型计数，再由 \path{tight_family} 用这一精确基数作为降维归约的初始维数。随后的有序参数化及严格降维步骤至多保留已有维数，使收紧后的上界传递到各终端 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{TighterHomogeneousDivisibilityReduction}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{Tighter.lean}。本地加强版，母证明来源提交 \texttt{a3520bda0835}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TighterHomogeneousDivisibilityReduction/lean/Tighter.lean#L137}{查阅来源}。
+\bibitem{original} 原命题的配套证明说明。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HomogeneousDivisibilityReduction/proof.pdf}{查阅来源}。
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{齐次整除系统的有限归约}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={齐次整除系统的有限归约},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+含线性等式、正性与最大公因数整除谓词的齐次整数系统，可归约为有限个带有序正坐标的线性整除系统。归约在两个方向上保留解，并允许在回收原解时乘以正整数。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+对整数行 $h$ 写 $h(x)=h\cdot x$。给定若干等式 $h(x)=0$ 和严格不等式 $h(x)>0$，以及按位指定真假的谓词
+\[
+ \gcd\bigl(|g_{i1}(x)|,\ldots,|g_{i\ell_i}(x)|\bigr)
+    \mid u_i(x).
+\]
+原系统还要求 $x$ 的各坐标为正。空列表的最大公因数取 $0$。
+
+\begin{theorem}
+对 $n>0$，存在有限族终端系统。每个终端的维数 $d$ 满足
+$0<d\le n+\sum_i(2\ell_i+2)$，并要求坐标为正且非降，另有若干非负整系数行间的整除条件。每个终端解经整数线性映射落回原系统。反之，对每个原解 $x$，某个终端解的像为 $Cx$，其中 $C\in\NN$ 且 $C>0$。终端行还满足归档源码中以最后非零支撑和有理整除闭包表述的条件。
+\end{theorem}
+
+\begin{proof}[证明要点]
+把最大公因数整除写成各个 $g_{ij}(x)$ 的整数倍数所成的和。不整除则可用公共除数与严格正余数表达，并分别处理除数列表恒零的情形。固定符号模式后选整数代表向量，通过减去最大的可行有理倍数并清分母，使至少一条新的线性形式变为零。对子空间维数归纳得到有限的生成向量选择。系数可排列为有序正坐标。
+
+对于 $d_i(x)\mid l_i(x)$，考察从 $d_i$ 出发并沿整除条件闭合的有理子空间。统一清分母后，闭包内行值的固定整数倍均被 $d_i(x)$ 整除。若其中有在最后支撑范围内且与 $d_i$ 独立的行，正性和坐标次序界定商的绝对值。枚举有限个商就在每个分支增加一个独立齐次等式，直到满足终端条件。构造在 Lean 中给出两向见证及维数界 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.LonelyRunner.HomogeneousDivisibilityReduction}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+平台采用的源码见上游发布提交 \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{HomogeneousDivisibilityReduction.lean}。本地来源提交 \texttt{a3520bda0835}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HomogeneousDivisibilityReduction/lean/Conjectures/LonelyRunner/HomogeneousDivisibilityReduction.lean#L1085}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-homogeneous-divisibility-reduction}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/40abcdf02a79903f0c8803cbcb67f08438d2bec5}{查阅来源}。
+\end{thebibliography}
+\end{document}

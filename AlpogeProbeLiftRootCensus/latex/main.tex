@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{二次同余的素数幂模根数}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={二次同余的素数幂模根数},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+通过比较深度 $k$ 与 $2\nu_p(N)$，可把 $x(N-x)\equiv0\pmod{p^k}$ 的根分成一个或两个明确的剩余类。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+\begin{theorem}
+设 $N>0$，$p$ 为素数，$k\ge1$，记 $v=\nu_p(N)$。在 $0\le x<p^k$ 中满足 $p^k\mid x(N-x)$ 的个数为
+\[
+ \begin{cases}
+ p^{\lfloor k/2\rfloor},& k\le2v,\\
+ 2p^v,& k>2v.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+若 $k\le2v$，令 $t=\lceil k/2\rceil\le v$。产品被 $p^k$ 整除时，可在两因子间分配总指数 $k$，于是至少一个因子被 $p^t$ 整除。由于 $p^t\mid N$，另一个也被 $p^t$ 整除。反过来两个因子的总指数至少为 $2t$，故根恰为 $x\equiv0\pmod{p^t}$，其数为 $p^{k-t}$。
+
+若 $k>2v$，令 $t=k-v>v$。两因子不能同时被 $p^{v+1}$ 整除，因为它们的和是 $N$。要使总指数达到 $k$，其中一因子必须被 $p^t$ 整除。此时另一因子的指数恰为 $v$。因此根对应 $x\equiv0,N\pmod{p^t}$，两类不交，各有 $p^{k-t}$ 个代表。包括某个因子为零的情况，Lean 用素数幂整除的分拆及有限余类计数形式化这些等价 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.AlpogeProbeLiftRootCensus}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 nuittk \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{AlpogeProbeLiftRootCensus.lean}。本地来源提交 \texttt{772828d3767c}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeLiftRootCensus/lean/Conjectures/Goldbach/AlpogeProbeLiftRootCensus.lean#L72}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-lift-root-census}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e3c5d747998752e0caaae92168da771931d541f7}{查阅来源}。
+\end{thebibliography}
+\end{document}

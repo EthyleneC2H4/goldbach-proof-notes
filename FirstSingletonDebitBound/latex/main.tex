@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{陈氏第一带单标记的真实计数上界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={陈氏第一带单标记的真实计数上界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+把第一带的标记计数嵌入普通上筛。以已证算术主项和半水平以下的分布误差，控制每个充分大偶数的真实扣项。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+对素数 $p\le N$，记 $n=N-p$。当 $n>1$、$n$ 平方自由且最小素因子至少为 $N^{.090}$ 时，对每个满足 $N^{.090}\le r<N^{.152}$ 的不同素因子 $r\mid n$ 计 $1/2$。设所有费用为 $B_0(N)$，并令
+\[
+ H_N=\left(\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)\right)
+     \left(\prod_{\substack{p>2\\p\mid N}}\frac{p-1}{p-2}\right)
+             \frac{N}{(\log N)^2},
+\]
+其中乘积对素数取遍。
+
+\begin{theorem}
+存在 $T\ge4$，使每个偶数 $N\ge T$ 都满足 $B_0(N)<3.3174H_N$。
+\end{theorem}
+
+\begin{proof}[证明要点]
+交换标记 $r$ 与素数 $p$ 的有限求和次序。若 $r\nmid N$，上筛中的除数条件对应模 $rd$ 的指定素数进展。预筛后使用总水平 $N^{.499}$，并将分布所需的总模数放在 $N^{.4995}$ 内。同一总模数的标记重数受约数个数控制，故带约数权的素数分布定理给出 $o(H_N)$ 的筛余项。主项对充分大偶数严格小于 $3.31733H_N$。
+
+若 $r\mid N$，则 $r\mid N-p$ 强迫 $p=r$。第一带内整除 $N$ 的标记至多十一枚，总费用至多 $11/2$。用 $H_N$ 的增长吸收此项，同时以 $3.3174-3.31733$ 的间隙容纳筛误差。归档中的欧拉积等式核对这里的 $H_N$ 与形式化主尺度一致 \cite{firstmain,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{ChenComplementResearch.FirstSingle.firstSingletonDebit_eventually_lt}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{FirstSingleCount.lean}。本地来源提交 \texttt{67ac9e71e5d3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FirstSingletonDebitBound/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/FirstSingleCount.lean#L206}{查阅来源}。
+\bibitem{firstmain} 陈氏第一带单标记的算术主项。配套证明说明。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FirstSingletonArithmeticMain/proof.pdf}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{查阅来源}。
+\end{thebibliography}
+\end{document}

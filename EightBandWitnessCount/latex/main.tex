@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{陈氏八区间权的见证计数不等式}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={陈氏八区间权的见证计数不等式},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+八区间初始权重将筛和转化为不同素数见证的下界。三个以上素因子的补数通过扣除正权处理。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+对 $p\le N$ 的素数，设 $n=N-p$。归档权重 $W_N(n)$ 在 $n>1$、平方自由且每个素因子的 $\log q/\log N$ 均落在 $[0.090,1)$ 时按八个区间计分，其他情形为零。区间端点依次为
+\[
+ .090,\ .152,\ .176,\ .196,\ .212,\ .218,\ .234,\ .292,\ 1.
+\]
+基准分数为 $10$，出现第一带因子时为 $8$。逐带单项扣分为
+$(5,6,6,5,5,4,3,0)$，成对加分取源文件中的对称表，最终权重为总分除以 $10$。记 $\Omega(n)$ 为素因子列表的长度，令 $V_N$ 为可写成 $N=p+rq$ 的素数 $p$ 的集合，其中 $q$ 为素数，$r=1$ 或 $r$ 为素数，且 $r\le q$。
+
+\begin{theorem}
+对每个自然数 $N$，
+\[
+ \sum_{\substack{p\le N\\p\ \mathrm{prime}}} W_N(N-p)
+ -\!\!\sum_{\substack{p\le N\\p\ \mathrm{prime}\\\Omega(N-p)\ge3}}
+          \max(W_N(N-p),0)\ \le\ |V_N|.
+\]
+\end{theorem}
+
+\begin{proof}
+逐个检查素数 $p$ 的净贡献。若 $\Omega(n)\ge3$，扣除正部后贡献至多为零。若 $\Omega(n)\le2$ 且权重有贡献，从 $n>1$ 及其素因子列表抽取 $r,q$，于是 $p$ 是一个见证。
+
+在至多两个因子的情形，初始分数至多为十分，单因子扣分非负，两因子的合计扣分至少为对应的成对加分。Lean 对八个单项和 $8\times8$ 表逐项检查这些有限不等式，因此每个见证至多贡献 $1$。求和后右侧是见证指示函数之和，每个 $p$ 仅计一次 \cite{chen,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{ChenComplementResearch.EightBand.initial_weight_sum_le_witnesses}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{EightBandWeight.lean}。本地来源提交 \texttt{67ac9e71e5d3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/EightBandWitnessCount/lean/Conjectures/Goldbach/WeakChenUnrestrictedComplementMass/EightBandWeight.lean#L93}{查阅来源}。
+\bibitem{chen} Z. Guo, N. Z. Li, Z. Luo, Z. Shen, and Z. Yan. \emph{An explicit threshold for $(1+1.70)$ in Goldbach's problem and a bound for all even integers}. arXiv:2612.04463 (2026). \href{https://arxiv.org/abs/2612.04463}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-unrestricted-complement-mass}{查阅来源}。
+\end{thebibliography}
+\end{document}

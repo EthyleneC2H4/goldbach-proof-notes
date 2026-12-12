@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{有序三素因子池的总量上界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={有序三素因子池的总量上界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+固定阈值 $\alpha=251/1000$，用素数倒数和与对数加权计数控制满足乘积截断的全部有序三元组。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+\begin{theorem}
+记 $T(X)$ 为有序素数三元组 $(a,b,c)$ 的集合，其中每个因子严格大于 $X^\alpha$，且 $4abc+1\le X$。存在 $X_0\ge3$，使每个整数 $X\ge X_0$ 满足
+\[
+ |T(X)|\le\frac{29}{100}\frac{X}{\log X}.
+\]
+集合允许坐标重复。
+\end{theorem}
+
+\begin{proof}[证明要点]
+由于每个因子大于 $X^{1/4}$，任取前两因子，必有 $ab<X^{3/4}$。按 $\log p/\log X$ 把素数分入固定区间，利用区间素数倒数和上界，对满足该乘积条件的格子求和。有限表格给出充分大 $X$ 下的估计 $\sum_{a,b}(ab)^{-1}\le 37/100$。
+
+对乘积至多 $R$ 的三元组按 $\log c$ 加权，使用充分大参数处的 $\vartheta(y)\le(101/100)y$，得加权和至多 $(101/100)R(37/100)$。在 $abc\le X^{99/100}$ 的区域，每项至少为 $\tfrac14\log X$，因此点数乘 $\log X$ 至多为 $2X^{99/100}$。对其余区域，$\log(abc)>(99/100)\log X$。全域的对称性使 $\log(abc)$ 的总和等于 $\log c$ 总和的三倍。取 $R=X/4$，得到剩余点数乘 $\log X$ 至多为 $(57/200)X$。吸收 $2X^{99/100}$ 得最终常数 $29/100$ \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.HeathBrownArtin.orderedFactorTriples_hbAlpha_card_le_29}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{OrderedTripleMass.lean}。本地来源提交 \texttt{f9e90b7c250b}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OrderedFactorTriplesMassBound/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/OrderedTripleMass.lean#L359}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{查阅来源}。
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{Granville 素数区间的扭转距离下界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={Granville 素数区间的扭转距离下界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+若复数函数在某个素数区间内为纯相位，则该区间的倒数和与扭转和给出一个统一的距离下界。证明需要跟踪共轭和频率区间。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+设 $2\le Y\le U\le X$，$Q\ge1$，$P=\{p:Y<p\le U,\ p\text{ 为素数}\}$。设每个素数上 $|f(p)|\le1$，且 $p\in P$ 时 $f(p)=p^{i\tau}$。假设
+\[
+ \left|\sum_{p\in P}p^{-1}
+       -(\log\log U-\log\log Y)\right|\le D.
+\]
+又设对所有 $1\le q\le Q$、模 $q$ 的 Dirichlet 特征 $\chi$，以及满足
+$|\tau|-X\le |u|\le|\tau|+X$ 的 $u$，均有
+$|\operatorname{Re}\sum_{p\in P}\chi(p)p^{iu}/p|\le B$。
+
+\begin{theorem}
+令 $M$ 为对上述 $q,\chi$ 和 $|t|\le X$ 取遍后，下式的下确界
+\[
+ \sum_{p\le X}\frac{1-\operatorname{Re}
+                   (f(p)\overline{\chi(p)p^{it}})}{p}.
+\]
+则 $M\ge\log\log U-\log\log Y-D-B$。
+\end{theorem}
+
+\begin{proof}
+每个素数项非负，因为乘积的模至多为 $1$。保留区间 $P$ 的项，并用实部在整体共轭下不变，把乘积的实部写成
+$\operatorname{Re}(\chi(p)p^{i(t-\tau)})$。三角不等式及其反向形式给出
+$|\tau|-X\le |t-\tau|\le|\tau|+X$。于是区间倒数和减去扭转实部之和，至少是所求下界。模 $1$ 的平凡特征和 $t=0$ 提供一个候选，因此下界可传递至 $M$ \cite{granville,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.GranvillePrimeBandDistance}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 seancorliss39-maker \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{GranvillePrimeBandDistance.lean}。本地来源提交 \texttt{19459da6a3fa}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GranvillePrimeBandDistance/lean/Conjectures/Goldbach/GranvillePrimeBandDistance.lean#L17}{查阅来源}。
+\bibitem{granville} Goldbach-Proofs. Granville 素数区间证明原稿。 \href{https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/granville.tex#L61-L85}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-prime-band-distance}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ca391aafa825a7481d3cd4527373032bc8fd8f36}{查阅来源}。
+\end{thebibliography}
+\end{document}

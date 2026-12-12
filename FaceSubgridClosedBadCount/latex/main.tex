@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{边界子格点上的闭坏弧计数}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={边界子格点上的闭坏弧计数},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+整数速度在边界子格点上的相位按一个循环排列。每个可达相位有同样多的原像，由此得到闭坏弧的点数与比例上界。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+取 $g,L\in\NN$，$g,L>0$ 且 $L\mid g$，再取 $v\in\ZZ$ 和 $a\in\RR$。定义
+\[
+ h=g/L,\quad d=g/\gcd(g,|Lv|),\quad
+ \phi(k)=\{a+Lvk/g\}\quad(0\le k<h).
+\]
+这里 $\{\cdot\}$ 为小数部分。若 $\phi(k)\le1/20$ 或 $\phi(k)\ge19/20$，称 $k$ 为坏点，记全体坏点为 $B$。
+
+\begin{theorem}
+有 $d>0$ 且 $d\mid h$。形如 $\{a+j/d\}$（$0\le j<d$）的相位各有 $h/d$ 个原像，其余相位的原像为空。此外
+\[
+ |B|\le (h/d)(\lfloor d/10\rfloor+1),
+ \qquad |B|/h\le 1/10+1/d .
+\]
+\end{theorem}
+
+\begin{proof}
+写 $c=\gcd(h,|v|)$，则 $h=cd$ 且 $v=cu$，其中 $u$ 和 $d$ 互素。相位只依赖 $uk\bmod d$，模 $d$ 乘以 $u$ 是置换，每个余类在 $0\le k<h$ 中出现 $c$ 次。这个论证同样涵盖 $d=1$ 的常相位。
+
+圆上的闭坏弧可提升到 $[-1/20,1/20]$。把落在其中的相位提升后作仿射缩放，得到一个长度为 $d/10$ 的实区间内的不同整数，所以至多有 $\lfloor d/10\rfloor+1$ 个相位。乘以每个相位的原像数并除以 $h$，得到两个界 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.LonelyRunner.FaceSubgridClosedBadCount}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 yuukiyuri-code \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{FaceSubgridClosedBadCount.lean}。本地来源提交 \texttt{799dd9a540f3}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FaceSubgridClosedBadCount/lean/Conjectures/LonelyRunner/FaceSubgridClosedBadCount.lean#L137}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-face-subgrid-closed-bad-count}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7dc0e934a2d5a950478b9438e82ea8af04ed2811}{查阅来源}。
+\end{thebibliography}
+\end{document}

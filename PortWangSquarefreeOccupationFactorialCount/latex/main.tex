@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{五区间平方自由分解的阶乘重数}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={五区间平方自由分解的阶乘重数},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+给定一个平方自由整数，把其素因子按五个区间分组，并在组内重新排列。最终有标号列表的个数等于五组占位数的阶乘之积。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+设 $N,m\in\NN$，且 $m$ 平方自由。以
+\[
+ N^{31/200},\quad N^{25/128},\quad N^{29/125},\quad N^{29/100}
+\]
+为阈值，依次通过严格小于测试把 $m$ 的素因子分入编号 $0,\ldots,4$ 的五组。记各组列表为 $L_i$，长度为 $e_i$。排列族的每个分量都是 $L_i$ 的一个排列，输出列表按 $4,3,2,1,0$ 的顺序连接。
+
+\begin{theorem}
+不同输出列表的个数为 $\prod_{i=0}^{4} e_i!$。
+\end{theorem}
+
+\begin{proof}
+平方自由性给出素因子列表无重复，过滤得到的每个 $L_i$ 也无重复。因此每一组的排列集合恰有 $e_i!$ 个元素，包括空组的唯一空排列。Lean 用有限依赖积构造排列族，故排列族的基数是这些基数的乘积。
+
+连接映射的逆向恢复来自固定的组长。按 $e_4$ 切去首段，然后按 $e_3$ 切去下一段，依此取回所有分量。两个连接相等时，每一分量相等，故映射在排列族上单射。Lean 里的 \path{fiveBlockCard} 对任意分类函数给出这个基数恒等式，入口再代入五个阈值 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.PortWangSquarefreeOccupationFactorialCount}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 qubyyang \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{PortWangSquarefreeOccupationFactorialCount.lean}。本地来源提交 \texttt{822eb2f3a418}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/PortWangSquarefreeOccupationFactorialCount/lean/Conjectures/Goldbach/PortWangSquarefreeOccupationFactorialCount.lean#L51}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-port-wang-squarefree-occupation-factorial-count}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/4b7de3ff8dbd615354201602ce8081ca49448d3d}{查阅来源}。
+\end{thebibliography}
+\end{document}

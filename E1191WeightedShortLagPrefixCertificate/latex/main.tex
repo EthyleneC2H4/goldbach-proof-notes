@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{Erdős \#1191 的加权短差证书}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={Erdős \#1191 的加权短差证书},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+若一个延拓过程的势函数只能从尚未使用的短差获取费用，而终点要求严格超出全部费用，则规定的 Sidon 型延拓不存在。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+给定 $U\le X$、窗口宽度 $H$、初段 $B$、费用 $w(d)\in\NN$ 与配额 $q(t)$。记 $D_B$ 为 $B$ 的正差集合，可用短差集合为 $D=[1,H]\setminus D_B$，总预算为 $\sum_{d\in D}w(d)$。
+
+\begin{theorem}
+设势函数 $\Phi(t,R,k)$ 在初段的窗口和 $k=0$ 处从零开始。在达到下一时刻配额时，跳过新点的局部更新使 $\Phi$ 不增。加入新点 $t+1$ 时，若该点与初段各点的差避开 $D_B$，则允许的增量至多为 $\sum_{a\in R}w(t+1-a)$。窗口均按 $t<a+H$ 更新。若达到终点配额的每个状态的势函数严格超过总预算，则不存在正差互不重复、保留初段 $B$、且所有中间配额都满足的 $A\subseteq[1,X]$。
+\end{theorem}
+
+\begin{proof}
+假设有这样的延拓，沿实际的 $A$ 逐时刻扫描。保留窗口内已加入的点 $R_t$ 和新点数 $k_t$，另维护已收费的短差集合 $D_t$。初始 $D_U=\varnothing$。跳步沿用 $D_t$。加入 $t+1$ 时，窗口中的每个 $a$ 贡献 $1\le t+1-a\le H$。正差唯一性保证这些差在同一步互异、没有出现在 $B$ 的差集合中，也没有在此前收费，因为此前的差由右端点至多为 $t$ 的点对实现。
+
+因此费用可以加到 $D_t$ 的不交扩张上，依归纳始终有
+$\Phi(t,R_t,k_t)\le\sum_{d\in D_t}w(d)$。到达终点时由 $D_X\subseteq D$ 得到预算上界，与终点假设矛盾。Lean 将配额、两条局部更新和终点超支均作为显式假设 \cite{lean}。Sidon 集的背景见 \cite{sidon}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Erdos.E1191WeightedShortLagPrefixCertificate}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+平台采用的源码见上游发布提交 \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{E1191WeightedShortLagPrefixCertificate.lean}。本地来源提交 \texttt{ce225765e812}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/E1191WeightedShortLagPrefixCertificate/lean/Conjectures/Erdos/E1191WeightedShortLagPrefixCertificate.lean#L6}{查阅来源}。
+\bibitem{sidon} K. O'Bryant. \emph{On the Thickness of Infinite Generalized Sidon Sets, II}. arXiv:2607.23795v2 (2026). \href{https://arxiv.org/abs/2607.23795v2}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-erdos-e1191-weighted-short-lag-prefix-certificate}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/3f5a99b61b559e661d4aadf54bf96bbf4de151e9}{查阅来源}。
+\end{thebibliography}
+\end{document}

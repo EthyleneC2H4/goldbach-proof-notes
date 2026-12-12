@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{素数对的加法能量上界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={素数对的加法能量上界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+对集合 $S_N=\{x:x,N-x\text{ 均为素数}\}$，证明其加法能量在充分大的偶数尺度上至多为 $N^3/(\log N)^7$。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+设 $S_N$ 取在 $1\le x\le N-1$ 中，令
+\[
+ r_N(t)=|\{x\in S_N:x\le t,\ t-x\in S_N\}|,\qquad
+ E(N)=\sum_{t=0}^{2N} r_N(t)^2 .
+\]
+
+\begin{theorem}
+存在 $N_0$，使每个偶数 $N\ge N_0$ 满足
+$E(N)(\log N)^7\le N^3$。
+\end{theorem}
+
+\begin{proof}[证明要点]
+固定 $t\notin\{0,N,2N\}$ 后，一个有贡献的 $x$ 对应四个素数值
+$x,N-x,t-x,N-t+x$。对不整除
+$Nt|t-N|(2N-t)$ 的较大素数，四个值分别禁止一个不同的余类。在除去四个值中有小素数的边界个案后，利用中国剩余定理构造正交筛权。用对数一阶矩截断乘积，再估计判别式的素因子损失，得到
+\[
+ r_N(t)(\log N)^4\le C N(\log\log N)^8
+\]
+且 $C$ 对 $t$ 一致。小素数对应的至多 $4z$ 个例外已吸收到该界。
+
+其余三个 $t$ 直接用 $r_N(t)\le N$。因此总贡献有上界
+\[
+ E(N)\le C'\frac{N^3(\log\log N)^{16}}{(\log N)^8}+3N^2 .
+\]
+两项对充分大的 $N$ 均小于等于 $N^3/(2(\log N)^7)$。Lean 在 \path{energy_finite} 中显式核对这两项，最后用 \path{PairSieve.estimate} 给出统一门槛 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.AlpogeProbePairAdditiveEnergy}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 gfhdhytghd \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{AlpogeProbePairAdditiveEnergy.lean}。本地来源提交 \texttt{adfa9d667489}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbePairAdditiveEnergy/lean/Conjectures/Goldbach/AlpogeProbePairAdditiveEnergy.lean#L133}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-pair-additive-energy}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8c9eb62ef7117768b51178c93cf458edf041b69d}{查阅来源}。
+\end{thebibliography}
+\end{document}

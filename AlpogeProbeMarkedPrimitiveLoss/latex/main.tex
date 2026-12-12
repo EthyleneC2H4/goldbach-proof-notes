@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{标记素因子的公共缩放损失}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={标记素因子的公共缩放损失},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+同时缩放 $a$、$b$ 与 $a+b$ 时，根基的变化正好由缩放因子与原乘积的公共素因子决定。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+记 $R(n)=\prod_{p\mid n}p$，乘积遍历不同的素数，取 $R(1)=1$。
+
+\begin{theorem}
+若 $a,b,d$ 均为正整数且 $M=ab(a+b)$，则
+\[
+ R\big((da)(db)(d(a+b))\big)R(\gcd(d,M))=R(d)R(M).
+\]
+\end{theorem}
+
+\begin{proof}
+三个被缩放因子的乘积等于 $d^3M$，与 $dM$ 有同一素因子支撑。令 $A$ 和 $B$ 分别为 $d,M$ 的素因子集合。并集给出 $dM$ 的支撑，交集给出 $\gcd(d,M)$ 的支撑。于是 $R(dM)R(\gcd(d,M))$ 把并集内的素数各计一次，并把交集内的素数再计一次，与 $R(d)R(M)$ 的重数完全相同。Lean 通过有限集合的并交乘积恒等式把这一计数应用于正整数素因子集合 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.AlpogeProbeMarkedPrimitiveLoss}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 zhupengshao-star \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{AlpogeProbeMarkedPrimitiveLoss.lean}。本地来源提交 \texttt{be280c6e1570}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeMarkedPrimitiveLoss/lean/Conjectures/Goldbach/AlpogeProbeMarkedPrimitiveLoss.lean#L4}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-marked-primitive-loss}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/1c313f480de12e5debc62475632c43618df487ae}{查阅来源}。
+\end{thebibliography}
+\end{document}

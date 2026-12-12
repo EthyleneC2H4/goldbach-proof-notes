@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{标记计数的大平方因子尾部}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={标记计数的大平方因子尾部},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+当 $x$ 或其补数 $N-x$ 含有大平方因子时，可用整数除法的望远镜不等式直接给出异常点个数。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+\begin{theorem}
+给定整数 $N,D\ge2$，设
+\[
+ A=\{1\le x<N:\ \exists d\ge D,\ d^2\mid x
+                            \text{ 或 }d^2\mid N-x\}.
+\]
+则 $|A|(D-1)\le2N$。
+\end{theorem}
+
+\begin{proof}
+对固定的 $d$，不超过 $N$ 的正倍数中，$d^2$ 的倍数恰有 $\lfloor N/d^2\rfloor$ 个。若某个这样的倍数存在，则 $d^2\le N$，故仅需考察有限个 $d$。Lean 在整数中验证
+\[
+ \left\lfloor\frac{N}{d^2}\right\rfloor+
+ \left\lfloor\frac{N}{d}\right\rfloor
+ \le \left\lfloor\frac{N}{d-1}\right\rfloor
+ \qquad(d\ge2).
+\]
+把左侧乘以 $(d-1)d$，第一项至多贡献 $N$，第二项至多贡献 $N(d-1)$，即可用整数除法的定义推出该不等式。对 $d\ge D$ 的有限段望远镜求和，一侧的并集至多有 $\lfloor N/(D-1)\rfloor$ 点。用映射 $x\mapsto N-x$ 得到另一侧的同一上界，然后使用并集界和 $(D-1)\lfloor N/(D-1)\rfloor\le N$ \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.AlpogeProbeMarkedAbundantTail}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+归档为本地版本。官网发布者为 nuittk \cite{public}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{AlpogeProbeMarkedAbundantTail.lean}。本地来源提交 \texttt{73efedc8e28c}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbeMarkedAbundantTail/lean/Conjectures/Goldbach/AlpogeProbeMarkedAbundantTail.lean#L50}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-alpoge-probe-marked-abundant-tail}{查阅来源}。
+\bibitem{public} Goldbach 上游发布提交。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/40b6a89573d41b67534e7191275a2471fd980b97}{查阅来源}。
+\end{thebibliography}
+\end{document}

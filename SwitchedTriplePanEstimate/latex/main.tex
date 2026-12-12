@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{切换三素因子计数的 Pan 余项界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={切换三素因子计数的 Pan 余项界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+将有序三素因子组的乘积截断分解为窄矩形的夹逼问题，证明平方根水平内的平均余项达到 $X/(\log X)^3$。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+令 $\alpha=251/1000$，$T(X)$ 是三个素因子均 $>X^\alpha$ 且 $4abc+1\le X$ 的有序三元组池。令 $A_d(X)$ 计数其中满足 $4abc+1\equiv53\pmod{240}$ 且 $d\mid4abc+1$ 的元组，$B_d(X)$ 计数其中 $abc$ 与 $60d$ 互素的元组。
+
+\begin{theorem}
+存在 $b,C>0$，使所有充分大的整数 $X$ 均满足
+\[
+ \sum_{\substack{1\le d\le\sqrt X/(\log X)^b\\(d,240)=1}}
+ \left|A_d(X)-\frac{B_d(X)}{\varphi(60d)}\right|
+ \le \frac{CX}{(\log X)^3}.
+\]
+\end{theorem}
+
+\begin{proof}[证明要点]
+对 $d$ 与 $240$ 互素，中国剩余定理把两条关于 $4abc+1$ 的条件改写为 $abc$ 模 $60d$ 的一个减缩剩余类。故主量自然是 $B_d(X)/\varphi(60d)$。
+
+写 $Y=\lfloor(X-1)/4\rfloor$，沿第一个素因子用一组窄区间 $[L,U]$ 分割。分别以 $bc\le\lfloor Y/U\rfloor$ 和 $bc\le\lfloor Y/L\rfloor$ 构造内外矩形。矩形分布引理对两端的绝对余项给出 $O(X/(\log X)^{40})$ 的界。内外之差由边界乘积区间控制，固定两个素数的乘积至多给出两种有序表示。将边界代价与相应模数的倒欧拉函数和配合，对全部区间求和，在选定的对数亏损 $b$ 下得到结论。归档源码分别核对区间覆盖唯一性、截断方向和余项合并 \cite{lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{Conjectures.Goldbach.HeathBrownArtin.switchedTriplePanEstimate_hbAlpha}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+题面及状态见研究台记录 \cite{task}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{TriplePanEstimate.lean}。本地来源提交 \texttt{f9e90b7c250b}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SwitchedTriplePanEstimate/lean/Conjectures/Goldbach/HeathBrownArtinFixedBaseLimsup/TriplePanEstimate.lean#L784}{查阅来源}。
+\bibitem{task} Goldbach 研究台题面。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-heath-brown-artin-fixed-base-limsup}{查阅来源}。
+\end{thebibliography}
+\end{document}

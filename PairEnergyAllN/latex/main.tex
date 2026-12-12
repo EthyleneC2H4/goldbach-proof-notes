@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{命题}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+
+\title{无需偶性假设的配对加法能量上界}
+\author{\upshape Goldbach 形式化证明归档}
+\hypersetup{pdftitle={无需偶性假设的配对加法能量上界},pdfauthor={Goldbach 形式化证明归档}}
+\begin{document}
+\begin{abstract}
+配对加法能量的核心筛估计对充分大的所有自然数成立。用独立 Lean 声明保留这一范围。
+\end{abstract}
+\maketitle
+
+\section{命题与证明}
+对自然数 $N$ 令
+\[
+ S_N=\{1\le x\le N-1:x,\ N-x\text{ 均为素数}\}.
+\]
+以 $r_N(t)$ 表示 $S_N$ 中和为 $t$ 的有序对数，能量为
+$E(N)=\sum_{0\le t\le2N}r_N(t)^2$。
+
+\begin{theorem}
+存在 $N_0\in\NN$，使每个 $N\ge N_0$ 都满足
+$E(N)(\log N)^7\le N^3$。
+\end{theorem}
+
+\begin{proof}
+同归档的配对能量证明一样，对 $t\notin\{0,N,2N\}$ 使用四个不同禁余类的筛界，在其余三个值上使用平凡界。判别式、筛权、截断及两个增长条件仅用 $N$ 的大小，因而 \path{PairSieve.estimate} 在自然数的趋于无穷滤子上直接成立。
+
+Lean 通过 \path{Filter.eventually_atTop.mp} 把该滤子陈述改写成存在门槛 $N_0$ 的陈述。文件中的两个入口分别核对带偶性谓词的原题和适用于所有充分大 $N$ 的版本。独立声明依赖随附的本地筛模块 \cite{original,lean}。
+\end{proof}
+
+\section{形式化与来源}
+主声明为 \path{PairEnergyAllN}。配套源码保留了归档时的声明和导入路径 \cite{lean}。
+\par\smallskip 本说明由 Codex 根据归档 Lean 源码起草。
+
+\begin{thebibliography}{9}
+\bibitem{lean} Lean 源码。\path{AllN.lean}。本地加强版，母证明来源提交 \texttt{adfa9d667489}。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/PairEnergyAllN/lean/AllN.lean#L14}{查阅来源}。
+\bibitem{original} 原命题的配套证明说明。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AlpogeProbePairAdditiveEnergy/proof.pdf}{查阅来源}。
+\end{thebibliography}
+\end{document}

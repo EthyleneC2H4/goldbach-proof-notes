@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.xdv
+*.synctex.gz
