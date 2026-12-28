@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{B12 双侧中心化边界残项的例外集界}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={B12 双侧中心化边界残项的例外集界},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+设 $B(n)$ 为冻结中心化相关。由平台两个精确输入，可将 $[X,2X]$ 内满足 $|B(n)|>\eta n$ 的偶数个数控制为 $O_{\eta,\varepsilon}(X^{3/4+\varepsilon})$。 \cite{source}
+\section{证明推导}
+用已验收的宽弧修正和素数到中心化相关的比较，将 $B(n)$ 写成深弧上两个带截断因子之积的第 $n$ 个 Fourier 系数加 $o(n)$。保存两个因子各自的有限 Parseval 界。对短因子的模数参数，在另一目标的深弧上仍有最小相位间隔。对长变量用 Cauchy，将这一间隔转成短因子的 $X^{7/8+o(1)}$ 上界。
+
+按四道截断的调和距离及两族嵌套弧的加权测度划分目标。每小组用固定代表的系数和弧，误差预留给 $\eta n$ 的严格阈值。随后在组内应用有限 Bessel，控制大 Fourier 系数的个数。Lean 的 \path{from_accepted} 按原始类型接收两个平台输入，完成充分大 $X$ 下的例外数不等式。 \cite{source,provenance}
+\section{适用范围与核验状态}
+依赖是两项已验收定理的精确陈述。本阶段把逐点任务归约到稀疏集合中的偶数，仍需处理其中的每个充分大成员。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1,ref2}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Rare.from_accepted}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12CenteredBoundaryBilateralResidual/lean/FrozenInputs.lean#L9}{\path{from_accepted}}
+\begin{Verbatim}
+theorem from_accepted (hw : (by
+  classical
+  exact
+    let E := fun t : Real => Complex.exp (((2 * Real.pi * t : Real) : Complex) * Complex.I)
+    let U := fun n : Nat => floor((n : Real) ^ (1 / 16 : Real))<U+208A>
+    let B<U+2081> := fun n : Nat => floor((n : Real) ^ (1 / 4 : Real))<U+208A>
+    let B<U+2082> := fun n : Nat => floor((n : Real) ^ (1 / 3 : Real))<U+208A>
+    let B<U+2083> := fun n : Nat => floor((n : Real) ^ (2 / 3 : Real))<U+208A>
+    let H : Nat  ->  Nat := fun n => 256 * B<U+2082> n * (Nat.log 2 (n + 2)) ^ 2
+    let W := fun n : Nat => {t : Real | exists  q a : Nat, 1 <= q  /\  q <= B<U+2082> n  /\  a <= q  /\ 
+      Nat.Coprime a q  /\  |t - (a : Real) / (q : Real)| <= (H n : Real) / ((q : Real) * (n : Real))}
+    let lamda := fun k : Nat => ArithmeticFunction.vonMangoldt k
+    let mu := fun d : Nat => ((ArithmeticFunction.moebius d : Int) : Real)
+    let S := fun (n : Nat) (v : Nat  ->  Real) (t : Real) =>
+       sum  k  in  Finset.range (n + 1), (v k : Complex) * E ((k : Real) * t)
+    let coeff := fun (n lo hi : Nat) (v : Nat  ->  Real) (m : Nat) =>
+       sum  a  in  m.divisors.filter (fun a => lo < a  /\  a <= hi  /\  U n < m / a),
+        ( sum  d  in  a.divisors.filter (fun d => U n < d), mu d) * v (m / a)
+    let F := fun n : Nat =>
+      intervalIntegral (fun t => (W n).indicator
+        (fun x => S n (coeff n (U n) (B<U+2081> n) lamda) x *
+          S n (coeff n (B<U+2081> n) (B<U+2082> n) lamda) x * E (-(n : Real) * x)) t)
+        (0 : Real) 1 MeasureTheory.volume
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12CenteredBoundaryBilateralResidual/lean/Bridge.lean#L7}{\path{G018Rare.for_the_published_record}}
+\begin{Verbatim}
+theorem G018Rare.for_the_published_record : (by
+  classical
+  exact
+    let U := fun n : Nat => floor((n : Real) ^ (1 / 16 : Real))<U+208A>
+    let B<U+2081> := fun n : Nat => floor((n : Real) ^ (1 / 4 : Real))<U+208A>
+    let B<U+2082> := fun n : Nat => floor((n : Real) ^ (1 / 3 : Real))<U+208A>
+    let P<U+2080> := fun n : Nat => floor((n : Real) ^ (1 / 64 : Real))<U+208A>
+    let mu := fun d : Nat => ((ArithmeticFunction.moebius d : Int) : Real)
+    let ram := fun (b m : Nat) =>
+       sum  d  in  b.divisors.filter (fun d => d  dvd  m), (d : Real) * mu (b / d)
+    let sch := fun (C b : Nat) =>
+       sum  t  in  (Finset.Icc 1 (C / b)).filter (fun t => Nat.Coprime t b),
+        mu t / (t : Real)
+    let qwave := fun (n C B m : Nat) =>
+       sum  p  in  (Finset.range (n + 1)).filter (fun p =>
+        Nat.Prime p  /\  P<U+2080> n < p  /\ 
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/B12/exceptional.md}
+\item \path{local-results/G018/verified/B12/Audit.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/FrozenInputs.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12CenteredBoundaryBilateralResidual/lean/FrozenInputs.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-b12-centered-boundary-bilateral-residual}{来源}.
+\bibitem{ref1} Wide-arc input. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/13de6120b06aefde56db14db14403cce263c4a52}{来源}.
+\bibitem{ref2} Centered comparison input. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fd83726da7f1d2b8d31bccda6c564ebaefcc304f}{来源}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{TH-8003 Signed Residuals with Five Fixed Symmetric Powers}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={TH-8003 Signed Residuals with Five Fixed Symmetric Powers},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The formal reduction for all four signed cells of TH-8003 retains the frozen denominators and main term. The latest route needs primitive-character distribution only for symmetric powers $m\in\{1,2,3,4,8\}$ and gives $O(Q/(\log n)^2)$ exceptional moduli. \cite{source}
+\section{Proof reconstruction}
+Rewrite both reflected masses for each sign as a fiber difference and keep their common denominator. The squared fiber budget separates the two sides. One route uses the original signed prefixes and the other uses fixed-degree approximation. The explicit degree-eight one-sided polynomial has certified constant term $962/3125$. A product of 600 factors and a tail estimate give the local Euler-product lower bound $3299/5000$.
+
+Comparing this finite model with $n/16$ leaves a margin of at least $n/50000$. The five primitive-character estimates from the paper pay for the approximation in a single application. An average bound and a union over the four signed cells then give simultaneous control. The Lean entry \path{from_five} takes the five specified estimates separately. \cite{source,provenance}
+\section{Scope and verification}
+The algebra, product bounds, model and transfer were recompiled for both local routes. The primitive-character estimate has a paper source and remains an explicit Lean hypothesis. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Fiber.from_five}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSignedResidual/lean/FiberFinal.lean#L15}{\path{unconditional_floor}}
+\begin{Verbatim}
+theorem unconditional_floor : fineFloor := by
+  intro n q he hq
+  exact (product_bound he q).trans_eq
+    (Conjectures.Goldbach.CosetNormalizedEuler n q hq).symm
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSignedResidual/lean/FiberFinal.lean#L20}{\path{five_rate}}
+\begin{Verbatim}
+theorem five_rate (h : forall  m  in  five, primitiveOne m) : residualRate :=
+  Five.transfer_minorants (F:=pilot) unconditional_floor
+    Conjectures.Goldbach.CosetBlockEnergyRate pilot_floor
+    (pilot_tame (fun m hm => tame_of_primitive (h m hm)))
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSignedResidual/lean/FiberFinal.lean#L25}{\path{from_five}}
+\begin{Verbatim}
+theorem from_five (h : forall  m  in  ({1,2,3,4,8} : Finset Nat), primitiveOne m) :
+    residualRate  /\  (by
+  classical
+  exact
+    let tau : Nat  ->  Int := fun n => ((Polynomial.X : Polynomial Int) *
+      ( prod  j  in  Finset.Icc 1 n, (1 - (Polynomial.X : Polynomial Int)^j)^24)).coeff n
+    let w := fun (s : Bool) (p : Nat) =>
+      if p.Prime  /\  decide (0 <= tau p) = s then Real.log p else 0
+    let F := fun n q r : Nat => (Finset.range (n+1)).filter (fun k => k%q=r)
+    let avg := fun (s : Bool) (n q k : Nat) =>
+      let D := F n q (k%q)
+      ( sum  i  in  D, w s i)/(D.card:Real)
+    let G := fun (s t : Bool) (n q : Nat) =>
+       sum  k  in  Finset.range (n+1), avg s n q k * avg t n q (n-k)
+    let E := fun (s t : Bool) (n q : Nat) =>
+       sum  k  in  Finset.range (n+1), (w s k - avg s n q k) * (w t (n-k) - avg t n q (n-k))
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/FiveModes/README.md}
+\item \path{local-results/G018/verified/Fiber/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/FiberFinal.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSignedResidual/lean/FiberFinal.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-b-hecke-signed-residual}{Source}.
+\bibitem{ref1} Thorner, Proposition 6.2. \href{https://arxiv.org/abs/2404.06482v2}{Source}.
+\end{thebibliography}
+\end{document}

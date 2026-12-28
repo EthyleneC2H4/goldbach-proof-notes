@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Eventual Goldbach and an Orbit from Some Positive Start}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Eventual Goldbach and an Orbit from Some Positive Start},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+There exists a positive starting value whose Li Jiamin orbit never reaches $1$ if and only if every sufficiently large even integer has a prime-pair representation. \cite{source}
+\section{Proof reconstruction}
+An orbit avoiding $1$ first reaches a positive multiple of four. The residue-one branch would eventually hit $1$, and residue two first halves. At residue three, write $x+1=2^am$ with odd $m$. One branch resets to a multiple of four. The other reaches $(3x+1)/2$ in two steps, lowering the binary valuation of the state plus one. Induction on $a$ gives the reset.
+
+After reset use $X(a,2)=2^a3-1$. Each round scans a fixed sum and advances only after finding a prime pair, so a surviving orbit forces representations throughout the tail. If $a$ were odd, the tail would contain $3a+8$, an odd number whose only possible prime split uses $2$ and the composite $3a+6$. Thus the tail is even. Conversely, for a threshold $T$, start at $X(2T+2,2)$. Positive-step transitions and the fixed-point argument show that the orbit avoids $1$. \cite{source,provenance}
+\section{Scope and verification}
+The platform published this equivalence under the account, with identical source bytes. Existence of a surviving orbit remains equivalent to the eventual prime-pair statement. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.LiJiaminEventualOrbitIff}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminEventualOrbitIff/lean/Conjectures/Goldbach/LiJiaminEventualOrbitIff.lean#L250}{\path{Conjectures.Goldbach.LiJiaminEventualOrbitIff}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiJiaminEventualOrbitIff : (by
+  classical
+  let bigOmega (n : Nat) : Nat := n.primeFactorsList.length
+  let P (x : Nat) : Nat :=
+    if x = 1 then 1
+    else if x % 4 = 3 then
+      if bigOmega ((x + 1) / 2).divisors.card = 2 then x + 1 else 3 * x + 1
+    else if x % 4 = 2 then x / 2
+    else if x % 4 = 1 then x - 4
+    else 6 * 2 ^ (bigOmega x) - 1
+  exact (exists  s : Nat, 0 < s  /\  forall  k : Nat, P^[k] s != 1)  <-> 
+    (exists  T : Nat, forall  N : Nat, T <= N  ->  Even N  -> 
+      exists  p q : Nat, Nat.Prime p  /\  Nat.Prime q  /\  p + q = N)) := by
+  exact <G018Eventual.forward,G018Eventual.reverse>
+\end{Verbatim}
+Originating commit \path{d0bf7565cf58b4903b9c1cb99f1e6b23141fd743}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/EventualOrbit/acceptance.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/LiJiaminEventualOrbitIff.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminEventualOrbitIff/lean/Conjectures/Goldbach/LiJiaminEventualOrbitIff.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-jiamin-eventual-orbit-iff}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d0bf7565cf58b4903b9c1cb99f1e6b23141fd743}{Source}.
+\end{thebibliography}
+\end{document}

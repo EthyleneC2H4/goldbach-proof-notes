@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\newCJKfontfamily\JiaminName{HaranoAjiMincho-Regular.otf}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{任意正起点轨道与充分大偶数的双素数表示}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={任意正起点轨道与充分大偶数的双素数表示},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+存在正整数起点使冻结的{\JiaminName 李嘉旻}轨道永不到 $1$，当且仅当所有充分大的偶数都有双素数表示。 \cite{source}
+\section{证明推导}
+先从任意避开 $1$ 的起点达到正的 $4$ 的倍数。模四余一的链到 $1$，余二先除二。余三时写 $x+1=2^a m$，$m$ 奇。一支直接达到四倍数，另一支经两步到 $(3x+1)/2$，其加一的二进赋值降低一。对 $a$ 归纳完成重置。
+
+重置后进入编码 $X(a,2)=2^a3-1$。轨道每轮扫描固定和，并在成功后转到下一和，故避开 $1$ 迫使整条尾序列都有素数分解。若 $a$ 奇，序列中的奇数 $3a+8$ 只能用 $2+(3a+6)$，其中第二项合数，矛盾。于是得到偶数尾段。反向给定阈值 $T$，选择 $X(2T+2,2)$，用每轮的正步数与不动点论证推出整条轨道避开 $1$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+该等价定理由平台以本人版本发布，源码与本地逐字节一致。正起点的存在性与偶数尾段的表示性仍通过等价联系。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.LiJiaminEventualOrbitIff}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminEventualOrbitIff/lean/Conjectures/Goldbach/LiJiaminEventualOrbitIff.lean#L250}{\path{Conjectures.Goldbach.LiJiaminEventualOrbitIff}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiJiaminEventualOrbitIff : (by
+  classical
+  let bigOmega (n : Nat) : Nat := n.primeFactorsList.length
+  let P (x : Nat) : Nat :=
+    if x = 1 then 1
+    else if x % 4 = 3 then
+      if bigOmega ((x + 1) / 2).divisors.card = 2 then x + 1 else 3 * x + 1
+    else if x % 4 = 2 then x / 2
+    else if x % 4 = 1 then x - 4
+    else 6 * 2 ^ (bigOmega x) - 1
+  exact (exists  s : Nat, 0 < s  /\  forall  k : Nat, P^[k] s != 1)  <-> 
+    (exists  T : Nat, forall  N : Nat, T <= N  ->  Even N  -> 
+      exists  p q : Nat, Nat.Prime p  /\  Nat.Prime q  /\  p + q = N)) := by
+  exact <G018Eventual.forward,G018Eventual.reverse>
+\end{Verbatim}
+源码提交 \path{d0bf7565cf58b4903b9c1cb99f1e6b23141fd743}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/EventualOrbit/acceptance.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/LiJiaminEventualOrbitIff.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminEventualOrbitIff/lean/Conjectures/Goldbach/LiJiaminEventualOrbitIff.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-jiamin-eventual-orbit-iff}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d0bf7565cf58b4903b9c1cb99f1e6b23141fd743}{来源}.
+\end{thebibliography}
+\end{document}

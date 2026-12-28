@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Pan W1 的半截断等价及共同例外集}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={Pan W1 的半截断等价及共同例外集},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+在狄利克雷 GRH 下，冻结 W1 等价于对所有充分大偶数有 $R(N)\ge\sqrt N(\log N)^4$。进一步只需在一个满足 $|E\cap[0,X]|=O_\varepsilon(X^{1/2+\varepsilon})$ 的共同集合上检查它。 \cite{source}
+\section{证明推导}
+在 $\delta=1/2$ 处先用有限换序得精确端点恒等式。固定 $0<\delta<1/2$ 时，进展素数误差给出 $|M-T-R|\le C N^{1-\delta}(\log N)^3$。若冻结不等式达标，四次对数有一阶余量吸收这一误差并迫使端点条件。用素数幂修正再把 von Mangoldt 表示数转为普通素数对数。
+
+从圆法下界和均方误差中选取一个与 $\varepsilon$ 无关的 $r>0$。集合 $E=\{n\text{ 偶}:R(n)\le rn\}$ 在倍区间上每个元素都支付线性阈值的平方。用二进区间叠加，得到所需计数。在 $E$ 外，$\delta$ 只需高于任意固定正数 $\sigma$，即可同时得到 W1 阈值的两倍余量。 \cite{source,provenance}
+\section{适用范围与核验状态}
+整个共同例外集推论把 GRH 保留为显式输入。逐点 W1 仍需检查 $E$ 内的充分大偶数。 \cite{provenance}
+冻结题面见 \cite{task1}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Near.simultaneous}, \path{G018Near.dense}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanW1PointwiseOneSided/lean/PanRare.lean#L28}{\path{simultaneous}}
+\begin{Verbatim}
+theorem simultaneous (hA : MajorControl) (hr : 0 < r) (hs : 0 < sigma) :
+    forall <U+1DA0> n : Nat in atTop, r*n <= rN n  ->  forall  delta : Real, sigma <= delta  -> 
+      2*target n delta <= refMain (cut delta n) n - panT (cut delta n) n := by
+  obtain <C,hC,hf> := hA
+  filter_upwards [eventually_ge_atTop 2,logs (by positivity : 0 < r/(2*C)) hs 3,
+    logs (by positivity : 0<r/4) hs 4] with n hn h<U+2081> h<U+2082> hlarge delta hd
+  have hp : (0:Real) < n := Nat.cast_pos.mpr (by omega)
+  have hge : (1:Real) <= n := Nat.one_le_cast.mpr (by omega)
+  have hc : (n:Real)^sigma <= (n:Real)^delta := Real.rpow_le_rpow_of_exponent_le hge hd
+  have h<U+2083> : C * Real.log n^3 + 2*Real.log n^4 <= r*(n:Real)^delta := by
+    have h<U+2084> := (mul_le_mul_of_nonneg_left h<U+2081> hC.le)
+    rw [<- mul_assoc, show C*(r/(2*C)) = r/2 by field_simp] at h<U+2084>
+    linarith only [h<U+2084>,h<U+2082>,mul_le_mul_of_nonneg_left hc hr.le]
+  have hsum := mul_le_mul_of_nonneg_right h<U+2083>
+    (by positivity : 0 <= (n:Real)^(1-delta))
+  rw [mul_assoc r, <- Real.rpow_add hp,show delta+(1-delta)=1 by ring,Real.rpow_one] at hsum
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanW1PointwiseOneSided/lean/PanRare.lean#L48}{\path{dense}}
+\begin{Verbatim}
+theorem dense (hr : 0 < r) :
+    forall <U+1DA0> n : Nat in atTop, r*n <= rN n  -> 
+      r/2*n <= ((pairs n).card:Real)*Real.log n^2 := by
+  filter_upwards [logs (by positivity : 0 < r/6) (by norm_num : (0:Real)<1/2) 1]
+    with n h hlarge
+  rw [pow_one,<- Real.sqrt_eq_rpow] at h
+  have hv := mul_le_mul_of_nonneg_left h (Real.sqrt_nonneg (n:Real))
+  rw [<- mul_assoc,mul_right_comm,Real.mul_self_sqrt (by positivity)] at hv
+  refine le_trans ?_ (weighted_pairs n)
+  linarith only [hv,hlarge,(G018Sharp.one_log n).2,
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/PanRoutes/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/PanRare.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanW1PointwiseOneSided/lean/PanRare.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-w1-pointwise-one-sided}{来源}.
+\end{thebibliography}
+\end{document}

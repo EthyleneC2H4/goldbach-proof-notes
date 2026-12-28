@@ -1,0 +1,84 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Exact Chebyshev Gap Maximum and the Pan Prime-Power Correction}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Exact Chebyshev Gap Maximum and the Pan Prime-Power Correction},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For $x>0$, the normalized gap $(\psi(x)-\vartheta(x))/\sqrt x$ has its unique maximum at $361$, with value $C=\log(586637251200)/19<1.4262$. The error from passing to the log-weighted prime convolution is at most $2.8524\sqrt N\log N$. \cite{source}
+\section{Proof reconstruction}
+Write $L(n)=\operatorname{lcm}(1,\ldots,n)$. Binomial valuations give $L(a+b)\mid L(a)\binom{a+b}{b}$ whenever $b\le a\le b+1$. Starting from $L(n)\le4^n$, finite checks between $1024$ and $2047$ establish a factor $2^{512}$ of slack, which propagates to all large arguments.
+
+Use the Costa Pereira inequality to bound $\psi-\vartheta$ by the three Chebyshev values at the square, cube and fifth roots. Reduce small ranges to integer power comparisons. Only the row beginning at $19$ can attain equality. For large arguments, tangent bounds on the smaller powers and the saved factor give a strict bound. Direct integer computation verifies equality at $361$.
+
+Expand the difference of convolutions. Each summand has one $\Lambda-w$ factor and another factor bounded by $\log N$. Reflection $p\mapsto N-p$ gives $2\log N\,(\psi(N)-\vartheta(N))$. \cite{source,provenance}
+\section{Scope and verification}
+The one-variable optimum and equality criterion have local Lean proofs. The proposed constant $12$ for the convolution follows from the stronger bound. That proposal had no platform verdict. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.FrontierPanPrimePowerCorrectionOneLog}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPrimePowerCorrectionOneLog/lean/FrontierPanPrimePowerCorrectionOneLog.lean#L427}{\path{loss_bound}}
+\begin{Verbatim}
+theorem loss_bound (n : Nat) :
+    0 <= loss n  /\  loss n <= 2*best*Real.sqrt n*Real.log n := by
+  have hlog := Real.log_natCast_nonneg n
+  constructor
+  <U+00B7> apply sub_nonneg.mpr
+    exact sum_le_sum (fun i _ => mul_le_mul (wt_mem i).2 (wt_mem (n-i)).2
+      (wt_mem _).1 vonMangoldt_nonneg)
+  have h : loss n <=  sum  i  in  range (n+1), (defect i + defect (n-i))*Real.log n := by
+    rw [loss,<- sum_sub_distrib]
+    refine sum_le_sum fun i hi => ?_
+    have hu := Nat.le_of_lt_succ (mem_range.mp hi)
+    have h<U+2081> := mul_le_mul_of_nonneg_left (pointwise_log (Nat.sub_le n i))
+      (sub_nonneg.mpr (wt_mem i).2)
+    have h<U+2082> := mul_le_mul_of_nonneg_right ((wt_mem i).2.trans (pointwise_log hu))
+      (sub_nonneg.mpr (wt_mem (n-i)).2)
+    unfold defect
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPrimePowerCorrectionOneLog/lean/FrontierPanPrimePowerCorrectionOneLog.lean#L451}{\path{one_log}}
+\begin{Verbatim}
+theorem one_log (n : Nat) :
+    0 <= loss n  /\  loss n <= 2.8524 * Real.sqrt n * Real.log n := by
+  have h := loss_bound n
+  exact <h.1,h.2.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (by linarith only [best_ub]) (Real.sqrt_nonneg _))
+    (Real.log_natCast_nonneg _))>
+
+end
+end G018Sharp
+
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Pan/README.md}
+\item \path{local-results/G018/verified/Pan/Review.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/FrontierPanPrimePowerCorrectionOneLog.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPrimePowerCorrectionOneLog/lean/FrontierPanPrimePowerCorrectionOneLog.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-prime-power-correction-one-log}{Source}.
+\bibitem{ref1} Proposed statement. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15328}{Source}.
+\end{thebibliography}
+\end{document}

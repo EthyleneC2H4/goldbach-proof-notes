@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Transferring a Dyadic Mean Square to GN45 Failure Counts}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Transferring a Dyadic Mean Square to GN45 Failure Counts},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+If the frozen mean-square input on a dyadic block is $O(x^{2+a})$ with $a>0$, then the number of failed ladder centers up to $X$ is $O(X^a)$. The formal transfer preserves the exponent. \cite{source}
+\section{Proof reconstruction}
+Let $k$ be the binary length of a center. Charge $k$ times its squared error and add the errors at the offsets $\pm6j$. The product bound and local factor comparison imply that a failed recurrence gain forces this charge to be at least a fixed multiple of $kn^2$.
+
+Within a dyadic block, charge every failed center and interchange the sums over centers and offsets. The number of uses of an individual neighbor costs the same order of $k$, cancelling the multiplicity in the lower charge. Dividing the dyadic mean-square budget by $x^2$ gives $O(x^a)$. A geometric sum over blocks extends the count up to $X$. \cite{source,provenance}
+\section{Scope and verification}
+The transfer is checked in Lean. It takes the mean square as input, so it can use the separately archived conditional mean-square theorem. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.Gn45LadderMeanSquareTransfer}.
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderMeanSquareTransfer/lean/Gn45LadderMeanSquareTransfer.lean#L1635}{\path{Conjectures.Goldbach.Gn45LadderMeanSquareTransfer}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderMeanSquareTransfer :
+    (by
+  classical
+  exact
+    forall  (s : Nat  ->  Real) (a : Real), 0 < a  ->  1/2 <= s 2  -> 
+      (forall  m : Nat, 0 < m  ->  Even m  ->  s m = s 2 * (if 3  dvd  m then 2 else 1) *
+         prod  p  in  m.primeFactors.filter (fun p => 5 <= p), (1 + 1 / ((p:Real)-2)))  -> 
+      (exists  B : Real, 0 < B  /\  forall  x : Nat, 2 <= x  -> 
+         sum  m  in  Finset.Ioc x (2*x),
+          (( sum  i  in  Finset.Ico 1 m, ArithmeticFunction.vonMangoldt i *
+            ArithmeticFunction.vonMangoldt (m-i)) - (m:Real)*s m)^2 <= B * (x:Real)^(2+a))  -> 
+      exists  C : Real, 0 < C  /\  forall  X : Nat, 1 <= X  -> 
+        (((Finset.range (X+1)).filter (fun n => 65536 <= n  /\  Even n  /\  not  (
+          let P := (Finset.Ico 3 n).filter Nat.Prime
+          let k := Nat.log 2 n + 1
+          let R := fun m : Nat => (P.filter (fun p => m-p  in  P)).card
+          let H := fun j : Nat => R (n+6*j) * R (n-6*j)
+          forall  Z : Nat  ->  Nat, Z 0 = 1  ->  Z 1 = R n  -> 
+            (forall  i : Nat, Z (i+2) = R n * Z (i+1) + H ((i+2)/2) * Z i)  -> 
+            2^k * ( prod  j  in  Finset.Icc 1 k, H j) < Z (2*k)))).card : Real) <= C * (X:Real)^a) := by
+  classical
+  intro s a ha hs hf hh
+  obtain <C,hC,h> := G018Transfer.estimate (s:=s) <hs,hf> ha hh
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Gn45LadderMeanSquareTransfer.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderMeanSquareTransfer/lean/Gn45LadderMeanSquareTransfer.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-mean-square-transfer}{Source}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{Source}.
+\end{thebibliography}
+\end{document}

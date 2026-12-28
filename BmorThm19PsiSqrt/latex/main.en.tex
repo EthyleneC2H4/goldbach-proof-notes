@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Sharp Square-Root Constant for Chebyshev Errors in Progressions}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Sharp Square-Root Constant for Chebyshev Errors in Progressions},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The optimal coefficient $\sqrt7/2$ for $3\le q\le105$ and all reduced classes through $x=1048471$ is certified in Lean. External integer computations extend it to $10^{13}$. A separate Lean proof for modulus $97$ reaches $7969319$, and an external extension covers wider modulus ranges. \cite{source}
+\section{Proof reconstruction}
+For $q=6,a=1$ and $1\le x<7$, the Chebyshev count is zero, so the normalized error is $\sqrt x/2$. The left limit at $7$ forces any uniform coefficient to be at least $\sqrt7/2$. The kernel certificate packs the ordinary prime counts and then adds prime powers separately. Bounds on both sides of each jump and the affine numerator between jumps cover the real intervals.
+
+The external computation takes blocks $[A,B]$ of width at most $\sqrt A$ and keeps both counts and offset sums in each bucket. Base $2^{43}$ avoids carry between them. For an ordinary prime $p$ in a block,
+\[
+ \log A+(p-A)/B\le\log p\le\log A+(p-A)/A.
+\]
+Add higher powers separately. When the block enclosure is too wide, check individual jumps and reconcile the resulting cumulative state. At seven decimal checkpoints the residue totals are compared with independent aggregate enclosures. \cite{source,provenance}
+\section{Scope and verification}
+The initial range and the stated modulus-$97$ interval have kernel proofs. The $10^{13}$ extension for the 103 moduli and the wider-modulus calculations are external evidence. Sharpness is relative to this modulus family and to ranges including the left neighborhood of seven. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.BmorSqrtInitialMillion}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm19PsiSqrt/lean/Conjectures/Goldbach/BmorSqrtInitialMillion.lean#L10}{\path{checked_million}}
+\begin{Verbatim}
+theorem checked_million : ReducedCheck (10^6) (Real.sqrt 7/2) :=
+  checks_all (by decide) le_rfl (by decide) tape_ok cases_ok
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm19PsiSqrt/lean/Conjectures/Goldbach/BmorSqrtInitialMillion.lean#L16}{\path{extra}}
+\begin{Verbatim}
+theorem extra : IsLeast {c : Real | APRange 1048471 c} (Real.sqrt 7/2) :=
+  optimal_of_check (by decide)
+    (checks_all (by decide) le_rfl (by decide) tape_ok cases_ok)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm19PsiSqrt/lean/Conjectures/Goldbach/BmorSqrtInitialMillion.lean#L23}{\path{Conjectures.Goldbach.BmorSqrtInitialMillion}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.BmorSqrtInitialMillion : (
+  let psiAP := fun (x : Real) (q a : Nat) =>
+     sum  n  in  Finset.range (Nat.floor x + 1),
+    if n % q = a % q then ArithmeticFunction.vonMangoldt n else 0
+  forall  (q a : Nat) (x : Real)
+    (hq3 : 3 <= q) (hq105 : q <= 105) (ha : a.Coprime q)
+    (hx1 : (1 : Real) <= x) (hx : x <= (10 : Real) ^ (6 : Nat)),
+        |psiAP x q a - x / (q.totient : Real)| <= 1.745 * Real.sqrt x) := by
+  exact G018Packed.initial_million
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/BMOR/Full/README.md}
+\item \path{local-results/G018/verified/BMOR/Wide/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/BmorSqrtInitialMillion.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm19PsiSqrt/lean/Conjectures/Goldbach/BmorSqrtInitialMillion.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-9-psi-sqrt}{Source}.
+\bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{Source}.
+\bibitem{ref2} Initial-million proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14359}{Source}.
+\end{thebibliography}
+\end{document}

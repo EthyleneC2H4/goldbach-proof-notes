@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{有理法方程的窗口残差恒等式}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={有理法方程的窗口残差恒等式},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+在有限有理矩阵 $R_{pd}$ 上，令 $v_p=\sum_dx_dR_{pd}$。只要 $R^\mathsf{T}v=R^\mathsf{T}\mathbf 1$，则窗口残差平方和等于 $|P|-\sum_d x_d\sum_p R_{pd}$。 \cite{source}
+\section{证明推导}
+将 $\sum_p v_p$ 交换求和，得到 $\sum_dx_d\sum_pR_{pd}$。再将一个 $v_p$ 按列展开，使
+\[
+ \sum_p v_p^2=\sum_d x_d\sum_p R_{pd}v_p .
+\]
+用逐列法方程替换内和，得到 $\sum_p v_p^2=\sum_p v_p$。逐项展开 $(1-v_p)^2$ 后，总和即为 $|P|-\sum_pv_p$。
+
+Lean 只在 $\mathbb Q$ 中用有限求和交换、分配律和环等式。列集可以为空，矩阵可以奇异，推导直接取法方程为输入。 \cite{source,provenance}
+\section{适用范围与核验状态}
+本地检查覆盖给定解的残差恒等式。寻找满足法方程的系数仍由上层构造负责。 \cite{provenance}
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.LiLiuWindowRationalNormalResidual}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuWindowRationalNormalResidual/lean/Conjectures/Goldbach/LiLiuWindowRationalNormalResidual.lean#L3}{\path{Conjectures.Goldbach.LiLiuWindowRationalNormalResidual}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuWindowRationalNormalResidual : (by
+  classical
+  exact forall  (P D : Finset Nat) (R : Nat  ->  Nat  ->  Rat) (x : Nat  ->  Rat),
+    let v := fun p =>  sum  d  in  D, x d * R p d
+    (forall  d  in  D,  sum  p  in  P, R p d * v p =  sum  p  in  P, R p d)  -> 
+    ( sum  p  in  P, (1 - v p)^2) = (P.card : Rat) -  sum  d  in  D, x d *  sum  p  in  P, R p d) := by
+  classical
+  intro P D R x v h
+  have he : ( sum  p  in  P, v p) =  sum  d  in  D, x d *  sum  p  in  P, R p d := by
+    dsimp only [v]
+    rw [Finset.sum_comm]
+    simp_rw [Finset.mul_sum]
+  have hn : ( sum  p  in  P, v p ^ 2) =  sum  p  in  P, v p := by
+    calc
+      _ =  sum  p  in  P,  sum  d  in  D, x d * (R p d * v p) := by
+        refine Finset.sum_congr rfl fun p _ => ?_
+        rw [sq, show v p =  sum  d  in  D, x d * R p d from rfl, Finset.sum_mul]
+        simp only [mul_assoc]
+      _ = _ := by
+        rw [he, Finset.sum_comm]
+        exact Finset.sum_congr rfl fun d hd => by rw [<- Finset.mul_sum, h d hd]
+  simp_rw [show forall  a : Rat, (1-a)^2 = 1 - a - a + a^2 by intro a; ring,
+    Finset.sum_add_distrib, Finset.sum_sub_distrib]
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/LiLiuWindowRationalNormalResidual.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuWindowRationalNormalResidual/lean/Conjectures/Goldbach/LiLiuWindowRationalNormalResidual.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{来源}.
+\end{thebibliography}
+\end{document}

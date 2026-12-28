@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Two-Step Cycles of a 17-State Blank-Tape Machine}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Two-Step Cycles of a 17-State Blank-Tape Machine},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+A 17-state table on a blank tape has two identical full configurations two steps apart exactly when there is a Goldbach counterexample. A cycle starting at step $t$ gives a counterexample with $n\le2t+4$. \cite{source}
+\section{Proof reconstruction}
+First verify in the kernel that 58 steps from the blank tape reach $count(3,3)$. For a general counter configuration, establish invariants for trial division, head relocation, and the outer scan. Treat successful pairs and the failure branch separately. The full configuration records the control state, absolute head position and every tape cell, so the repetition criterion compares actual configurations.
+
+Track the increasing counters of completed normal rounds. Repetition can only enter the failure cycle. The round count and the steps spent reaching it give $2t+4$. Conversely, a least counterexample yields a finite run to the failure branch. A separate deletion proof uses the 34 transition slots already visited in the first 1025 inputs, together with the absence of counterexamples through $2052$. \cite{source,provenance}
+\section{Scope and verification}
+All 34 transitions of the current table are defined. The proof covers the two-step cycle, the deletion obstruction and the parametric trial-division module. The true-halting target still needs a new construction. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean#L554}{\path{physical_two_iff}}
+\begin{Verbatim}
+theorem physical_two_iff : (exists  i : Nat, record (i+2) = record i)  <->  exists  n, bad n := by
+  constructor
+  <U+00B7> rintro <i,he>
+    exact full_repeat_iff.mp <i,i+2,by omega,he.symm>
+  intro h
+  obtain <i,hi> := hit_unit h
+  exact <i,physical_at hi>
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean#L577}{\path{physical_bound}}
+\begin{Verbatim}
+theorem physical_bound (ht : record (t+2)=record t) :
+    exists  n, bad n  /\  n <= 2*t+4 := by
+  have hp : view (t+2)=view t := by rw [<- forget,<- forget,ht]
+  by_contra! he
+  let k := max t 2
+  have hk : t <= k  /\  2 <= k := <le_max_left ..,le_max_right ..>
+  have hw (i : Nat) (hi : i < k) : gold (2*i+6) := by
+    rcases lt_or_ge i t with h|h
+    <U+00B7> by_contra hh
+      have hbad : bad (2*i+6) := bad_iff.mpr <by omega,<i+3,by omega>,hh>
+      have := he _ hbad
+      omega
+    have hn : i=0  \/  i=1 := by unfold k at hi;omega
+    rcases hn with rfl|rfl
+    <U+00B7> exact <3,3,by decide,by decide,rfl>
+    exact <3,5,by decide,by decide,rfl>
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean#L614}{\path{physical_certificate}}
+\begin{Verbatim}
+theorem physical_certificate :
+    ((exists  t : Nat, record (t+2) = record t)  <->  exists  n, bad n)  /\ 
+    (forall  t : Nat, record (t+2) = record t  ->  exists  n, bad n  /\  n <= 2*t+4) :=
+  <physical_two_iff,fun _ ht => physical_bound ht>
+
+#print axioms G018Sweep.Loop.total
+#print axioms G018Sweep.Loop.unit_cycle
+#print axioms G018Sweep.Loop.one_round
+#print axioms G018Sweep.Loop.first_trace
+#print axioms G018Sweep.Loop.boot
+#print axioms G018Sweep.Loop.round_all
+#print axioms G018Sweep.Loop.hit_unit
+#print axioms G018Sweep.Loop.stage_inj
+#print axioms G018Sweep.Loop.repeat_bound
+#print axioms G018Sweep.Loop.any_return_iff
+#print axioms G018Sweep.Loop.two_steps_iff
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Cycle17/README.md}
+\item \path{local-results/G018/verified/Cycle17/verification.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Cycle17.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach17-blank-search}{Source}.
+\bibitem{ref1} 18-state predecessor. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72da4dbca55f66fa6244700cfb5bf848726a9e13}{Source}.
+\bibitem{ref2} Cryptids baseline. \href{https://github.com/google-deepmind/cryptids/blob/e525a72eafd243c034206e4a1ac2220f63661518/Cryptids/Goldbach19.lean}{Source}.
+\end{thebibliography}
+\end{document}

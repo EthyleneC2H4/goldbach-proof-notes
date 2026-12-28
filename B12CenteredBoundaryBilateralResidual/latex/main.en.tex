@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{An Exceptional-Set Bound for the B12 Bilateral Residual}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={An Exceptional-Set Bound for the B12 Bilateral Residual},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Let $B(n)$ be the frozen centered correlation. Two exact platform inputs give $O_{\eta,\varepsilon}(X^{3/4+\varepsilon})$ even integers in $[X,2X]$ with $|B(n)|>\eta n$. \cite{source}
+\section{Proof reconstruction}
+Use the accepted wide-arc correction and comparison with the centered wave to write $B(n)$ as the $n$th Fourier coefficient of a product on the deep arcs plus $o(n)$. Retain the Parseval bounds for both finite sums. The modulus spacing on the deep arcs persists for the nearby frozen target. Cauchy on the long variable and separation on the short variable give the $X^{7/8+o(1)}$ pointwise bound.
+
+Group targets by distances across four harmonic cutoffs and weighted measures of the two nested arc families. Within a group replace the coefficients and arcs by those of a representative, reserving tolerance below the $\eta n$ threshold. Apply finite Bessel to the resulting fixed coefficient transform. The Lean lemma \path{from_accepted} takes the exact two accepted inputs and gives the eventual count. \cite{source,provenance}
+\section{Scope and verification}
+The two published interfaces are explicit hypotheses of the replay. The pointwise task is reduced to the sparse exceptional set. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Rare.from_accepted}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12CenteredBoundaryBilateralResidual/lean/FrozenInputs.lean#L9}{\path{from_accepted}}
+\begin{Verbatim}
+theorem from_accepted (hw : (by
+  classical
+  exact
+    let E := fun t : Real => Complex.exp (((2 * Real.pi * t : Real) : Complex) * Complex.I)
+    let U := fun n : Nat => floor((n : Real) ^ (1 / 16 : Real))<U+208A>
+    let B<U+2081> := fun n : Nat => floor((n : Real) ^ (1 / 4 : Real))<U+208A>
+    let B<U+2082> := fun n : Nat => floor((n : Real) ^ (1 / 3 : Real))<U+208A>
+    let B<U+2083> := fun n : Nat => floor((n : Real) ^ (2 / 3 : Real))<U+208A>
+    let H : Nat  ->  Nat := fun n => 256 * B<U+2082> n * (Nat.log 2 (n + 2)) ^ 2
+    let W := fun n : Nat => {t : Real | exists  q a : Nat, 1 <= q  /\  q <= B<U+2082> n  /\  a <= q  /\ 
+      Nat.Coprime a q  /\  |t - (a : Real) / (q : Real)| <= (H n : Real) / ((q : Real) * (n : Real))}
+    let lamda := fun k : Nat => ArithmeticFunction.vonMangoldt k
+    let mu := fun d : Nat => ((ArithmeticFunction.moebius d : Int) : Real)
+    let S := fun (n : Nat) (v : Nat  ->  Real) (t : Real) =>
+       sum  k  in  Finset.range (n + 1), (v k : Complex) * E ((k : Real) * t)
+    let coeff := fun (n lo hi : Nat) (v : Nat  ->  Real) (m : Nat) =>
+       sum  a  in  m.divisors.filter (fun a => lo < a  /\  a <= hi  /\  U n < m / a),
+        ( sum  d  in  a.divisors.filter (fun d => U n < d), mu d) * v (m / a)
+    let F := fun n : Nat =>
+      intervalIntegral (fun t => (W n).indicator
+        (fun x => S n (coeff n (U n) (B<U+2081> n) lamda) x *
+          S n (coeff n (B<U+2081> n) (B<U+2082> n) lamda) x * E (-(n : Real) * x)) t)
+        (0 : Real) 1 MeasureTheory.volume
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12CenteredBoundaryBilateralResidual/lean/Bridge.lean#L7}{\path{G018Rare.for_the_published_record}}
+\begin{Verbatim}
+theorem G018Rare.for_the_published_record : (by
+  classical
+  exact
+    let U := fun n : Nat => floor((n : Real) ^ (1 / 16 : Real))<U+208A>
+    let B<U+2081> := fun n : Nat => floor((n : Real) ^ (1 / 4 : Real))<U+208A>
+    let B<U+2082> := fun n : Nat => floor((n : Real) ^ (1 / 3 : Real))<U+208A>
+    let P<U+2080> := fun n : Nat => floor((n : Real) ^ (1 / 64 : Real))<U+208A>
+    let mu := fun d : Nat => ((ArithmeticFunction.moebius d : Int) : Real)
+    let ram := fun (b m : Nat) =>
+       sum  d  in  b.divisors.filter (fun d => d  dvd  m), (d : Real) * mu (b / d)
+    let sch := fun (C b : Nat) =>
+       sum  t  in  (Finset.Icc 1 (C / b)).filter (fun t => Nat.Coprime t b),
+        mu t / (t : Real)
+    let qwave := fun (n C B m : Nat) =>
+       sum  p  in  (Finset.range (n + 1)).filter (fun p =>
+        Nat.Prime p  /\  P<U+2080> n < p  /\ 
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/B12/exceptional.md}
+\item \path{local-results/G018/verified/B12/Audit.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/FrozenInputs.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12CenteredBoundaryBilateralResidual/lean/FrozenInputs.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-b12-centered-boundary-bilateral-residual}{Source}.
+\bibitem{ref1} Wide-arc input. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/13de6120b06aefde56db14db14403cce263c4a52}{Source}.
+\bibitem{ref2} Centered comparison input. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fd83726da7f1d2b8d31bccda6c564ebaefcc304f}{Source}.
+\end{thebibliography}
+\end{document}

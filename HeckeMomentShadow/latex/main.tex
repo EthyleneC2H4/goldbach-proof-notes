@@ -1,0 +1,96 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{TH-8002 精确矩配权及无条件例外集}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={TH-8002 精确矩配权及无条件例外集},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对 $[X,2X]$ 的所有整数，令 $L=1+\lfloor\log_2(2X)\rfloor$。第二版本地证明在权重上限 $9/4$ 时，固定次数 $D$ 的失败数至多 $47\cdot10^{12}L(D+1)^4$。原增长次数给出 $E^2\le (4\cdot10^{15})^2L^3$。另有以有效 Sato--Tate 为输入的逐点版本。 \cite{source}
+\section{证明推导}
+第一版在移动窗口内选一组插值基，配对首次出现时才计入交通量。乘积势控制基被替换的次数，盒内线性舍入至多留 $30(D+1)$ 个残余，推出 $E^4\le(10^{18})^4 L^7$。第二版以行列式比值衡量单点影响，再对全部反射对的符号进行有限选择，使每个测试泛函同时受控。用凸分离恢复精确矩，从而把固定次数上的幂由六降至四。
+
+逐点路线按素数角度选择互相分离的节点，从二次预算中挑出不含反射对的支撑。以逐阶差分插值在各节点组修正矩。若 $t=\lfloor(\log n)^{1/8}\rfloor$，纸面输入给出权重上限 $5/2$、次数 $2t^2$，而 Lean 入口继续把角度定律写为 \path{AngleLaw}。 \cite{source,provenance}
+\section{适用范围与核验状态}
+例外集两个版本均无条件本地核验。逐点版依赖有效角度估计及源码所列输入；原题还要求排除所有晚期偶数例外。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1,ref2}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Thin.uniform_fourth}, \path{G018Thin.original_three_halves}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean#L107}{\path{uniform_fourth}}
+\begin{Verbatim}
+theorem uniform_fourth (X D : Nat) :
+    (lost node X (D+1)).card <= 47000000000000 * bits X * (D+1)^4 :=
+  loss_fourth (mesh_delta X) (by omega)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean#L111}{\path{growing_three_halves}}
+\begin{Verbatim}
+theorem growing_three_halves (X : Nat) :
+    (exceptional X).card^2 <= 4000000000000000^2 * bits X^3 := by
+  have hsub : exceptional X  subset  lost node X (2*tier X + 1) := by
+    intro n hn
+    obtain <hg,hh> := mem_filter.mp hn
+    have ht := deg_le (mem_Icc.mp hg).2
+    exact mem_filter.mpr <hg,fun h => hh (h.mono (by omega))>
+  have ht := tier_pos X
+  have hh : (exceptional X).card <= 47000000000000 * bits X * (3*tier X)^4 :=
+    (card_le_card hsub).trans ((uniform_fourth X _).trans
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)))
+  calc
+    _ <= (47000000000000 * bits X * (3*tier X)^4)^2 := Nat.pow_le_pow_left hh _
+    _ = (47000000000000*3^4)^2 * bits X^2 * tier X^8 := by ring
+    _ <= 4000000000000000^2 * bits X^2 * bits X := by
+      have hg := tier_power X
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean#L131}{\path{original_three_halves}}
+\begin{Verbatim}
+theorem original_three_halves (X : Nat) :
+    ((Icc X (2*X)).filter (fun n => not atN n)).card^2 <=
+      4000000000000000^2 * (Nat.log 2 (2*X)+1)^3 := by
+  have he : (Icc X (2*X)).filter (fun n => not atN n)  subset  exceptional X := by
+    intro n hn
+    obtain <hi,hv> := mem_filter.mp hn
+    exact mem_filter.mpr <hi,fun h => hv (for_original n h)>
+  exact (Nat.pow_le_pow_left (card_le_card he) _).trans (growing_three_halves X)
+
+#print axioms G018Thin.risk_suffices
+#print axioms G018Thin.loss_fourth
+#print axioms G018Thin.uniform_fourth
+#print axioms G018Thin.growing_three_halves
+#print axioms G018Thin.original_three_halves
+
+end
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Weighted/README.md}
+\item \path{local-results/G018/verified/Hecke/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/WeightDelta.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-a-hecke-moment-shadow}{来源}.
+\bibitem{ref1} Thorner, Theorem 1.1. \href{https://arxiv.org/abs/2002.10450}{来源}.
+\bibitem{ref2} Comparison proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15443}{来源}.
+\end{thebibliography}
+\end{document}

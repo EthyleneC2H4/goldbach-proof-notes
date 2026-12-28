@@ -1,0 +1,4 @@
+set -eu
+sed '/^static string fmt/,$d' full.cpp >projection-abi.inc
+sed -n '/^static string fmt/,/^}/p;/^static int cell/p' full.cpp >>projection-abi.inc
+clang++ -isystem "$(xcrun --show-sdk-path)/usr/include/c++/v1" -std=c++20 -march=native -O3 -Wall -Wextra -Ilib/ps/include "$@" project.cpp lib/build/libprimesieve.a -o project

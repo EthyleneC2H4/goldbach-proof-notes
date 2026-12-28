@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Sidon Residue Energy with Adaptive Moduli}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Sidon Residue Energy with Adaptive Moduli},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Each finite Sidon block chooses its own modulus $q_i\le Q$. The frozen inequality bounds the sum of residue-class shift energies, tracking multiplicity of differences across blocks and the maximum available modulus. \cite{source}
+\section{Proof reconstruction}
+Expand the energy into shifts and positions with the finite correlation-window identity. Within a block, uniqueness of positive differences means that, for a fixed difference $d$, there is at most one pair with both positions in the same residue class. After an injective image count, each contribution is indexed by the block's positive difference set and the condition $q_i\mid d$.
+
+Group the terms over blocks by $d$. If $R(d)$ blocks contribute, charge the first contribution to the maximum available modulus $M(d)$ and the remaining contributions to the uniform bound $Q$. The window-end term in the frozen statement transfers this finite charge to the original energy. The separation is what allows the modulus to depend on the block. \cite{source,provenance}
+\section{Scope and verification}
+The independent Lean proof was recompiled locally. A different version had already been adopted when the task was prepared for submission. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Erdos.SidonAdaptiveModuliResidueEnergy}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SidonAdaptiveModuliResidueEnergy/lean/Conjectures/Erdos/SidonAdaptiveModuliResidueEnergy.lean#L300}{\path{Conjectures.Erdos.SidonAdaptiveModuliResidueEnergy}}
+\begin{Verbatim}
+theorem Conjectures.Erdos.SidonAdaptiveModuliResidueEnergy : (by
+  classical
+  exact
+    let sid := fun S : Finset Nat =>
+      forall  a  in  S, forall  b  in  S, forall  c  in  S, forall  d  in  S, a < b  ->  c < d  -> 
+        b - a = d - c  ->  a = c  /\  b = d
+    let D := fun S : Finset Nat =>
+      (S *<U+02E2> S).filter (fun p => p.1 < p.2) |>.image (fun p => p.2 - p.1)
+    forall  (n H Q : Nat) (B : Fin n  ->  Finset Nat) (a L q : Fin n  ->  Nat),
+    0 < H  ->  (forall  i, 0 < L i  /\  0 < q i  /\  q i <= Q)  -> 
+    (forall  i, sid (B i)  /\  B i  subset  Finset.Ioc (a i) (a i + L i))  -> 
+    let R := fun d : Nat => (Finset.univ.filter (fun i => q i  dvd  d  /\  d  in  D (B i))).card
+    let M := fun d : Nat => (Finset.univ.filter (fun i => q i  dvd  d)).sup q
+    let u := fun i r => ((B i).filter (fun x => x % q i = r)).card
+    ( sum  i, (q i : Real) * (H : Real)^2 * ( sum  r  in  Finset.range (q i), (u i r : Real)^2) /
+        ((L i : Real) + H - 1)) <=
+      (Q : Real) * H * ( sum  i, ((B i).card : Real)) +
+      2 *  sum  d  in  Finset.Ico 1 H, ((H : Real) - d) *
+        ((M d : Real) + Q * (Nat.choose (R d) 2 : Real))) := by
+  classical
+  intro sid<U+2080> D n H Q B a L q hh h b R M u
+  have hx := sum_le_sum (s := univ) (fun i _ => block (b i).1 (b i).2 (h i).1 hh (h i).2.1 (h i).2.2)
+  refine hx.trans ?_
+-- ...
+\end{Verbatim}
+Originating commit \path{4f000699fd3c9eae0065a1c0c3bab28c8fd014ec}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G013/erdos-384-check.log}
+\item \path{local-results/G013/other-proofs.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Erdos/SidonAdaptiveModuliResidueEnergy.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SidonAdaptiveModuliResidueEnergy/lean/Conjectures/Erdos/SidonAdaptiveModuliResidueEnergy.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-erdos-sidon-adaptive-moduli-residue-energy}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8575b510081328607a408839ea9f426eca8bf5fe}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{GN45 倍区间均方到梯形板失败数}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={GN45 倍区间均方到梯形板失败数},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+冻结的均方输入若在倍区间为 $O(x^{2+a})$，其中 $a>0$，则至 $X$ 的梯形板失败中心数为 $O(X^a)$。局部定理保持相同指数。 \cite{source}
+\section{证明推导}
+令 $k$ 为中心的二进长度。把中心误差的平方乘 $k$，再加各个 $\pm6j$ 邻点的误差平方。若递推增益失败，乘积下界和窗口局部因子比较迫使这一总误差达到与 $kn^2$ 同阶的阈值。
+
+在同一倍区间内先给每个失败中心收费，再交换求和，将收费分到中心和邻点。每个邻点承受的中心数有同一 $k$ 量级的上界，和阈值中的 $k$ 相消。以倍区间均方界除以 $x^2$ 得 $O(x^a)$，最后以有限几何和拼接至 $X$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+Lean 已完成这一传递。具体均方输入可以从 GRH 条件下的相关归档定理取得，传递式本身将均方界当作参数。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.Gn45LadderMeanSquareTransfer}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderMeanSquareTransfer/lean/Gn45LadderMeanSquareTransfer.lean#L1635}{\path{Conjectures.Goldbach.Gn45LadderMeanSquareTransfer}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderMeanSquareTransfer :
+    (by
+  classical
+  exact
+    forall  (s : Nat  ->  Real) (a : Real), 0 < a  ->  1/2 <= s 2  -> 
+      (forall  m : Nat, 0 < m  ->  Even m  ->  s m = s 2 * (if 3  dvd  m then 2 else 1) *
+         prod  p  in  m.primeFactors.filter (fun p => 5 <= p), (1 + 1 / ((p:Real)-2)))  -> 
+      (exists  B : Real, 0 < B  /\  forall  x : Nat, 2 <= x  -> 
+         sum  m  in  Finset.Ioc x (2*x),
+          (( sum  i  in  Finset.Ico 1 m, ArithmeticFunction.vonMangoldt i *
+            ArithmeticFunction.vonMangoldt (m-i)) - (m:Real)*s m)^2 <= B * (x:Real)^(2+a))  -> 
+      exists  C : Real, 0 < C  /\  forall  X : Nat, 1 <= X  -> 
+        (((Finset.range (X+1)).filter (fun n => 65536 <= n  /\  Even n  /\  not  (
+          let P := (Finset.Ico 3 n).filter Nat.Prime
+          let k := Nat.log 2 n + 1
+          let R := fun m : Nat => (P.filter (fun p => m-p  in  P)).card
+          let H := fun j : Nat => R (n+6*j) * R (n-6*j)
+          forall  Z : Nat  ->  Nat, Z 0 = 1  ->  Z 1 = R n  -> 
+            (forall  i : Nat, Z (i+2) = R n * Z (i+1) + H ((i+2)/2) * Z i)  -> 
+            2^k * ( prod  j  in  Finset.Icc 1 k, H j) < Z (2*k)))).card : Real) <= C * (X:Real)^a) := by
+  classical
+  intro s a ha hs hf hh
+  obtain <C,hC,h> := G018Transfer.estimate (s:=s) <hs,hf> ha hh
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Gn45LadderMeanSquareTransfer.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderMeanSquareTransfer/lean/Gn45LadderMeanSquareTransfer.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-mean-square-transfer}{来源}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{来源}.
+\end{thebibliography}
+\end{document}

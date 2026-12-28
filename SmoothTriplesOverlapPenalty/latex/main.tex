@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{连续三项乘积的有限重叠罚项}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={连续三项乘积的有限重叠罚项},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对 $|z_i|\le1/2$、$x_i\ge0$、$z_i\ge1/2-2x_i$，令 $U_i=z_{i+1}z_{i+2}$、$V_i=z_i+z_{i+3}$、$a_i=(3/28-x_{i+1}-x_{i+2})_+$。冻结式把 $4|\sum_{i<H}z_iU_i|/7$ 界在 $\sum_{i<H}(U_i^2+V_i^2/49-a_i^2)+1/14$ 以下。 \cite{source}
+\section{证明推导}
+当 $a_i>0$，两个中间因子的下界为非负。把下界相乘后，丢掉非负的乘积项，得到 $U_i\ge a_i+1/7$。由于 $|V_i|\le1$，两种符号的平方 $(U_i\pm V_i/7)^2$ 都至少为 $a_i^2$。当 $a_i=0$，非负性即够。展开平方得到对 $\pm2U_iV_i/7$ 的逐项上界。
+
+写 $T_i=z_iU_i$，则 $U_iV_i=T_i+T_{i+1}$。把这个关系在有限区间上求和，内部项恰好出现两次。两个可能改变符号的端点的绝对值各至多 $1/8$，形成 $1/14$ 的误差。最后选定符号以处理绝对值，空区间单独归约。 \cite{source,provenance}
+\section{适用范围与核验状态}
+这是经本地 Lean 核验的冻结命题。正式提交前平台采用了另一份证明，当前条目记录独立版本。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Erdos.SmoothTriplesOverlapPenalty}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SmoothTriplesOverlapPenalty/lean/Conjectures/Erdos/SmoothTriplesOverlapPenalty.lean#L11}{\path{Conjectures.Erdos.SmoothTriplesOverlapPenalty}}
+\begin{Verbatim}
+theorem Conjectures.Erdos.SmoothTriplesOverlapPenalty : (by
+  classical
+  exact
+    forall  (H : Nat) (z x : Nat  ->  Real),
+    (forall  i, |z i| <= 1/2)  ->  (forall  i, 0 <= x i)  ->  (forall  i, 1/2 - 2*x i <= z i)  -> 
+    let I := Finset.range H
+    let U := fun i => z (i+1) * z (i+2)
+    let V := fun i => z i + z (i+3)
+    let a := fun i => max 0 (3/28 - x (i+1) - x (i+2))
+    (4:Real)/7 * | sum  i  in  I, z i * U i| <=
+      ( sum  i  in  I, ((U i)^2 + (V i)^2/49 - (a i)^2)) + 1/14) := by
+  classical
+  intro H z x hz hx hl I U V a
+  let T := fun i => z i * U i
+  let F := fun i => (U i)^2 + (V i)^2/49 - (a i)^2
+  have ht (i : Nat) : |T i| <= 1/8 := by
+    unfold T U
+    rw [abs_mul,abs_mul]
+    calc
+      _ <= (1/2) * ((1/2) * (1/2)) :=
+        mul_le_mul (hz i) (mul_le_mul (hz _) (hz _) (abs_nonneg _) (by norm_num))
+          (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (by norm_num)
+      _ = _ := by norm_num
+-- ...
+\end{Verbatim}
+源码提交 \path{da381f6345b2e59bfe94a4a628b9d78d587c8930}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G011/check.log}
+\item \path{local-results/G011/closure.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Erdos/SmoothTriplesOverlapPenalty.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SmoothTriplesOverlapPenalty/lean/Conjectures/Erdos/SmoothTriplesOverlapPenalty.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-overlap-penalty}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/9e6c312e04fa71a3c3f5d574261da58a3de08b42}{来源}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The BMOR Small-Modulus Bound: Certified Ranges and the Full Entry}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The BMOR Small-Modulus Bound: Certified Ranges and the Full Entry},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Set $D(x;q,a)=|\psi(x;q,a)-x/\varphi(q)|$. Lean directly verifies $D<.00096x/\log x$ for all reduced classes of $3\le q\le105$ and all $2\cdot10^9\le x\le10^{10}$. It also verifies a high-range bound for 27 odd moduli. The archive includes the 128-file full candidate. \cite{source}
+\section{Proof reconstruction}
+Start the low-range computation at $105000$ and sieve eight mod-$30$ bit channels per page, recovering 167 residue configurations. Update the lower and upper states for primes and prime powers separately. The independently initialized page groups join only when every starting coordinate equals the preceding ending coordinate. Moving from the certified integer states to real intervals gives \path{StrictPrefix32}.
+
+For $10^{11}<n<10^{12}$, recover the small odd moduli from two reduced classes at four times the modulus, including a correction for powers of two. The remaining primes $29,31,37,41,43,47$ use a refined $1/32768$ mesh with fixed-point scale $2^{112}$ and explicit allowance for doubled moduli. Historical interval bounds supply the other high ranges. Beyond $10^{12}$, use the low-zero Poisson estimate under half-plane nonvanishing. \cite{source,provenance}
+\section{Scope and verification}
+The upload guard rejected two early versions. The revised source removes the contested dependency. All 127 auxiliary modules compiled locally, and the entry check makes the three historical intervals and nonvanishing explicit. The platform adopted another proof. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.BmorPsiPerQSmall}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorPsiPerQSmall/lean/Conjectures/Goldbach/BmorPsiPerQSmall.lean#L32}{\path{Conjectures.Goldbach.BmorPsiPerQSmall}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.BmorPsiPerQSmall :
+  (let psiAP := fun (x : Real) (q a : Nat) =>
+     sum  n  in  Finset.range (Nat.floor x + 1),
+    if n % q = a % q then ArithmeticFunction.vonMangoldt n else 0
+  forall  (q a : Nat) (x : Real)
+    (hq3 : 3 <= q) (hq105 : q <= 105) (ha : a.Coprime q)
+    (hx : (2 * 10 ^ 9 : Real) <= x),
+        |psiAP x q a - x / (q.totient : Real)| <= (9600 : Real) / 10 ^ 7 * x / Real.log x) := by
+  exact G018Combine.full LFunction_ne_zero_of_half_lt_re
+    (G018Wheel.start_to_ten_billion G018Packed.small_base)
+    Conjectures.Cuts.Task2151d33a3e5e4c787ae85cb5
+    Conjectures.Cuts.Task2ad0eab4fc1ead57a1ac07f4
+    Conjectures.Cuts.Taskc83fcd7a65be97e2bbaf87e7
+    High1042Glue.high29
+    High1042Glue.high31
+    High1042Glue.high37
+    High1042Glue.high41
+    High1042Glue.high43
+    High1042Glue.high47
+\end{Verbatim}
+Originating commit \path{f1e2471a9c8f0e077d8542e43971233a65b2e964}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/BMOR/Small/README.md}
+\item \path{local-results/G018/verified/BMOR/Small/outcome.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/BmorPsiPerQSmall.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorPsiPerQSmall/lean/Conjectures/Goldbach/BmorPsiPerQSmall.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-psi-per-q-small}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/66b452fa369adb4c245e5b6e2fad784b04d027cf}{Source}.
+\bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{Source}.
+\end{thebibliography}
+\end{document}

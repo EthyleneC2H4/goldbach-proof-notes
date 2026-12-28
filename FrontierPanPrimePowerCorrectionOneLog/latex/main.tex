@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{切比雪夫函数差的精确极值与 Pan 修正}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={切比雪夫函数差的精确极值与 Pan 修正},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对 $x>0$，$(\psi(x)-\vartheta(x))/\sqrt x$ 的唯一最大点为 $361$，其值为
+\[
+ C=\frac{\log(586637251200)}{19}<1.4262.
+\]
+因此 von Mangoldt 卷积到素数对数权卷积的代价不超过 $2.8524\sqrt N\log N$。 \cite{source}
+\section{证明推导}
+写 $L(n)=\operatorname{lcm}(1,\ldots,n)$。二项式重数公式让 $L(a+b)$ 整除 $L(a)\binom{a+b}{b}$，其中 $b\le a\le b+1$。从 $L(n)\le4^n$ 出发，用 $1024$ 至 $2047$ 的有限核对强化出 $2^{512}$ 的余量，并递推到大参数。
+
+Costa Pereira 不等式把 $\psi-\vartheta$ 压到平方根、立方根、五次根处的 $\psi$ 和。小区间改为整数幂比较，区分只有从 $19$ 开始的一行可能取等。大区间对两个剩余幂次取切线，用 $512$ 的节省支付误差，给出严格上界。最后直接验证 $361$ 处等式。
+
+卷积差逐项展开，每项至少含一次 $\Lambda-w$，另一项至多为 $\log N$。交换 $p$ 与 $N-p$ 给出 $2\log N\,(\psi(N)-\vartheta(N))$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+一元最大值及取等条件已有本地 Lean 证明。提案要求的较宽系数 $12$ 由该结论直接覆盖，平台查询仍属未开放提案。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.FrontierPanPrimePowerCorrectionOneLog}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPrimePowerCorrectionOneLog/lean/FrontierPanPrimePowerCorrectionOneLog.lean#L427}{\path{loss_bound}}
+\begin{Verbatim}
+theorem loss_bound (n : Nat) :
+    0 <= loss n  /\  loss n <= 2*best*Real.sqrt n*Real.log n := by
+  have hlog := Real.log_natCast_nonneg n
+  constructor
+  <U+00B7> apply sub_nonneg.mpr
+    exact sum_le_sum (fun i _ => mul_le_mul (wt_mem i).2 (wt_mem (n-i)).2
+      (wt_mem _).1 vonMangoldt_nonneg)
+  have h : loss n <=  sum  i  in  range (n+1), (defect i + defect (n-i))*Real.log n := by
+    rw [loss,<- sum_sub_distrib]
+    refine sum_le_sum fun i hi => ?_
+    have hu := Nat.le_of_lt_succ (mem_range.mp hi)
+    have h<U+2081> := mul_le_mul_of_nonneg_left (pointwise_log (Nat.sub_le n i))
+      (sub_nonneg.mpr (wt_mem i).2)
+    have h<U+2082> := mul_le_mul_of_nonneg_right ((wt_mem i).2.trans (pointwise_log hu))
+      (sub_nonneg.mpr (wt_mem (n-i)).2)
+    unfold defect
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPrimePowerCorrectionOneLog/lean/FrontierPanPrimePowerCorrectionOneLog.lean#L451}{\path{one_log}}
+\begin{Verbatim}
+theorem one_log (n : Nat) :
+    0 <= loss n  /\  loss n <= 2.8524 * Real.sqrt n * Real.log n := by
+  have h := loss_bound n
+  exact <h.1,h.2.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (by linarith only [best_ub]) (Real.sqrt_nonneg _))
+    (Real.log_natCast_nonneg _))>
+
+end
+end G018Sharp
+
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Pan/README.md}
+\item \path{local-results/G018/verified/Pan/Review.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/FrontierPanPrimePowerCorrectionOneLog.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPrimePowerCorrectionOneLog/lean/FrontierPanPrimePowerCorrectionOneLog.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-prime-power-correction-one-log}{来源}.
+\bibitem{ref1} Proposed statement. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15328}{来源}.
+\end{thebibliography}
+\end{document}

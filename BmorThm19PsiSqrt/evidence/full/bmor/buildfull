@@ -1,0 +1,2 @@
+set -eu
+clang++ -isystem "$(xcrun --show-sdk-path)/usr/include/c++/v1" -std=c++20 -march=native -O3 -Wall -Wextra -Ilib/ps/include "$@" full.cpp lib/build/libprimesieve.a -o full

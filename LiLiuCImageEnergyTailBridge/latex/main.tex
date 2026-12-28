@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{像向量能量控制 Hilbert 谱尾}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={像向量能量控制 Hilbert 谱尾},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+设自伴算子 $T$ 在给定 Hilbert 基上有实特征值 $\mu_j$，且 $\|Tv\|^2\le S^2/(4U)$，其中 $S,U>0$。以 $S/(4U)$ 截断的正谱尾之和存在，并至多为 $S/4$。 \cite{source}
+\section{证明推导}
+对像向量 $Tv$ 应用 Parseval，取得平方系数的可求和性。由自伴性，把第 $j$ 个像系数写为 $\mu_j$ 乘原系数，复共轭不改变实特征值。对任意实数 $\mu$，
+\[
+ (\mu-S/(4U))_+\le (U/S)\mu^2
+\]
+来自平方 $(2U\mu-S)^2\ge0$，同时涵盖负特征值。
+
+乘原基系数模的平方后，与 Parseval 的逐项可求和列比较。谱尾既非负又被该列支配，得到绝对可求和及总和界 $(U/S)\|Tv\|^2\le S/4$。Lean 用 \path{HasSum} 保留无穷和收敛断言。 \cite{source,provenance}
+\section{适用范围与核验状态}
+本地核验的是抽象桥接定理。实际谱分解和像向量能量由具体应用提供。 \cite{provenance}
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.LiLiuCImageEnergyTailBridge}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuCImageEnergyTailBridge/lean/Conjectures/Goldbach/LiLiuCImageEnergyTailBridge.lean#L3}{\path{Conjectures.Goldbach.LiLiuCImageEnergyTailBridge}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuCImageEnergyTailBridge : (by
+  classical
+  exact forall  (E : Type) [NormedAddCommGroup E] [InnerProductSpace Complex E] [CompleteSpace E]
+    (T : E  -> L[Complex] E) (basis : HilbertBasis Nat Complex E) (mu : Nat  ->  Real) (v : E)
+    (S U : Real), 0 < S  ->  0 < U  ->  IsSelfAdjoint T  -> 
+    (forall  j, T (basis j) = (<U+2191>(mu j) : Complex)  *  basis j)  -> 
+    <U+2016>T v<U+2016>^2 <= S^2 / (4*U)  -> 
+    exists  tail : Real, HasSum (fun j => max (mu j - S/(4*U)) 0 * <U+2016>inner Complex (basis j) v<U+2016> ^ 2) tail  /\ 
+      tail <= S / 4) := by
+  classical
+  intro E _ _ _ T basis mu v S U hS hU hT hmu hE
+  -- Parseval for the image vector includes both signs of the spectrum.
+  have hp : HasSum (fun j => <U+2016>inner Complex (basis j) (T v)<U+2016> ^ 2) (<U+2016>T v<U+2016> ^ 2) := by
+    have h := lp.hasSum_norm (p := 2) (by norm_num) (basis.repr (T v))
+    simpa [Real.rpow_two, HilbertBasis.repr_apply_apply] using h
+  have hc (j : Nat) :
+      inner Complex (basis j) (T v) = (mu j : Complex) * inner Complex (basis j) v := by
+    have hs : inner Complex (T (basis j)) v = inner Complex (basis j) (T v) :=
+      hT.isSymmetric (basis j) v
+    rw [<- hs, hmu, inner_smul_left, Complex.conj_ofReal]
+  have hmaj (j : Nat) :
+      max (mu j - S / (4*U)) 0 * <U+2016>inner Complex (basis j) v<U+2016> ^ 2 <=
+      (U / S) * <U+2016>inner Complex (basis j) (T v)<U+2016> ^ 2 := by
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/LiLiuCImageEnergyTailBridge.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuCImageEnergyTailBridge/lean/Conjectures/Goldbach/LiLiuCImageEnergyTailBridge.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{来源}.
+\end{thebibliography}
+\end{document}

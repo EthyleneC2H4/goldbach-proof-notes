@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Three Consequences of the Hecke Small-Modulus Sign Prefix}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Three Consequences of the Hecke Small-Modulus Sign Prefix},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The frozen TH-8009 small-modulus sign-prefix estimate implies the TH-8008 long-displacement bound, the TH-8005 sign-fiber variance bound, and the TH-8003 signed residual estimate in Lean. \cite{source}
+\section{Proof reconstruction}
+Fix the original modulus range, four signs and $H$. Substitute the prefix estimate directly into the fiber weights. Expand the long-displacement square sum into differences of prefix sums and pay for the precise denominators within the input threshold. The variance bound then controls the signed error on both sides with the original normalization.
+
+The lemma \path{residual_of_variance} transfers the variance estimate to the residual. The combined entry \path{three_conclusions} preserves the signs and full types of the three frozen outputs, taking a common eventual threshold. The separate short-displacement problem TH-8007 is absent from its hypotheses. \cite{source,provenance}
+\section{Scope and verification}
+The formal result is the implication and the three output types. The uniform small-modulus estimate in TH-8009 remains the input for this route. \cite{provenance}
+The task statements are recorded in \cite{task1,task2,task3,task4}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Fiber.three_conclusions}.
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/HeckeSignedResidual}{\nolinkurl{HeckeSignedResidual}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSmallModulusPrefixReduction/lean/FiberChain.lean#L14}{\path{residual_of_variance}}
+\begin{Verbatim}
+theorem residual_of_variance (hv : (by
+  classical
+  exact
+    let tau : Nat  ->  Int := fun j => ((Polynomial.X : Polynomial Int) *
+      ( prod  k  in  Finset.Icc 1 j, (1 - (Polynomial.X : Polynomial Int)^k)^24)).coeff j
+    let w := fun p : Nat =>
+      if Nat.Prime p then (if 0 <= tau p then Real.log p else -Real.log p) else 0
+    let F := fun (n q r : Nat) => (Finset.range (n+1)).filter (fun k => k%q=r)
+    exists  C : Real, 0 < C  /\  exists  N<U+2080> : Nat, 4 <= N<U+2080>  /\  forall  n >= N<U+2080>, Even n  -> 
+      let Q := n/(Nat.log 2 n)^8
+      ( sum  q  in  Finset.Ioc Q (2*Q),  sum  r  in  Finset.range q,
+        ( sum  p  in  F n q r, w p)^2/((F n q r).card:Real))
+          <= C*(n:Real)*(Q:Real)/(Real.log n)^4)) :
+    (by
+  classical
+  exact
+    let tau : Nat  ->  Int := fun n => ((Polynomial.X : Polynomial Int) *
+      ( prod  j  in  Finset.Icc 1 n, (1 - (Polynomial.X : Polynomial Int)^j)^24)).coeff n
+    let w := fun (s : Bool) (p : Nat) =>
+      if p.Prime  /\  decide (0 <= tau p) = s then Real.log p else 0
+    let F := fun n q r : Nat => (Finset.range (n+1)).filter (fun k => k%q=r)
+    let avg := fun (s : Bool) (n q k : Nat) =>
+      let D := F n q (k%q)
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSmallModulusPrefixReduction/lean/FiberChain.lean#L53}{\path{three_conclusions}}
+\begin{Verbatim}
+theorem three_conclusions (hp : (by
+  classical
+  exact
+    let tau : Nat  ->  Int := fun j => ((Polynomial.X : Polynomial Int) *
+      ( prod  k  in  Finset.Icc 1 j, (1 - (Polynomial.X : Polynomial Int)^k)^24)).coeff j
+    let w := fun p : Nat =>
+      if Nat.Prime p then (if 0 <= tau p then Real.log p else -Real.log p) else 0
+    exists  C : Real, 0 < C  /\  exists  N<U+2080> : Nat, 4 <= N<U+2080>  /\  forall  N >= N<U+2080>,
+      let J := Finset.Icc 1 ((Nat.log 2 N)^8)
+      exists  B : Nat  ->  Real,
+        (forall  h  in  J, 0 <= B h)  /\ 
+        (forall  h  in  J, forall  a < h, Nat.Coprime a h  ->  forall  y <= N,
+          | sum  p  in  (Finset.Icc 1 y).filter (fun p => p % h = a), w p| <= B h)  /\ 
+        ( sum  h  in  J, B h) <= C*(N : Real)/(Real.log N)^4)) :
+    (by
+  classical
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Fiber/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/FiberChain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSmallModulusPrefixReduction/lean/FiberChain.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-blue-hecke-small-modulus-sign-prefixes}{Source}.
+\bibitem{task2} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-blue-hecke-fiber-long-displacements}{Source}.
+\bibitem{task3} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-b-hecke-sign-fiber-variance}{Source}.
+\bibitem{task4} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-b-hecke-signed-residual}{Source}.
+\end{thebibliography}
+\end{document}

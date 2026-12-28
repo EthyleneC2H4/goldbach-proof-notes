@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Buchstab 双标记 B 项的十五分量归约}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={Buchstab 双标记 B 项的十五分量归约},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+冻结双标记 B 项的母命题与十五条分量估计等价。本地检查逐项核对常数、方向、指标和充分大的阈值。 \cite{source}
+\section{证明推导}
+将命题中的指数对映射到冻结的有限分量表，保留每个指标的正负项与权。由母题得到单项结论时，固定该分量并选择对应的容差。反向从十五个估计取得阈值，取其最大值，使同一个充分大 $N$ 对全部分量有效。
+
+将分量回代母式，按原权系数相加，并用有限范围处理边界指标。\path{all_indices} 验证每个表项都被覆盖；\path{parent_iff} 保留两个方向。读者可从类型对照原母题的常数在分量表中的位置。 \cite{source,provenance}
+\section{适用范围与核验状态}
+验收记录覆盖拆分、合并和十五项比对。各分量本身的估计仍是该归约的输入。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BuchstabPairBReduction/lean/BuchstabPairBReduction.lean#L153}{\path{parent_iff}}
+\begin{Verbatim}
+theorem parent_iff :
+    (by
+  classical
+  exact
+    let C2 : Real :=  prod ' p : Nat.Primes, if 2 < p.1 then 1 - 1 / ((p.1 : Real) - 1) ^ 2 else 1
+    let theta : Nat  ->  Real := fun N =>
+      (C2 *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real) - 1) / ((p : Real) - 2)) *
+        (N : Real) / (Real.log (N : Real)) ^ 2
+    let terms : List Rat := [
+        14036356315, 6876221295, 12534831573, 3512079689, 256983796,
+        4239500250, 4083075582, 3096721005, 1995623481, 1820534256,
+        768224705, 4258787679, 3140669227, 255300929, 479529321]
+    forall  eta : Real, 0 < eta  ->  exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+      let z (t : Rat) : Real := (N : Real) ^ (t : Real)
+      let sift (u : Real) (m : Nat) := forall  p : Nat, p.Prime  ->  p  dvd  m  ->  u <= (p : Real)
+      let siftStrict (u m : Nat) := forall  p : Nat, p.Prime  ->  p  dvd  m  ->  u < p
+      let alpha := z (2 / 25)
+      let beta := z (5 / 32)
+      let sigma := z (13 / 50)
+      let a := (N : Real) ^ ((25 : Real) / 128)
+      let b := (N : Real) ^ ((1 : Real) / 4)
+      let c := (N : Real) ^ ((57 : Real) / 224)
+      let d := (N : Real) ^ ((1 : Real) / 3)
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BuchstabPairBReduction/lean/BuchstabPairBReduction.lean#L224}{\path{all_indices}}
+\begin{Verbatim}
+theorem all_indices :
+    (forall  i, eventuallyItem i)  <-> 
+    eventuallyItem 0  /\ 
+    eventuallyItem 1  /\ 
+    eventuallyItem 2  /\ 
+    eventuallyItem 3  /\ 
+    eventuallyItem 4  /\ 
+    eventuallyItem 5  /\ 
+    eventuallyItem 6  /\ 
+    eventuallyItem 7  /\ 
+    eventuallyItem 8  /\ 
+    eventuallyItem 9  /\ 
+    eventuallyItem 10  /\ 
+    eventuallyItem 11  /\ 
+    eventuallyItem 12  /\ 
+    eventuallyItem 13  /\ 
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/CheckBatch.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/BuchstabPairBReduction.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BuchstabPairBReduction/lean/BuchstabPairBReduction.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-buchstab-d1a-wu-pair-b-term-bounds}{来源}.
+\bibitem{ref1} Fifteen component estimates. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14227}{来源}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Real-Cutoff Row Defects and Triple Smoothness Density}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Real-Cutoff Row Defects and Triple Smoothness Density},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Use a common real cutoff $X$. Let $v_X(m)$ mark integers whose prime divisors satisfy $p^2\le X$ and let $s=1-\log2$. If the normalized defect in the central prime rows tends to zero, the ordinary density of three consecutive positive smooth integers tends to $s^3$. \cite{source}
+\section{Proof reconstruction}
+A nonsmooth center $n\le\lfloor X\rfloor-1$ has exactly one prime divisor $p$ with $p^2>X$. This replaces the nonsmooth-center indicator by the finite row sum over $n=pq$. Multiplying by $(v_X(n-1)-s)(v_X(n+1)-s)$ gives the frozen row defect exactly, with the same cutoff and integer quotient in each row.
+
+Expand the triple product into its first-, second-, and third-order contributions. The accepted mod-$12$ pair theorem supplies the pair limits and cancels the lower-order biases after summing residue classes. Shifting interval endpoints costs at most $2/X$ per term. Taking limits leaves the cube $s^3$ when the row defect vanishes. \cite{source,provenance}
+\section{Scope and verification}
+The published revision imports the platform's \path{Main} and the accepted pair theorem explicitly. Platform kernel and Leck checks passed. Vanishing of the row defect is a hypothesis of the published reduction. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Erdos.SmoothTriplesRealRowsToTripleLimit}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SmoothTriplesRealRowsToTripleLimit/lean/Conjectures/Erdos/SmoothTriplesRealRowsToTripleLimit.lean#L231}{\path{Conjectures.Erdos.SmoothTriplesRealRowsToTripleLimit}}
+\begin{Verbatim}
+theorem Conjectures.Erdos.SmoothTriplesRealRowsToTripleLimit : (by
+  classical
+  exact
+    let s : Real := 1 - Real.log 2
+    let B := fun (X : Real) (n : Nat) =>
+      let S := fun m : Nat =>
+        if 0 < m  /\  forall  p : Nat, p.Prime  ->  p  dvd  m  ->  ((p ^ 2 : Nat) : Real) <= X then (1 : Real) else 0
+      (S (n - 1) - s) * (S (n + 1) - s)
+    let N := fun X : Real => floor(X)<U+208A> - 1
+    let P := fun X : Real => (Finset.Icc 2 (N X)).filter
+      (fun p : Nat => p.Prime  /\  X < ((p ^ 2 : Nat) : Real))
+    let D := fun X : Real =>
+      ( sum  p  in  P X,  sum  q  in  Finset.Icc 1 (N X / p), B X (p*q)) / X
+    Filter.Tendsto D Filter.atTop (nhds 0)  -> 
+      let S := fun (X : Real) (n : Nat) =>
+        forall  p : Nat, p.Prime  ->  p  dvd  n  ->  ((p ^ 2 : Nat) : Real) <= X
+      let Q := fun X : Real =>
+        (((Finset.Icc 2 (floor(X)<U+208A> - 1)).filter fun m : Nat =>
+          S X (m-1)  /\  S X m  /\  S X (m+1)).card : Real) / X
+      let a := ((1 : Real) - Real.log 2)^3
+      Filter.Tendsto Q Filter.atTop (nhds a)) := by
+  intro s B N P D hr
+  exact RealRowDefect.result Conjectures.Erdos.SmoothTriplesAllTwelveResidueSmoothPairLimits hr
+\end{Verbatim}
+Originating commit \path{a00f39780803e76d779dc35232e7b2833ba9d541}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G012/RX-clean.log}
+\item \path{local-results/G012/final.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Erdos/SmoothTriplesRealRowsToTripleLimit.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SmoothTriplesRealRowsToTripleLimit/lean/Conjectures/Erdos/SmoothTriplesRealRowsToTripleLimit.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-real-rows-to-triple-limit}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e28ee451393065708c4ae5ab505a65887f5d7831}{Source}.
+\end{thebibliography}
+\end{document}

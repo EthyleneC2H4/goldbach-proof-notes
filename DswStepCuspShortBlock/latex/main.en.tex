@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Boundary Reduction for the DSW Short-Frequency Kernel}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Boundary Reduction for the DSW Short-Frequency Kernel},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The frozen short-frequency operator estimate is equivalent to a smaller nonzero product-kernel problem. Over an odd field of size $q$, set $r=\deg Q$ and sum $\mathrm{Kl}_c(Hm\ell,1)$ over monic $c$ of degree $d$ divisible by $Q$. \cite{source}
+\section{Proof reconstruction}
+For the zero column, a polynomial Ramanujan bound allocates the common divisor of $Qb$ and $Hm$ between $Q$ and $b$. Since $(Q,H)=1$, the part allocated to $Q$ divides $m$. Interchanging sums lets multiples absorb the resulting divisor norms. For general columns, two finite Fourier transforms prove the near-level estimate, and the composite-modulus Weil bound controls the low frequencies.
+
+The Selberg identity and polynomial Möbius inversion pass to the product kernel. At each removed divisor the proof tracks both $d-r$ and $d+i+j-2r$, so the already established ranges remain usable. Padding with zeros, transposing, and moving factors of $H$ to a side reach $i=j=r$ or $i+j+\deg H=2d$. The remaining regimes satisfy $d-r>\varepsilon d$ and $d+i+j>2r+\varepsilon d$. \cite{source,provenance}
+\section{Scope and verification}
+The local result proves both implications and establishes those auxiliary ranges. The specialized boundary operator bound is the residual target of the reduction. A separate proof of the original task was published. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Transfer.full_equivalence}, \path{G018Transfer.punctured}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/DswStepCuspShortBlock/lean/ProductBoundary.lean#L564}{\path{punctured}}
+\begin{Verbatim}
+theorem punctured {A : Kernel K} :
+    admissible A  <-> 
+    forall  epsilon : Real, 0 < epsilon  ->  exists  C : Real, 0 < C  /\ 
+      forall  (Q H : K[X]) (r i j d : Nat), Q.Monic  ->  Q.natDegree = r  -> 
+      H != 0  ->  IsCoprime Q H  ->  1 <= i  ->  i <= r  ->  j <= r  ->  r <= d  ->  i+j+H.natDegree <= 2*d  -> 
+      forall  f : K[X]  ->  Complex, f 0 = 0  -> 
+        ( sum  m  in  nz K i, <U+2016> sum  l  in  Mi.V K j,
+          f l *  sum  c  in  level Q d, A c (H*m) l<U+2016>^2) <=
+          C * (Fintype.card K:Real)^(2*(1+epsilon)*d:Real) *  sum  l  in  Mi.V K j, <U+2016>f l<U+2016>^2 := by
+  constructor
+  <U+00B7> intro ha epsilon he
+    obtain <C,hC,h> := ha epsilon he
+    refine <C,hC,?_>
+    rintro Q H r i j d hQ rfl hH hh _ hi hj hr hz f hf
+    have h0 : (0 : K[X])  in  Mi.V K j := Mi.memV.mpr (by simp)
+    have hrw (m : K[X]) :
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/DswStepCuspShortBlock/lean/ProductBoundary.lean#L1082}{\path{full_equivalence}}
+\begin{Verbatim}
+theorem full_equivalence :
+    (by
+  classical
+  exact forall  (K : Type) [Field K] [Fintype K],
+    let q := Fintype.card K
+    let V := fun n : Nat => (Finset.univ : Finset (Fin n  ->  K)).image
+      (fun x =>  sum  i : Fin n, Polynomial.C (x i) * (Polynomial.X : Polynomial K) ^ i.val)
+    let M := fun n : Nat => (V n).image (fun x => Polynomial.X ^ n + x)
+    forall  psi : K  ->  Complex, (forall  x y, psi (x+y) = psi x * psi y)  ->  (forall  x, <U+2016>psi x<U+2016> = 1)  ->  (exists  x, psi x != 1)  -> 
+    let E := fun c x : Polynomial K => psi ((x % c).coeff (c.natDegree - 1))
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/DSW/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/ProductBoundary.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/DswStepCuspShortBlock/lean/ProductBoundary.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-dsw-step-cusp-short-block}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e5bf4bd78b824f3233f7a38684cce56a3e9006b5}{Source}.
+\end{thebibliography}
+\end{document}

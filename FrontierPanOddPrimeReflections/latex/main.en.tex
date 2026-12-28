@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Odd-Part Prime Reflection in the Pan Sum}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Odd-Part Prime Reflection in the Pan Sum},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For $\alpha>1/2$ and $\eta>0$, all sufficiently large even $N$ satisfy $|O+P+C|\le\eta N^\alpha$ simultaneously for every cutoff $K\ge1$. Here $O$ is the odd part, $P$ the log-weighted prime-pair sum, and $C$ the specified complementary correction. \cite{source}
+\section{Proof reconstruction}
+Reflect the odd products by $m\mapsto N-m$. Complements that are odd, coprime to $N$, and not prime powers form $C$. When both entries are prime the terms form $P$ with the signs inherited from the Möbius weight. The remaining classes involve higher prime powers or the endpoint prime two.
+
+Use the certified Chebyshev gap to bound the prime-power mass. Divisor multiplicities cost an arbitrarily small positive power, chosen below $\alpha-1/2$. Bounding the whole positive error pool gives constants independent of the truncation $K$. \cite{source,provenance}
+\section{Scope and verification}
+The frozen proposed statement was checked locally in Lean without a zero hypothesis. It supplies one component of the Pan one-sided problem. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.FrontierPanOddPrimeReflections}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanOddPrimeReflections/lean/FrontierPanOddPrimeReflections.lean#L876}{\path{Conjectures.Goldbach.FrontierPanOddPrimeReflections}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.FrontierPanOddPrimeReflections :
+    (forall  alpha : Real, 1 / 2 < alpha  ->  forall  eta : Real, 0 < eta  -> 
+    exists  N<U+2080> : Nat, 6 <= N<U+2080>  /\  forall  N : Nat, N<U+2080> <= N  ->  Even N  ->  forall  K : Nat, 1 <= K  -> 
+      let F := fun m : Nat =>  sum  d  in  m.divisors with (K + 1) * d <= m,
+        (ArithmeticFunction.moebius d : Real) * Real.log d
+      let O :=  sum  k  in  Finset.Icc 1 K,  sum  j  in  Finset.Icc 1 ((N - 1) / k),
+        if Odd (k * j) then (ArithmeticFunction.moebius j : Real) * Real.log j *
+          ArithmeticFunction.vonMangoldt (N - k * j) else 0
+      let P :=  sum  p  in  Finset.Ico 2 N, if p.Prime  /\  (N - p).Prime then
+        ArithmeticFunction.vonMangoldt p * ArithmeticFunction.vonMangoldt (N - p) else 0
+      let C :=  sum  x  in  (Finset.Icc 0 N).filter (fun x => Odd (N - x)  /\ 
+        not  IsPrimePow (N - x)  /\  x.Prime  /\  x.Coprime N), F (N - x) * Real.log x
+      |O + P + C| <= eta * (N : Real) ^ alpha) := by
+  intro alpha halpha eta heta
+  obtain <N,hN> := Filter.eventually_atTop.mp (G018PanOdd.estimate halpha heta)
+  refine <max N 6,le_max_right _ _,?_>
+  intro n hn he K hK F O P C
+  have hh := hN n ((le_max_left _ _).trans hn) he K hK
+  have hc : C = G018PanOdd.summed K n := by
+    unfold C G018PanOdd.summed
+    apply Finset.sum_congr
+    <U+00B7> ext p
+      simp only [Finset.mem_filter,G018PanOdd.inside]
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/PanRoutes/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/FrontierPanOddPrimeReflections.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanOddPrimeReflections/lean/FrontierPanOddPrimeReflections.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-odd-prime-reflections}{Source}.
+\bibitem{ref1} Proposed statement. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15333}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{两个中心化扭曲损失的传递}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={两个中心化扭曲损失的传递},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+设主质量 $A/N\ge .51\Sigma$、$\Sigma\ge1$。在两项冻结中心化扭曲和分别满足单侧 $-C_\varepsilon N^{63/64+\varepsilon}$ 下界时，正式分裂质量至少为 $\Sigma/12$。 \cite{source}
+\section{证明推导}
+调用上游精确分裂预算，保持三根素数权、对 $229$ 的排除和判别式中心化项不变。归一化前恒等式为 $6B=A+2C+D-zA/227$，其中 $z$ 是相应 Jacobi 符号，$z\le1$。
+
+在两个损失假设中都取 $\varepsilon=1/128$。由于 $63/64+1/128=127/128<1$，取公共门槛使 $C,D\ge-N/1000$。将 $z\le1$、$A\ge.51\Sigma N$、$\Sigma\ge1$ 放入实数恒等式，剩余为显式有理数不等式，\path{centered_arith} 在 Lean 中完成。 \cite{source,provenance}
+\section{适用范围与核验状态}
+两项扭曲估计以及主质量阈值保持显式。归档的是精确预算的传递证明，得到这些输入是单独的解析工作。 \cite{provenance}
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.LiLiuSplitCenteredTwoLossTransfer}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSplitCenteredTwoLossTransfer/lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean#L7}{\path{centered_loss}}
+\begin{Verbatim}
+private lemma centered_loss (Z : Nat  ->  Real) (hz : forall  epsilon : Real, 0 < epsilon  ->  exists  C : Real, 0 < C  /\ 
+    forall  N : Nat, 4 <= N  ->  Even N  ->  -C * (N : Real) ^ (63/64 + epsilon) <= Z N) :
+    exists  M : Nat, forall  n : Nat, M <= n  ->  4 <= n  ->  Even n  ->  -(n:Real) / 1000 <= Z n := by
+  obtain <C,_,hC> := hz (1/128) (by norm_num)
+  have ht : Tendsto (fun n : Nat => (n:Real) ^ (1/128:Real)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:Real) < 1/128)).comp tendsto_natCast_atTop_atTop
+  obtain <M,hM> := eventually_atTop.1 (ht.eventually (eventually_ge_atTop (1000*C)))
+  refine <M, fun n hn h4 ev => le_trans ?_ (hC n h4 ev)>
+  have hn0 : (0:Real) < n := by exact_mod_cast (show 0 < n by omega)
+  have h := mul_le_mul_of_nonneg_right (hM n hn)
+    (Real.rpow_nonneg hn0.le ((63:Real)/64+1/128))
+  rw [<- Real.rpow_add hn0, show (1/128:Real)+(63/64+1/128) = 1 by norm_num,
+    Real.rpow_one] at h
+  linarith
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSplitCenteredTwoLossTransfer/lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean#L32}{\path{Conjectures.Goldbach.LiLiuSplitCenteredTwoLossTransfer}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuSplitCenteredTwoLossTransfer : (by
+  classical
+  exact
+    let twin : Nat  ->  Real := fun p =>
+      if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1) ^ 2 else 1
+    let sigma : Nat  ->  Real := fun N => 2 * ( prod ' p : Nat, twin p) *
+       prod  p  in  N.primeFactors.filter (2 < <U+00B7>), (((p : Real) - 1) / ((p : Real) - 2))
+    let rho : Real  ->  Real := fun u =>
+      if 0 < u  /\  u < 1 then Real.exp (-1 / (u * (1 - u))) else 0
+    let theta : Nat  ->  Real := fun p => if p.Prime then Real.log p else 0
+    let mass : Real := <U+222B> u : Real, rho u ^ 2
+    let rootCount : Nat  ->  Nat := fun p =>
+      ((Finset.range p).filter (fun a => (a ^ 3 + 1) % p = (4 * a) % p)).card
+    let f : Real  ->  Real := fun u => rho (4 * u - 3 / 2) / Real.sqrt (mass / 4)
+    let P := fun N : Nat => (Finset.Ico 1 N).filter (fun p =>
+      p.Prime  /\  Nat.Coprime p N  /\  p != 229)
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSplitCenteredTwoLossTransfer/lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{来源}.
+\end{thebibliography}
+\end{document}

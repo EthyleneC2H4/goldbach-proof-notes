@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{复双线性量的四相位提取}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={复双线性量的四相位提取},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+设 $F(x,y)=\sum_{i,j}\overline{x_i}y_jK_{ij}$，且四个相位 $u\in\{1,-1,i,-i\}$ 的权 $g(u)$ 都为正。若 $t\sum_u g(u)<4|F(c,d)|$，则某个相位满足 $t g(u)<|F(c+ud,c+ud)|$。矩阵 $K$ 任意。 \cite{source}
+\section{证明推导}
+逐项展开 $\overline uF(c+ud,c+ud)$。四个单位根的和及平方和都为零，$|u|=1$ 使正好一个混合项的系数为 $1$。因此求和得到 $4F(c,d)$。Lean 首先证明四个复数不同，再将逐项恒等式推广到有限矩阵；不需要 Hermitian 对称性。
+
+若每个相位都不满足严格下界，则 $\sum_u|F(c+ud,c+ud)|\le t\sum_u g(u)$。另一方面，用三角不等式和模为一得左侧至少为 $4|F(c,d)|$，形成矛盾。 \cite{source,provenance}
+\section{适用范围与核验状态}
+这个一般复矩阵引理已本地核验，对应李–刘题单中的有限输入。具体矩阵上的足量双线性信号属于调用者的假设。 \cite{provenance}
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.LiLiuSampleFourPhaseExtraction}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSampleFourPhaseExtraction/lean/Conjectures/Goldbach/LiLiuSampleFourPhaseExtraction.lean#L3}{\path{Conjectures.Goldbach.LiLiuSampleFourPhaseExtraction}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuSampleFourPhaseExtraction : (by
+  classical
+  exact forall  (m : Nat) (K : Fin m  ->  Fin m  ->  Complex) (c d : Fin m  ->  Complex) (g : Complex  ->  Real) (t : Real),
+    let phases : Finset Complex := {1, -1, Complex.I, -Complex.I}
+    let F := fun (x y : Fin m  ->  Complex) =>  sum  i,  sum  j, star (x i) * y j * K i j
+    let v := fun (u : Complex) (i : Fin m) => c i + u * d i
+    (forall  u  in  phases, 0 < g u)  -> 
+    t * ( sum  u  in  phases, g u) < 4 * <U+2016>F c d<U+2016>  -> 
+    exists  u  in  phases, 0 < g u  /\  t * g u < <U+2016>F (v u) (v u)<U+2016>) := by
+  classical
+  intro m K c d g t phases F v hpos hlt
+  have hn : forall  u  in  phases, <U+2016>u<U+2016> = 1 := by
+    intro u hu
+    simp only [phases, Finset.mem_insert, Finset.mem_singleton] at hu
+    rcases hu with rfl | rfl | rfl | rfl <;> simp
+  have hphase (a b c d k : Complex) :
+      ( sum  u  in  phases, star u * (star (a + u*b) * (c + u*d) * k)) =
+        4 * (star a * d * k) := by
+    have h<U+2081> : (1:Complex) != -1 := by intro e; norm_num at e
+    have h<U+2082> : (1:Complex) != Complex.I := by intro e; simpa using congrArg Complex.re e
+    have h<U+2083> : (1:Complex) != -Complex.I := by intro e; simpa using congrArg Complex.re e
+    have h<U+2084> : (-1:Complex) != Complex.I := by intro e; simpa using congrArg Complex.re e
+    have h<U+2085> : (-1:Complex) != -Complex.I := by intro e; simpa using congrArg Complex.re e
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/LiLiuSampleFourPhaseExtraction.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSampleFourPhaseExtraction/lean/Conjectures/Goldbach/LiLiuSampleFourPhaseExtraction.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{来源}.
+\end{thebibliography}
+\end{document}

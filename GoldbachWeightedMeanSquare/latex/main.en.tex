@@ -1,0 +1,92 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Mean-Square Goldbach Estimate and the Full Euler Product}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Mean-Square Goldbach Estimate and the Full Euler Product},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Under Dirichlet GRH, both von Mangoldt and prime-log weighted representations satisfy $\sum_{n\le X}|R_w(n)-nS(n)|^2\le C_\varepsilon X^{5/2+\varepsilon}$. The Euler-product ratio and bounds on $S(2)$ for positive even integers hold independently. \cite{source}
+\section{Proof reconstruction}
+Choose $M=\lfloor\sqrt X\rfloor$, $Q=\lfloor\sqrt X/2\rfloor$. The inequality $2Q^2<X$ makes the major arcs disjoint, so finite Bessel transfers their coefficient estimates to a squared-error sum. A Rankin-weighted bound controls omissions from the truncated singular series. Its denominator-$Q$ part stabilizes as the Euler product is extended. Thus its model can be replaced by $e^{-n/X}nS(n)$ with pointwise error $O_\varepsilon(X^{3/4+\varepsilon})$.
+
+For $n\le X$, $e^{-n/X}\ge e^{-1}$ removes the damping from the squared sum. The prime-power correction then gives the prime-log version. Separately factor the full Euler product at the odd primes dividing $n$ to get $S(n)=S(2)\prod_{p\mid n,p>2}(1+1/(p-2))$ with $1.320035\le S(2)\le1.320359$. \cite{source,provenance}
+\section{Scope and verification}
+The analytic mean square takes GRH explicitly. The Euler-product identity and enclosure are unconditional inputs to the GN45 exception-count argument. \cite{provenance}
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Mean.mean_bound}, \path{G018Mean.prime_mean}.
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/FrontierPanW1PointwiseOneSided}{\nolinkurl{FrontierPanW1PointwiseOneSided}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachMean.lean#L321}{\path{mean_bound}}
+\begin{Verbatim}
+theorem mean_bound (hgrh : G018Pan.Line) (he : 0 < epsilon) :
+    exists  C : Real, 0 < C  /\  forall  X : Nat, 1 <= X  -> 
+      ( sum  n  in  Icc 1 X, err n ^ 2) <= C*(X:Real)^(5/2+epsilon) := by
+  obtain <A,hA,hmean> := main_mean_eventually hgrh he
+  obtain <N,hN> := eventually_atTop.mp hmean
+  let C :=  sum  n  in  Icc 1 N, err n ^ 2
+  have hc : 0 <= C := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  refine <A+C,by positivity,?_>
+  intro X hx
+  rcases le_total N X with h|h
+  <U+00B7> exact (hN X h).trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hc)
+      (by positivity))
+  <U+00B7> have ht : ( sum  n  in  Icc 1 X, err n ^ 2) <= C := by
+      apply sum_le_sum_of_subset_of_nonneg
+      <U+00B7> exact Finset.Icc_subset_Icc (le_refl _) h
+      <U+00B7> intro _ _ _;exact sq_nonneg _
+    exact (ht.trans (le_add_of_nonneg_left hA.le)).trans (le_mul_of_one_le_right
+      (by positivity) (Real.one_le_rpow (by exact_mod_cast hx) (by positivity)))
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachMean.lean#L361}{\path{prime_mean}}
+\begin{Verbatim}
+theorem prime_mean (hgrh : G018Pan.Line) (he : 0 < epsilon) :
+    exists  C : Real, 0 < C  /\  forall  X : Nat, 1 <= X  -> 
+      ( sum  n  in  Icc 1 X, (primeSum n - mainTerm n)^2) <= C*(X:Real)^(5/2+epsilon) := by
+  obtain <A,hA,hmean> := mean_bound hgrh he
+  refine <2*A+288,by positivity,?_>
+  intro X hx
+  have hxp : 0 < (X:Real) := Nat.cast_pos.mpr hx
+  let t := 12*(X:Real)^(3/4:Real)
+  have ht : X*t^2 <= 144*(X:Real)^(5/2+epsilon) := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le
+      (Nat.one_le_cast.mpr hx) (show (5/2:Real) <= 5/2+epsilon by linarith)) (by norm_num))
+    dsimp [t]
+    rw [mul_pow,<- Real.rpow_mul_natCast hxp.le, mul_left_comm,mul_comm (X:Real),
+      <- Real.rpow_add_one hxp.ne']
+    push_cast
+    apply le_of_eq
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachEuler.lean#L54}{\path{ratio_limit}}
+\begin{Verbatim}
+theorem ratio_limit (hn : 0 < n) (he : Even n) :
+    singular n = singular 2 *  prod  p  in  n.primeFactors.filter (fun p => 2 < p), localRatio p := by
+  refine tendsto_nhds_unique_of_eventuallyEq (euler_limit hn)
+    ((euler_limit (by decide : 0 < 2)).mul_const _) ?_
+  filter_upwards [eventually_ge_atTop n] with P h using ratio_finite hn he h
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/MeanSquare/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/GoldbachMean.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachMean.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\end{thebibliography}
+\end{document}

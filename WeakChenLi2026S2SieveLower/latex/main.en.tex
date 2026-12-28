@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Li's S2 Lower Bound and the High-Modulus Input}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Li's S2 Lower Bound and the High-Modulus Input},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For the frozen sifted set, the direct route proves the unconditional coefficient $5.89731252$. It also gives every eventual coefficient $0<c<8\log(209/100)$. A separate reduction identifies a signed high-modulus estimate sufficient for the frozen coefficient $6.533916$. \cite{source}
+\section{Proof reconstruction}
+Use a distribution exponent $d$, level $D=\lceil N^d\rceil$, and the sieve product over odd primes $q<N^{50/309}$ coprime to $N$. The actual lower Rosser weight gives a pointwise minorant. Interchange the prime and divisor sums and normalize the main term using Suzuki's density bound and the full Euler product. For $2<6.18d\le4$ the resulting coefficient is $4\log(6.18d-1)/d$. Below $d=1/2$, divisor-weighted Bombieri--Vinogradov covers the entire remainder. Letting $d$ approach $1/2$ from below gives the limiting coefficient and leaves a strict numerical gap for $5.89731252$.
+
+At $d=.58$, split at $N^{.4999}$ while keeping the actual weight. The sufficient tail condition bounds
+\[
+ \sum_{N^{.4999}<m<N^{.58}}\lambda^-(m)
+       \bigl(\pi(N;m,N)-\pi(N)/\varphi(m)\bigr)
+       \ge -.014\,\theta(N)
+\]
+over sieve-product divisors. The lemma \path{from_tail58} pays for this loss and reaches the target. A second route expands the first marked prime into two- and three-mark contributions with alternating signs. Its exponent-box limits are formalized. The directed-rounding calculation $5.932946169652$ is the budget for its model integral. \cite{source,provenance}
+\section{Scope and verification}
+The recorded eleven-module replay and 55 axiom reports substantiate the lower bound and the conditional interfaces. A different contribution closed the platform task. The high-modulus tail and the finite main-term error for the marked route remain explicit inputs. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{LiS2.s2_explicit}, \path{LiS2.Direct.from_tail58}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean#L198}{\path{main_lower}}
+\begin{Verbatim}
+theorem main_lower {d c : Real} (h<U+2082> : 2 < ratio*d) (h<U+2084> : ratio*d <= 4)
+    (hc : 0 < c) (hmargin : c < direct eulerMascheroniConstant d) :
+    forall <U+1DA0> N : Nat in atTop, Even N  -> 
+      c * theta N <= ((primes N).card:Real) * raw N (stop N) (cutoff N d) false := by
+  rw [<- product_profile h<U+2082> h<U+2084>] at hmargin
+  obtain <e,he,hek,hc'> := choose_margin hc hmargin
+  have hd : 0 < d := by linarith [d_positive h<U+2082>]
+  have ht := (cut_pos hd).eventually (lower_density h<U+2082>.le he)
+  filter_upwards [moving_density e he,ht,eventually_ge_atTop 2] with N h h' hN
+  intro hE
+  have hn : 1 < (N:Real) := by exact_mod_cast hN
+  have hlim := (abs_le.mp (h hE (stop N) (stop_range hn).1 (stop_range hn).2)).1
+  rw [scale_stop hn] at hlim
+  have hh : (1-e)*seed*theta N <= ((primes N).card:Real) * density N (stop N) := by
+    linarith only [hlim]
+  have hD := h' N (stop N) (cut_root hd N)
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean#L310}{\path{explicit_lower}}
+\begin{Verbatim}
+theorem explicit_lower :
+    forall <U+1DA0> N : Nat in atTop, Even N  -> 
+      (589731252/100000000:Real) * theta N <= ((sifted N (stop N)).card:Real) := by
+  apply half_limit (by norm_num)
+  have hh := (half 0).1
+  rw [cancel 0 (by norm_num [ratio])] at hh
+  norm_num [ratio] at hh |-
+  linarith only [hh]
+
+-- The remaining one-sided estimate uses the genuine moving residue N.
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G010/verify.log}
+\item \path{local-results/G010/manifest.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/LiS2Direct.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-li2026-s2-sieve-lower}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c932d6433d35d09441b31cff61dcb953a4fe1dc5}{Source}.
+\bibitem{ref1} Runbo Li, equation (14). \href{https://imar.ro/journals/Mathematical_Reports/Pdfs/2026/1_2/3.pdf#page=11}{Source}.
+\bibitem{ref2} Lichtman, section 6. \href{https://arxiv.org/abs/2309.08522}{Source}.
+\end{thebibliography}
+\end{document}

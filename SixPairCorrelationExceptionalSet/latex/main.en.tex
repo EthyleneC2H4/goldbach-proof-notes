@@ -1,0 +1,96 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Common Exceptional Set for Six Deep-Arc Correlations}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Common Exceptional Set for Six Deep-Arc Correlations},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+There is one set $E$ for the six deep-arc integrals $J_{ij}(n)$ with at most $X^{31/32}$ points in every sufficiently large $[X,2X]$. Outside $E$, all six satisfy $|J_{ij}(n)|<3n^{3999/4000}$. \cite{source}
+\section{Proof reconstruction}
+On the deep arcs use the least Dirichlet denominator $Q<q\le8Q^2$ with $Q=\lfloor n^{1/3}\rfloor$. Minimality and an integer determinant comparison give spacing within a block of length $q$. For factor intervals longer than $q$, group by quotient first and then by distance classes on both sides. Geometric sums control distant classes, while a harmonic sum controls the nearby endpoints.
+
+Split the long-variable weight as $\Lambda(r)/\sqrt r$ and $\sqrt r$ in Cauchy. Expand the second squared weight by counting $r$ integers. The three resulting exponents are $15/16,3/4,2/3$. Freezing five cutoffs and two arc-energy families loses $X^{93\delta}$. The individual large-value counts are therefore at most $X^{\beta+93\delta}$. Set $\delta=1/4000$ and take the union over all nine ordered pairs to get $E$. \cite{source,provenance}
+\section{Scope and verification}
+The six frozen equivalences retain their exact weights, cutoffs, and inequality directions, including the final one-sided real-part condition. The Lean result reduces their remaining pointwise work to $E$. \cite{provenance}
+The task statements are recorded in \cite{task1,task2,task3,task4,task5,task6}.
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SixPairCorrelationExceptionalSet/lean/SixPairs.lean#L1154}{\path{common_count}}
+\begin{Verbatim}
+theorem common_count : exists  X<U+2080> : Nat, forall  X >= X<U+2080>,
+    (((Icc X (2*X)).filter fun t => t  in  exceptionalSet).card:Real) <= (X:Real)^(31/32:Real) := by
+  let theta : Real := 31/32-3843/4000
+  have ht : Tendsto (fun X : Nat => (X:Real)^theta) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num [theta] : 0 < theta)).comp tendsto_natCast_atTop_atTop
+  have hf : forall <U+1DA0> X : Nat in atTop, forall  v  in  zones, forall  z  in  zones,
+      (((band X).filter (bad v z)).card : Real) <= (X:Real)^(3843/4000:Real) :=
+    (eventually_all_finset zones).mpr (fun v _ =>
+      (eventually_all_finset zones).mpr fun z _ => pair_count v z)
+  apply eventually_atTop.mp
+  filter_upwards [eventually_ge_atTop 1,hf,ht.eventually (eventually_ge_atTop 9)] with X hx hf' ht'
+  have hp : (0:Real) < X := Nat.cast_pos.mpr hx
+  refine (union_bound X).trans ((sum_le_sum (fun v hv => sum_le_sum (fun z hz =>
+    hf' v hv z hz))).trans ?_)
+  simp only [sum_const,nsmul_eq_mul,show zones.card = 3 by decide,Nat.cast_ofNat]
+  have he : (X:Real)^(31/32:Real) = (X:Real)^theta * (X:Real)^(3843/4000:Real) := by
+    unfold theta
+    rw [<- Real.rpow_add hp,sub_add_cancel]
+  rw [he,<- mul_assoc,show (3:Real)*3=9 by norm_num]
+  exact mul_le_mul_of_nonneg_right ht' (by positivity)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SixPairCorrelationExceptionalSet/lean/SixPairs.lean#L1175}{\path{small_elsewhere}}
+\begin{Verbatim}
+theorem small_elsewhere {n : Nat} (hn : n  notin  exceptionalSet) (v z : Zone) :
+    <U+2016>rawIntegral v z n<U+2016> < target n :=
+  lt_of_not_ge fun h => hn <v,z,h>
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SixPairCorrelationExceptionalSet/lean/SixPairs.lean#L1194}{\path{on_sparse}}
+\begin{Verbatim}
+theorem on_sparse {P : Nat  ->  Real  ->  Prop} (hc : forall  n, n  notin  exceptionalSet  -> 
+    forall  e : Real, target n <= e*n  ->  P n e) :
+    (forall  e : Real, 0 < e  ->  exists  N : Nat, forall  n >= N, Even n  ->  P n e)  <-> 
+    forall  e : Real, 0 < e  ->  exists  N : Nat, forall  n >= N, Even n  ->  n  in  exceptionalSet  ->  P n e := by
+  constructor
+  <U+00B7> intro h e he
+    obtain <N,hN> := h e he
+    exact <N,fun n hn hev _ => hN n hn hev>
+  <U+00B7> intro h e he
+    obtain <Y,hY> := h e he
+    apply eventually_atTop.mp
+    filter_upwards [eventually_ge_atTop Y,target_small he] with n hn h<U+2081> h<U+2082>
+    by_cases hmem : n  in  exceptionalSet
+    <U+00B7> exact hY n hn h<U+2082> hmem
+    <U+00B7> exact hc n hmem e h<U+2081>
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/SixPairs/README.md}
+\item \path{local-results/G018/verified/SixPairs/Verify.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/SixPairs.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SixPairCorrelationExceptionalSet/lean/SixPairs.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-type2-b1-b1}{Source}.
+\bibitem{task2} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-type2-b1-b2}{Source}.
+\bibitem{task3} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-type2-b1-b3}{Source}.
+\bibitem{task4} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-type2-b2-b2}{Source}.
+\bibitem{task5} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-type2-b2-b3}{Source}.
+\bibitem{task6} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-type2-b3-b3-parity}{Source}.
+\end{thebibliography}
+\end{document}

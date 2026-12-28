@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{仿射左混合项的换截点归约}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={仿射左混合项的换截点归约},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+冻结的左混合项用一个精确移位窗口与一份仿射截断定义。本地证明把它替换为共同窗口上的仿射均值，所有误差按任意给定容差一致控制。 \cite{source}
+\section{证明推导}
+固定正容差 $\eta$，分别以 $\eta/4$ 调用两个换截点估计和两个均值近似。四个估计各提供充分大门槛。取这些门槛的最大值后，所有移动窗口与参数限制同时有效。
+
+先在中心不变时更换左侧截点，再更换相应近似。把变化前后的差写成四项的带符号和，用绝对值三角不等式消去符号。四项预算恰好合为 $\eta$。Lean 保留了每次调用的窗口上下界和对 $N$ 的偶性假设。 \cite{source,provenance}
+\section{适用范围与核验状态}
+提交前已核对冻结类型及局部调用，随后平台返回题目关闭。记录中的签名检验与完整上游导入的重编是两个核验范围。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.SurplusAffineMixedLeft}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineMixedLeft/lean/Conjectures/Goldbach/SurplusAffineMixedLeft.lean#L38}{\path{Conjectures.Goldbach.SurplusAffineMixedLeft}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SurplusAffineMixedLeft : (by
+  classical
+  exact
+    forall  delta : Real, 0 < delta  ->  delta < 1/20  ->  forall  eta : Real, 0 < eta  -> 
+    exists  e<U+2080> : Real, 0 < e<U+2080>  /\  forall  epsilon : Real, 0 < epsilon  ->  epsilon < 1/1000  ->  epsilon < e<U+2080>  -> 
+    exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+    let L := Real.log (N : Real)
+    let c : Real := 1/2 - delta
+    let Z := (N : Real) ^ ((1:Real)/2 + epsilon)
+    let b := Real.log (2*c/(1-c))
+    let sigma := 2 * ( prod ' p : Nat, if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1)^2 else 1) *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real)-1)/((p : Real)-2)
+    let M := sigma * (N : Real) / L^2
+    let lo := (N : Real)/L^300
+    let X := (Finset.Icc (2:Nat) (N-2)).filter fun (x : Nat) => x.Coprime N  /\  lo <= (x:Real)  /\  lo <= ((N-x:Nat):Real)
+    let br : (Nat  ->  Real)  ->  (Nat  ->  Real)  ->  Real := fun f g => ( sum  x  in  X, f x * g (N-x)) / M
+    let mu : Nat  ->  Real := fun d => (ArithmeticFunction.moebius d : Real)
+    let A : Nat  ->  Finset Nat := fun n => n.primeFactors.filter fun r => N < r^3  /\  (r:Real) <= (N:Real)^c
+    let h : Nat  ->  Real := fun r => 1/(1-Real.log r/L)
+    let C : Nat  ->  Real := fun n => 1 +  sum  r  in  A n, h r
+    let U : Nat  ->  Real := fun _ => 1
+    let t : Real  ->  Nat  ->  Real := fun V d => Real.log (V/(d:Real))/L
+    let S : Real  ->  (Nat  ->  Real)  ->  Nat  ->  Real := fun V f n =>  sum  d  in  n.divisors, mu d * f d * max (t V d) 0
+    let T : (Nat  ->  Real)  ->  Nat  ->  Real := fun f n =>  sum  d  in  n.divisors, mu d * f d * t Z d
+-- ...
+\end{Verbatim}
+源码提交 \path{886db2721eec532b200a3e2dcc86c900738c8109}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/SurplusAffineMixedLeft/record.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/SurplusAffineMixedLeft.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineMixedLeft/lean/Conjectures/Goldbach/SurplusAffineMixedLeft.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-mixed-left}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b0a930c2d93536305cfa1b40c4a899ac57e4dc81}{来源}.
+\bibitem{ref1} Two-Möbius affine route. \href{https://github.com/OurGoldbachProofs/goldbach-rough-surplus/blob/1b92fb7c811d1141ecef1132cb299a707424bf77/JoinedAffine.md}{来源}.
+\end{thebibliography}
+\end{document}

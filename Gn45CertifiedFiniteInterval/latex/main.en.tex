@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Kernel Certificates for the First 1,015,746 GN45 Centers}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Kernel Certificates for the First 1,015,746 GN45 Centers},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Lean certifies all 1,015,746 even integers $65536\le n\le2097026$ simultaneously for the frozen disk, colored ladder and damped real-rootedness statements. The only change in the three statements is the finite upper endpoint. \cite{source}
+\section{Proof reconstruction}
+Use a kernel primality test for the indicator $b_i$ of $2i+1$. Pack $Z=\sum_ib_i B^i$ with $B=2^{18}$. In the square, digit $j$ counts the ordered odd-prime representations of $2j+2$. The first coordinate determines the second, so every coefficient is below $B$ and no carry changes the digits. Truncation and reduction modulo $B-1$ recover odd-prime counts in the window.
+
+The checker validates 512 consecutive even integers in each block. It transfers the left and right offsets in the original set to six integer conditions. A positive offset $6j$ loses at most $6j$ representations outside the center's set. The packed seed is itself equated with the primality computation in the kernel. Adjacent even endpoints are matched at every join, ending at \path{Attach3}.
+
+The independent external programs check the same integer conditions for 67,076,015 even integers through $134217564$. That larger range has a separate computational record. \cite{source,provenance}
+\section{Scope and verification}
+The three finite Lean entries cover the stated closed interval. The longer external range is archived alongside it. Extending the bounds to all later even integers remains open. \cite{provenance}
+The task statements are recorded in \cite{task1,task2,task3}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Wide.verified3}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45CertifiedFiniteInterval/lean/Attach3.lean#L1316}{\path{verified3}}
+\begin{Verbatim}
+theorem verified3 :
+    forall  n : Nat, 65536 <= n  ->  n <= 2097026  ->  Even n  -> 
+      G018Transfer.good n  /\  G018Disc.OK n  /\  G018RealRoots.realTest n :=
+  all_three (by decide) filled3
+#print axioms filled3
+#print axioms verified3
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45CertifiedFiniteInterval/lean/Attach3.lean#L1323}{\path{Gn45EvenSetDiscThrough2097026}}
+\begin{Verbatim}
+theorem Gn45EvenSetDiscThrough2097026 : (by
+  classical
+  exact
+    forall  n : Nat, 65536 <= n  ->  n <= 2097026  ->  Even n  -> 
+      let P := (Finset.Ico 3 n).filter Nat.Prime
+      let k := Nat.log 2 n + 1
+      let A := fun i : Nat => ((Finset.univ : Finset (Fin (2*i+2)  ->  Fin n)).filter
+        (fun f => (forall  j, (f j).val  in  P)  /\  ( sum  j, (f j).val) = n)).card
+      let F := fun z : Complex =>  sum  i  in  Finset.range n,
+        (A i : Complex) * z^i / (Nat.factorial (2*i+2) : Complex)
+      forall  z : Complex, (n:Real)^2 * <U+2016>z<U+2016> <= k  ->  2*<U+2016>F z - F 0<U+2016> < <U+2016>F 0<U+2016>) := by
+  intro n hn hu he
+  exact (verified3 n hn hu he).2.1
+#print axioms Gn45EvenSetDiscThrough2097026
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45CertifiedFiniteInterval/lean/Attach3.lean#L1353}{\path{Gn45DampedRealRootedWindowThrough2097026}}
+\begin{Verbatim}
+theorem Gn45DampedRealRootedWindowThrough2097026 : (by
+  classical
+  exact
+    forall  n : Nat, 65536 <= n  ->  n <= 2097026  ->  Even n  -> 
+      let P := (Finset.Ico 3 n).filter Nat.Prime
+      let k := Nat.log 2 n + 1
+      let R := fun m : Nat => (P.filter (fun p => m-p  in  P)).card
+      let T := fun i : Nat => i*(i-1)/2
+      let F := fun x : Real =>  sum  i  in  Finset.range (2*k+1),
+        (R (n-6*k+6*i) : Real) * (k:Real)^(T (2*k)-T i) * x^i
+      0 < F 1  /\  exists  z : Fin (2*k)  ->  Real, Function.Injective z  /\  forall  i, z i < 0  /\  F (z i) = 0) := by
+  intro n hn hu he
+  exact (verified3 n hn hu he).2.2
+#print axioms Gn45DampedRealRootedWindowThrough2097026
+end G018Wide
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Packed/README.md}
+\item \path{local-results/G018/verified/Packed/verification.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Attach3.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45CertifiedFiniteInterval/lean/Attach3.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-even-set-disc}{Source}.
+\bibitem{task2} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-colored-ladder-free-energy}{Source}.
+\bibitem{task3} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-damped-real-rooted-window}{Source}.
+\end{thebibliography}
+\end{document}

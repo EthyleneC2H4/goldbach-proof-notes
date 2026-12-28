@@ -1,0 +1,8 @@
+{
+  "id": "L-goldbach-gn45-damped-real-rooted-window",
+  "module": "Conjectures.Goldbach.Gn45DampedRealRootedWindow",
+  "original": "by\n  classical\n  exact\n    ∀ n : ℕ, 65536 ≤ n → Even n →\n      let P := (Finset.Ico 3 n).filter Nat.Prime\n      let k := Nat.log 2 n + 1\n      let R := fun m : ℕ => (P.filter (fun p => m-p ∈ P)).card\n      let T := fun i : ℕ => i*(i-1)/2\n      let F := fun x : ℝ => ∑ i ∈ Finset.range (2*k+1),\n        (R (n-6*k+6*i) : ℝ) * (k:ℝ)^(T (2*k)-T i) * x^i\n      0 < F 1 ∧ ∃ z : Fin (2*k) → ℝ, Function.Injective z ∧ ∀ i, z i < 0 ∧ F (z i) = 0",
+  "finite": "by\n  classical\n  exact\n    ∀ n : ℕ, 65536 ≤ n → n ≤ 2097026 → Even n →\n      let P := (Finset.Ico 3 n).filter Nat.Prime\n      let k := Nat.log 2 n + 1\n      let R := fun m : ℕ => (P.filter (fun p => m-p ∈ P)).card\n      let T := fun i : ℕ => i*(i-1)/2\n      let F := fun x : ℝ => ∑ i ∈ Finset.range (2*k+1),\n        (R (n-6*k+6*i) : ℝ) * (k:ℝ)^(T (2*k)-T i) * x^i\n      0 < F 1 ∧ ∃ z : Fin (2*k) → ℝ, Function.Injective z ∧ ∀ i, z i < 0 ∧ F (z i) = 0",
+  "site_sha256": "0a59eadfa960266784e3a9b5e192b615fb5c2844b924c5ff192bd6cd8e4fe476",
+  "checked": "Gn45DampedRealRootedWindowThrough2097026"
+}

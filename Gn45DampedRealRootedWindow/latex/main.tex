@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{GN45 阻尼多项式的负实根判据}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={GN45 阻尼多项式的负实根判据},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对冻结的中心窗口，多项式次数为 $2k$。Lean 的一般判据通过 $2k+1$ 个负实测试点上的交替符号，推出所需的互异负实根，并控制 $P(1)$ 的符号。 \cite{source}
+\section{证明推导}
+按几何间距选取负实测试点，使指定的相邻系数比在各点留下一个严格占优项。正负符号随主导项次数交替。对相邻点间的闭实区间应用介值定理，并用严格符号排除端点零点，因此各区间给互异负根。
+
+应用时将各个偏移的表示数系数与欧拉乘积模型比较。模 6 的既约类和窗口小素因子乘积给出 $S_5(m)^3\le6k$，从而界定系数比。把窗口碰到异常中心或未满足渐近规模的中心加入同一集合，GRH 下附加对数因子可吸收到 $X^\varepsilon$。当前渐近充分条件采用 $\sqrt k\ge20250000$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+有限区间的阻尼实根结论由共用内核证书直接取得。渐近规约仍需处理例外集合和未达到条件的区间。 \cite{provenance}
+冻结题面见 \cite{task1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Damped.roots}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45DampedRealRootedWindow/lean/DampedCriterion.lean#L100}{\path{sign}}
+\begin{Verbatim}
+theorem sign (h : regular d u a) (hj : j <= d) :
+    0 < (-1:Real)^j * poly a d (u^2) (test u j) := by
+  have hp : 0 < u := by linarith only [h.1]
+  let f (i : Nat) := (-1:Real)^j * (a i*(u^2)^(T d-T i)*test u j^i)
+  let s := (range (d+1)).erase j
+  have hj' := mem_range.mpr (show j<d+1 by omega)
+  have hterm (i : Nat) : f i = (-1:Real)^j*(-1:Real)^i * a i * base d u j i := by
+    dsimp only [f,test,base];rw [neg_eq_neg_one_mul ((u^2)^j/u),mul_pow];ring
+  have hd : f j = a j * base d u j j := by
+    rw [hterm,<- mul_pow,neg_one_mul,neg_neg,one_pow,one_mul]
+  have ht : 5*( sum  i  in  s, |f i|) <= (u*a j)* sum  i  in  s, base d u j i := by
+    rw [mul_sum,mul_sum]
+    apply sum_le_sum
+    intro i hi
+    have hl := Nat.le_of_lt_succ (mem_range.mp (mem_erase.mp hi).2)
+    rw [hterm,abs_mul,abs_mul,abs_mul,abs_pow,abs_pow,abs_neg,abs_one,one_pow,one_pow,
+      one_mul,one_mul,abs_of_pos (h.2.1 i hl),abs_of_pos (base_pos hp d j i),<- mul_assoc]
+    exact mul_le_mul_of_nonneg_right (h.2.2 i hl j hj) (base_pos hp d j i).le
+  have hu : 0 < a j*base d u j j := mul_pos (h.2.1 j hj) (base_pos hp d j j)
+  have hs := mul_le_mul_of_nonneg_left (tails h.1 hj) (h.2.1 j hj).le
+  have ha := neg_le_abs ( sum  i  in  s, f i)
+  have hb := abs_sum_le_sum_abs f s
+  rw [poly,mul_sum]
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45DampedRealRootedWindow/lean/DampedCriterion.lean#L150}{\path{roots}}
+\begin{Verbatim}
+theorem roots (h : regular d u a) :
+    0 < poly a d (u^2) 1  /\ 
+    exists  z : Fin d  ->  Real, Function.Injective z  /\  forall  i, z i < 0  /\  poly a d (u^2) (z i) = 0 := by
+  have hp : 0 < u := by linarith only [h.1]
+  have hh (i : Fin d) := exists_between h i.isLt
+  choose z hz hz' using hh
+  refine <?_,z,?_,?_>
+  <U+00B7> apply sum_pos
+    <U+00B7> intro i hi
+      have := h.2.1 i (Nat.le_of_lt_succ (mem_range.mp hi))
+      positivity
+    exact <0,mem_range.mpr (by omega)>
+  <U+00B7> have hs : StrictAnti z := by
+      intro i j he
+      have h<U+2081> := (hz j).2
+      have h<U+2082> := (hz i).1
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/DampedCriterion.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45DampedRealRootedWindow/lean/DampedCriterion.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-damped-real-rooted-window}{来源}.
+\end{thebibliography}
+\end{document}

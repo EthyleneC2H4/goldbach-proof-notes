@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Two-Block Rough Shifts and the Exceptional-Set Input}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Two-Block Rough Shifts and the Exceptional-Set Input},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Take $m=\lfloor N/100000\rfloor$ and the shifts $A=[0,m)\cup[999m,1000m)$. If each length-$m$ window contains at most $c\,mY/N$ rough composites, the normalized energy price is at most $.995016c^2$. \cite{source}
+\section{Proof reconstruction}
+Each block has multiplicity bounded by $U=c\,mY/N$ and support in an interval of length $N+m$. The supports are separated by $999m$. Pay $2U$ in their overlap and $U$ outside it to bound the square sum by $(4N+4m-1998m)U^2$. An elementary Euler-product lower bound verifies the scale $|A|Y\ge10N$.
+
+Embed each length-$m$ interval in one of finitely many fixed relative windows of width $100001/10^{10}$. If each window has $O_\varepsilon(X^{1/3+\varepsilon})$ bad even integers, the union preserves the exponent. The later version charges a larger local cap only on two short boundary regions. It derives the price $6.352284$ from the local coefficient $2.526667$ with the stated rounding allowance. \cite{source,provenance}
+\section{Scope and verification}
+The formal result transfers explicit window-density estimates to the shift price and exceptional-set bound. The analytic proof of those density estimates is separate. \cite{provenance}
+The task statements are recorded in \cite{task1,task2}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Shift.explicit_cost}, \path{G018Shift.explicit_better}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughShiftExceptionalSet/lean/ExplicitBands.lean#L187}{\path{explicit_cost}}
+\begin{Verbatim}
+theorem explicit_cost {N : Nat} (hN : 2^30 <= N) (h : Ordinary N) :
+    Works (13497057/1000000) N :=
+  apply_paid hN (c:=368301/100000) (v:=4007651/1000000) (by norm_num) (by norm_num)
+    (control_window hN h.2 (by norm_num) (by norm_num))
+    (control_window hN h.1 (by norm_num) (by norm_num)) (by norm_num)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughShiftExceptionalSet/lean/ExplicitBands.lean#L193}{\path{explicit_better}}
+\begin{Verbatim}
+theorem explicit_better {N : Nat} (hN : 2^30 <= N) (h : Regular N) :
+    Works (6352284/1000000) N := by
+  let m := N/100000
+  have hp : (0:Real) < N := by exact_mod_cast (show 0<N by omega)
+  have hm : (N:Real) <= 100010*m := by exact_mod_cast (show N <= 100010*m by unfold m;omega)
+  have hw := control_window hN (show Control _ _ _ _ from h)
+    (c:=2526678/1000000) (by norm_num) (by norm_num)
+  have he : m <= 999*m := by omega
+  have hc := end_energy pool_lt hw he (by unfold m;omega)
+  unfold Regular at h
+  obtain <h<U+2081>,h<U+2082>> := size_bound hN
+  refine <h<U+2081>,h<U+2082>,?_>
+  apply (mul_le_mul_of_nonneg_left hc hp.le).trans
+  change _ <= (6352284/1000000:Real)*(((ends m (999*m)).card:Real)*scale N)^2
+  rw [ends_card he]
+  push_cast
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Rough/TwoBlocks/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/ExplicitBands.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughShiftExceptionalSet/lean/ExplicitBands.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-rough-shift-exceptional-set}{Source}.
+\bibitem{task2} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-rough-shift-search}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0fd0ff43d196dd206383b047a65c724150fe468d}{Source}.
+\end{thebibliography}
+\end{document}

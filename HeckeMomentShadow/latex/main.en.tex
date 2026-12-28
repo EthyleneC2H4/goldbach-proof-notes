@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{TH-8002 Exact Moment Weights and Unconditional Exception Bounds}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={TH-8002 Exact Moment Weights and Unconditional Exception Bounds},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For all integers in $[X,2X]$ set $L=1+\lfloor\log_2(2X)\rfloor$. With weights bounded by $9/4$, the second local proof bounds failures at fixed degree $D$ by $47\cdot10^{12}L(D+1)^4$. The frozen growing degree gives $E^2\le(4\cdot10^{15})^2L^3$. There is also a pointwise route with an effective Sato--Tate input. \cite{source}
+\section{Proof reconstruction}
+The first proof maintains an interpolation basis as the window moves and charges each reflected pair at its first appearance. The product potential controls replacements, and box rounding leaves at most $30(D+1)$ residual terms. This yields $E^4\le(10^{18})^4L^7$. The second proof measures the one-point influence by determinant ratios. Choose signs on all reflected pairs to satisfy the family of functional constraints, then recover exact moments by convex separation. This drops the degree exponent from six to four.
+
+The pointwise route takes separated prime-angle nodes, uses a squared-count budget to choose a reflection-free support, and corrects moments by successive differences and interpolation. For $t=\lfloor(\log n)^{1/8}\rfloor$, the paper input allows weight cap $5/2$ and degree $2t^2$. The Lean entry keeps that angle estimate as \path{AngleLaw}. \cite{source,provenance}
+\section{Scope and verification}
+Both exceptional-set bounds have unconditional local Lean checks. The pointwise route retains the effective angle estimate as input. The frozen task still asks for all sufficiently large even integers. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Thin.uniform_fourth}, \path{G018Thin.original_three_halves}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean#L107}{\path{uniform_fourth}}
+\begin{Verbatim}
+theorem uniform_fourth (X D : Nat) :
+    (lost node X (D+1)).card <= 47000000000000 * bits X * (D+1)^4 :=
+  loss_fourth (mesh_delta X) (by omega)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean#L111}{\path{growing_three_halves}}
+\begin{Verbatim}
+theorem growing_three_halves (X : Nat) :
+    (exceptional X).card^2 <= 4000000000000000^2 * bits X^3 := by
+  have hsub : exceptional X  subset  lost node X (2*tier X + 1) := by
+    intro n hn
+    obtain <hg,hh> := mem_filter.mp hn
+    have ht := deg_le (mem_Icc.mp hg).2
+    exact mem_filter.mpr <hg,fun h => hh (h.mono (by omega))>
+  have ht := tier_pos X
+  have hh : (exceptional X).card <= 47000000000000 * bits X * (3*tier X)^4 :=
+    (card_le_card hsub).trans ((uniform_fourth X _).trans
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)))
+  calc
+    _ <= (47000000000000 * bits X * (3*tier X)^4)^2 := Nat.pow_le_pow_left hh _
+    _ = (47000000000000*3^4)^2 * bits X^2 * tier X^8 := by ring
+    _ <= 4000000000000000^2 * bits X^2 * bits X := by
+      have hg := tier_power X
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean#L131}{\path{original_three_halves}}
+\begin{Verbatim}
+theorem original_three_halves (X : Nat) :
+    ((Icc X (2*X)).filter (fun n => not atN n)).card^2 <=
+      4000000000000000^2 * (Nat.log 2 (2*X)+1)^3 := by
+  have he : (Icc X (2*X)).filter (fun n => not atN n)  subset  exceptional X := by
+    intro n hn
+    obtain <hi,hv> := mem_filter.mp hn
+    exact mem_filter.mpr <hi,fun h => hv (for_original n h)>
+  exact (Nat.pow_le_pow_left (card_le_card he) _).trans (growing_three_halves X)
+
+#print axioms G018Thin.risk_suffices
+#print axioms G018Thin.loss_fourth
+#print axioms G018Thin.uniform_fourth
+#print axioms G018Thin.growing_three_halves
+#print axioms G018Thin.original_three_halves
+
+end
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Weighted/README.md}
+\item \path{local-results/G018/verified/Hecke/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/WeightDelta.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeMomentShadow/lean/WeightDelta.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-a-hecke-moment-shadow}{Source}.
+\bibitem{ref1} Thorner, Theorem 1.1. \href{https://arxiv.org/abs/2002.10450}{Source}.
+\bibitem{ref2} Comparison proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15443}{Source}.
+\end{thebibliography}
+\end{document}

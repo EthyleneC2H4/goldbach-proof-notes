@@ -1,0 +1,10 @@
+
+#print axioms LiS2.firstAt_card
+#print axioms LiS2.upper_AP
+#print axioms LiS2.total_modulus
+#print axioms LiS2.loss_bound
+#print axioms LiS2.from_AP
+
+#print axioms LiS2.gamma_factor
+#print axioms LiS2.cost_test
+#print axioms LiS2.profile_cost

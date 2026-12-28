@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{正参数 Pan 尾和的带符号等价式}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={正参数 Pan 尾和的带符号等价式},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+首先用总量上界排除 $ \delta\le0$ 对正尾差目标的贡献。对 $0<\delta\le1/2$，取 $K=\lfloor N^{1/2+\delta}\rfloor$、$D=\lfloor(N-1)/(K+1)\rfloor$，当 $D^2<N$ 时得到保持正负方向的精确尾和表达。 \cite{source}
+\section{证明推导}
+换序后，每个除数的内层是有限整数区间。对这些有限和分部求和，保留截点取整及端点项。互素类可按题设中心拆分；非互素类的原质量直接保留，避免把它们改成不存在的平均主项。
+
+合并各类后得到母式的精确带符号等价。由于所需结论是单侧，误差表中的减号在 Lean 类型中仍然可见。对 $\delta\le0$，粗总量界与目标所需增幅矛盾，因此相应参数可排除。 \cite{source,provenance}
+\section{适用范围与核验状态}
+归档为本地完成的拆题提案，八项公理检查通过。尾和恒等式并不提供尾差主项的普遍下界。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.FrontierPanPositiveSignedTails}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPositiveSignedTails/lean/FrontierPanPositiveSignedTails.lean#L303}{\path{Conjectures.Goldbach.FrontierPanPositiveSignedTails}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.FrontierPanPositiveSignedTails :
+  ((by
+  classical
+  exact
+    exists  delta : Real, delta <= 1 / 2  /\ 
+      exists  N<U+2080> : Nat, 2 <= N<U+2080>  /\  forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+        let K := floor((N : Real) ^ (1 / 2 + delta))<U+208A>
+        let M : Real :=
+          -( sum  d  in  Finset.Icc 1 (N - 1),
+            if Nat.Coprime N d then
+              (ArithmeticFunction.moebius d : Real) * Real.log (d : Real) *
+                (((N - d * (K + 1) : Nat) : Real) / (Nat.totient d : Real))
+            else 0)
+        let T : Real :=
+           sum  k  in  Finset.Icc 1 K,  sum  j  in  Finset.Icc 1 ((N - 1) / k),
+            (ArithmeticFunction.moebius j : Real) * Real.log (j : Real) *
+              ArithmeticFunction.vonMangoldt (N - k * j)
+        T <= M - (N : Real) ^ (1 - delta) * (Real.log (N : Real)) ^ 4)  <-> 
+  exists  delta : Real, 0 < delta  /\  delta <= 1 / 2  /\ 
+      forall <U+1DA0> N : Nat in Filter.atTop, Even N  -> 
+        let K := floor((N : Real) ^ (1 / 2 + delta))<U+208A>
+        let D := (N - 1) / (K + 1)
+        let Y := fun d : Nat => N - d * (K + 1)
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/PanRoutes/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/FrontierPanPositiveSignedTails.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPositiveSignedTails/lean/FrontierPanPositiveSignedTails.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-positive-signed-tails}{来源}.
+\bibitem{ref1} Proposed statement. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15337}{来源}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Pan 奇数部分的素数反射公式}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={Pan 奇数部分的素数反射公式},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对任意 $\alpha>1/2,\eta>0$，所有充分大的偶数 $N$ 同时对所有截点 $K\ge1$ 满足 $|O+P+C|\le\eta N^\alpha$。这里 $O$ 为奇数部分，$P$ 为对数加权素数对和，$C$ 为冻结的补数修正。 \cite{source}
+\section{证明推导}
+对奇数乘积的项换元 $m\mapsto N-m$。保留补数为奇数、非素数幂且与 $N$ 互素的项形成 $C$；两侧都是素数时形成 $P$，符号由原 Möbius 权决定。剩余集合分为高次素数幂及包含素数 $2$ 的端点。
+
+高次幂的质量用已核验的一元 Chebyshev 差估计。对重复除数出现的次数使用任意正幂的约数界，选取幂指数小于 $\alpha-1/2$。所有估计都用整个剩余集合的正权上界支付，因此常数对 $K$ 一致。 \cite{source,provenance}
+\section{适用范围与核验状态}
+冻结提案的 Lean 入口已通过本地核验，且不需要零点假设。该反射式是后续 Pan 单侧目标的一个组成部分。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.FrontierPanOddPrimeReflections}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanOddPrimeReflections/lean/FrontierPanOddPrimeReflections.lean#L876}{\path{Conjectures.Goldbach.FrontierPanOddPrimeReflections}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.FrontierPanOddPrimeReflections :
+    (forall  alpha : Real, 1 / 2 < alpha  ->  forall  eta : Real, 0 < eta  -> 
+    exists  N<U+2080> : Nat, 6 <= N<U+2080>  /\  forall  N : Nat, N<U+2080> <= N  ->  Even N  ->  forall  K : Nat, 1 <= K  -> 
+      let F := fun m : Nat =>  sum  d  in  m.divisors with (K + 1) * d <= m,
+        (ArithmeticFunction.moebius d : Real) * Real.log d
+      let O :=  sum  k  in  Finset.Icc 1 K,  sum  j  in  Finset.Icc 1 ((N - 1) / k),
+        if Odd (k * j) then (ArithmeticFunction.moebius j : Real) * Real.log j *
+          ArithmeticFunction.vonMangoldt (N - k * j) else 0
+      let P :=  sum  p  in  Finset.Ico 2 N, if p.Prime  /\  (N - p).Prime then
+        ArithmeticFunction.vonMangoldt p * ArithmeticFunction.vonMangoldt (N - p) else 0
+      let C :=  sum  x  in  (Finset.Icc 0 N).filter (fun x => Odd (N - x)  /\ 
+        not  IsPrimePow (N - x)  /\  x.Prime  /\  x.Coprime N), F (N - x) * Real.log x
+      |O + P + C| <= eta * (N : Real) ^ alpha) := by
+  intro alpha halpha eta heta
+  obtain <N,hN> := Filter.eventually_atTop.mp (G018PanOdd.estimate halpha heta)
+  refine <max N 6,le_max_right _ _,?_>
+  intro n hn he K hK F O P C
+  have hh := hN n ((le_max_left _ _).trans hn) he K hK
+  have hc : C = G018PanOdd.summed K n := by
+    unfold C G018PanOdd.summed
+    apply Finset.sum_congr
+    <U+00B7> ext p
+      simp only [Finset.mem_filter,G018PanOdd.inside]
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/PanRoutes/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/FrontierPanOddPrimeReflections.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanOddPrimeReflections/lean/FrontierPanOddPrimeReflections.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-odd-prime-reflections}{来源}.
+\bibitem{ref1} Proposed statement. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15333}{来源}.
+\end{thebibliography}
+\end{document}

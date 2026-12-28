@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Goldbach Exceptions for a Moving Fourier Cutoff}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Goldbach Exceptions for a Moving Fourier Cutoff},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Fix $\gamma>0$. Among even integers in $[X/2,X]$ without a prime-pair representation, count those admitting some eligible cutoff with the designated integral's real part at least $\gamma X$. There are at most $KX^{3/5}(\log X)^{12}/\gamma^2$ such integers. \cite{source}
+\section{Proof reconstruction}
+Separate the prime contribution of the cutoff-dependent exponential sum from the higher-power terms. Orthogonality identifies the relevant coefficient with a finite representation count. On an integer without a prime pair, the prime coefficient vanishes and the remaining terms can be charged to moment bounds.
+
+The full-interval coefficient then consists only of representations involving higher prime powers and is $o(X)$ uniformly in the cutoff. The supplied integral of real part at least $\gamma X$ therefore yields a coefficient of modulus at least $\gamma X/2$ on the complementary arc family, at the same cutoff. Choose this cutoff separately for each counted integer and embed the resulting finite set into $\mathbb Z$ for \path{MinorArcMovingPrefixCoefficientEnergy}. Dividing its budget $CX^{13/5}(\log X)^{12}$ by $(\gamma X/2)^2$ gives the claimed exponent. \cite{source,provenance}
+\section{Scope and verification}
+The local compilation and the platform replay passed. The count concerns the exceptions satisfying the stated integral hypothesis. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.RedMovingCutoffGoldbachExceptions}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RedMovingCutoffGoldbachExceptions/lean/Conjectures/Goldbach/RedMovingCutoffGoldbachExceptions.lean#L220}{\path{Conjectures.Goldbach.RedMovingCutoffGoldbachExceptions}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.RedMovingCutoffGoldbachExceptions : (by
+  classical
+  exact
+    let e := fun t : Real => Complex.exp (((2*Real.pi*t : Real) : Complex)*Complex.I)
+    let S := fun (t : Nat) (x : Real) =>  sum  j  in  Finset.Icc 1 t,
+      (ArithmeticFunction.vonMangoldt j : Complex)*e (j*x)
+    exists  K : Real, 0 < K  /\  forall  gamma : Real, 0 < gamma  ->  exists  X<U+2080> : Nat, forall  X >= X<U+2080>,
+      let U := {x : Real | x  in  Set.Icc (0:Real) 1  /\  exists  a q : Nat,
+        0 < q  /\  a <= q  /\  a.Coprime q  /\  X^2 <= q^5  /\  q^5 <= X^3  /\ 
+        |x-(a:Real)/q| <= 1/(q:Real)^2}
+
+      let V := {x : Real | x  in  Set.Icc (0:Real) 1  /\  x  notin  U}
+      let B := (Finset.Icc 1 X).filter fun n =>
+        X <= 2*n  /\  Even n  /\ 
+        (not  exists  p q : Nat, Nat.Prime p  /\  Nat.Prime q  /\  p+q=n)  /\ 
+        exists  t  in  Finset.Icc 1 X, X <= 2*t  /\ 
+          gamma*X <= (<U+222B> x in V, (S t x)^2 * e (-(n:Real)*x)).re
+      (B.card:Real)*gamma^2 <= K*(X:Real)^(3/5:Real)*Real.log X^12) := by
+  have energy := Conjectures.Goldbach.MinorArcMovingPrefixCoefficientEnergy
+  classical
+  intro e S
+  obtain <C,hC,X<U+2081>,hbound> := energy
+  refine <4*C, by positivity, ?_>
+-- ...
+\end{Verbatim}
+Originating commit \path{6af3f3ebd77260ec90d539ccd006b1ac0039b770}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G016/g016b-LECK.log}
+\item \path{local-results/G016/rebuild-b.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/RedMovingCutoffGoldbachExceptions.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RedMovingCutoffGoldbachExceptions/lean/Conjectures/Goldbach/RedMovingCutoffGoldbachExceptions.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-moving-cutoff-goldbach-exceptions}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d3580173718b10e561f79bbb9183403471a752c8}{Source}.
+\end{thebibliography}
+\end{document}

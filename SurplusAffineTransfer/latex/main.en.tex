@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{From the Affine Identity to a One-Sided Surplus Bound}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={From the Affine Identity to a One-Sided Surplus Bound},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The transfer combines the approximate affine identity, an upper bound for its tail, and the main-term upper bound. The correlation $R$ stays explicit. \cite{source}
+\section{Proof reconstruction}
+For tolerance $\eta>0$, use $\eta/2$ in the tail theorem and $\eta/2$ in the approximate identity. Choose a common cutoff and threshold. If $j\le\eta/2$, $|d-(1-b+r-j)|\le\eta/2$, and $b\le s$, then
+\[
+ d\ge 1-b+r-j-\eta/2\ge 1-s+r-\eta .
+\]
+The lemma \path{tail_step} gives this exact ordered-field inference. The formal entry substitutes the quantities one at a time so both error signs can be inspected directly.
+
+The submitted proof included its own left mixed estimate and identity. The duplicate declaration in their upstream imports also prevented this combined script from loading. The local repair uses the compatible auxiliary modules and checks the types of the replacements. \cite{source,provenance}
+\section{Scope and verification}
+The final verdict on the original submission was rejection. The repair is a signature-checked local result. A numerical estimate for the retained correlation remains a separate step. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.SurplusAffineTransfer}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineTransfer/lean/Conjectures/Goldbach/SurplusAffineTransfer.lean#L152}{\path{tail_step}}
+\begin{Verbatim}
+private theorem tail_step {s b d j r eta : Real} (ht : j <= eta / 2)
+    (hi : |d - (1 - b + r - j)| <= eta / 2) (hb : b <= s) :
+    1 - s + r - eta <= d := by
+  linarith [(abs_le.mp hi).1]
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineTransfer/lean/Conjectures/Goldbach/SurplusAffineTransfer.lean#L157}{\path{Conjectures.Goldbach.SurplusAffineTransfer}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SurplusAffineTransfer : (by
+  classical
+  exact
+    forall  eta : Real, 0 < eta  ->  exists  d<U+2080> : Real, 0 < d<U+2080>  /\  forall  delta : Real, 0 < delta  ->  delta < 1/20  ->  delta < d<U+2080>  -> 
+    exists  e<U+2080> : Real, 0 < e<U+2080>  /\  forall  epsilon : Real, 0 < epsilon  ->  epsilon < 1/1000  ->  epsilon < e<U+2080>  -> 
+    exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+    let L := Real.log (N : Real)
+    let c : Real := 1/2 - delta
+    let Z := (N : Real) ^ ((1:Real)/2 + epsilon)
+    let sigma := 2 * ( prod ' p : Nat, if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1)^2 else 1) *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real)-1)/((p : Real)-2)
+    let M := sigma * (N : Real) / L^2
+    let lo := (N : Real)/L^300
+    let X := (Finset.Icc (2:Nat) (N-2)).filter fun (x : Nat) => x.Coprime N  /\  lo <= (x:Real)  /\  lo <= ((N-x:Nat):Real)
+    let br : (Nat  ->  Real)  ->  (Nat  ->  Real)  ->  Real := fun f g => ( sum  x  in  X, f x * g (N-x)) / M
+    let mu : Nat  ->  Real := fun d => (ArithmeticFunction.moebius d : Real)
+    let A : Nat  ->  Finset Nat := fun n => n.primeFactors.filter fun r => N < r^3  /\  (r:Real) <= (N:Real)^c
+-- ...
+\end{Verbatim}
+Originating commit \path{e23e3562dd289920e3dae330eaf690395cdabff1}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/SurplusAffineTransfer/record.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/SurplusAffineTransfer.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineTransfer/lean/Conjectures/Goldbach/SurplusAffineTransfer.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-transfer}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/5da8a7f86e1342bdd968bee3596dfc6c68481de6}{Source}.
+\bibitem{ref1} Two-Möbius affine route. \href{https://github.com/OurGoldbachProofs/goldbach-rough-surplus/blob/1b92fb7c811d1141ecef1132cb299a707424bf77/JoinedAffine.md}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{平方自由模数 Kloosterman 和的公因子界}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={平方自由模数 Kloosterman 和的公因子界},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+设 $n>1$ 平方自由、$h,k\in\mathbb N$，令 $d=\gcd(n,\gcd(h,k))$。完全 Kloosterman 和 $K$ 满足 $|K|^4\le16^{\omega(n)}n^3d$。冻结式的逆元由扩展欧几里得系数取标准剩余给出。 \cite{source}
+\section{证明推导}
+将 $[0,n)$ 内的既约剩余类与 $(\mathbb Z/n\mathbb Z)^\times$ 对齐。正模数和互素性使扩展 Euclid 给出的整数项表示乘法逆元。逐项比较加法角色的指数，得到与上游一般模数 Weil 界中同一个和。
+
+把上游界取四次方。平方自由性给出 $\tau(n)=2^{\omega(n)}$，于是约数因子的四次方为 $16^{\omega(n)}$。利用 $d\le n$ 得 $d^2\le nd$，吸收一个公因子并形成 $n^3d$。零频率也满足同一个公因子不等式。 \cite{source,provenance}
+\section{适用范围与核验状态}
+该独立稿获平台内核通过，平台页面采用较早通过的另一稿。归档保留真实上游 Weil 依赖的核验记录。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.SquarefreeKloostermanCommonDivisor}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SquarefreeKloostermanCommonDivisor/lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean#L3}{\path{Conjectures.Goldbach.SquarefreeKloostermanCommonDivisor}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SquarefreeKloostermanCommonDivisor : (by
+  classical
+  exact
+    let e := fun t : Real => Complex.exp (((2*Real.pi*t:Real):Complex)*Complex.I)
+    forall  n : Nat, 1 < n  ->  Squarefree n  ->  forall  h k : Nat,
+      let U := (Finset.range n).filter fun x => Nat.Coprime x n
+      let K :=  sum  x  in  U, e (((h*x+k*((Nat.gcdA x n) % (n:Int)).toNat : Nat) : Real)/n)
+      <U+2016>K<U+2016>^4 <= (16:Real)^n.primeFactors.card * (n:Real)^3 * Nat.gcd n (Nat.gcd h k)) := by
+  classical
+  intro e n hn hs h k U K
+  have hpos : 0 < n := by omega
+  let : NeZero n := <hpos.ne'>
+  let d := Nat.gcd n (Nat.gcd h k)
+  have hWeil := Conjectures.SieveParity.KloostermanGeneralWeilBound n h k (by omega)
+  dsimp only at hWeil
+  simp only [dite_eq_right hpos.ne', Nat.gcd_comm (Nat.gcd h k) n] at hWeil
+  have hi (u : (ZMod n)<U+02E3>) :
+      ((Nat.gcdA (u : ZMod n).val n) % (n : Int)).toNat = ((u<U+207B><U+00B9> : (ZMod n)<U+02E3>) : ZMod n).val := by
+    rw [<- ZMod.inv_coe_unit, <- ZMod.val_intCast, Int.toNat_natCast]
+    have aux (m : Nat) [NeZero m] (z : ZMod m) :
+        ((Nat.gcdA z.val m : Int) : ZMod m) = z<U+207B><U+00B9> := by
+      cases m with
+      | zero => exact (NeZero.ne 0 rfl).elim
+-- ...
+\end{Verbatim}
+源码提交 \path{ec5b40ead2bd5f91ae4637c20ef78057442573fa}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G015/KReal.out}
+\item \path{local-results/G015/g015b-final.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SquarefreeKloostermanCommonDivisor/lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-squarefree-kloosterman-common-divisor}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/59a5eb447b8d79e8ee46e54b35d171a7cc349209}{来源}.
+\end{thebibliography}
+\end{document}

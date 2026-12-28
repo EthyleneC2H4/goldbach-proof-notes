@@ -1,0 +1,106 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\newCJKfontfamily\JiaminName{HaranoAjiMincho-Regular.otf}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{从 7 出发的轨道与强哥德巴赫猜想}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={从 7 出发的轨道与强哥德巴赫猜想},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对冻结的{\JiaminName 李嘉旻}迭代，从 $7$ 开始永不到 $1$ 当且仅当每个不小于 $4$ 的偶数均可表示为两个素数之和。 \cite{source}
+\section{证明推导}
+直接计算 $7\to22\to11$。用 $X(a,b)=2^a3^{b-1}-1$ 编码 $a,b\ge2$，则 $11=X(2,2)$，$(X+1)/2$ 恰有 $ab$ 个约数。其约数计数的素因子重数为二恰对应两个素数参数。
+
+若两参数为素数，两步转为 $X(a+b,2)$，开始扫描下一个偶数；否则两步转为 $X(a-1,b+1)$，保持参数和。在失败终点 $X(1,b)$，轨道落入模四余一的减四分支直达 $1$。从永不到 $1$ 可用第一坐标归纳排除所有失败终点。反向每轮都有素数对时，对到达 $1$ 的假设步数强归纳，并使用 $1$ 是不动点。 \cite{source,provenance}
+\section{适用范围与核验状态}
+这是完整的局部等价性证明，平台采用另一贡献者版本。等价式保留两个命题本身的真值问题。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.LiJiaminSevenOrbitIff}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean#L126}{\path{forward}}
+\begin{Verbatim}
+lemma forward (h : Safe 7) : All := by
+  have h<U+2080> : Safe (val 2 2) := by
+    rw [<- start]
+    exact fun k => h (k+2)
+  intro N hN he
+  suffices Safe (val (N-2) 2) by
+    have he' := (scan (N-2) 2 (by omega) (by omega) this).1
+    rwa [Nat.sub_add_cancel (by omega)] at he'
+  induction N using Nat.strong_induction_on with
+  | ind N ih =>
+    by_cases h4 : N=4
+    <U+00B7> subst N;exact h<U+2080>
+    have hv : Even (N-2) := by rw [even_iff_two_dvd] at he |-;omega
+    have h6 : 6 <= N := by rw [even_iff_two_dvd] at he;omega
+    have hh := ih (N-2) (by omega) (by omega) hv
+    have hr := (scan (N-2-2) 2 (by omega) (by omega) hh).2
+    rwa [show N-2-2+2=N-2 by omega] at hr
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean#L164}{\path{reverse}}
+\begin{Verbatim}
+lemma reverse (h : All) : Safe 7 := by
+  have hv (k N : Nat) (hn : 4 <= N) (he : Even N) :
+      step^[k] (val (N-2) 2) != 1 := by
+    induction k using Nat.strong_induction_on generalizing N with
+    | ind k ih =>
+      obtain <p,q,hp,hq,heq> := h N hn he
+      have hq' := hq.two_le
+      obtain <l,hl,hl'> := reach (N-2) 2 p q hp hq (by omega) (by omega) (by omega)
+      rw [Nat.sub_add_cancel (by omega)] at hl'
+      by_cases hk : l <= k
+      <U+00B7> have hne := ih (k-l) (by omega) (N+2) (by omega) (he.add (by decide))
+        rw [Nat.add_sub_cancel] at hne
+        rw [show k=k-l+l by omega,Function.iterate_add_apply,hl']
+        exact hne
+      intro hh
+      have hf : step 1 = 1 := by decide
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean#L197}{\path{Conjectures.Goldbach.LiJiaminSevenOrbitIff}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiJiaminSevenOrbitIff : (by
+  classical
+  let bigOmega (n : Nat) : Nat := n.primeFactorsList.length
+  let P (x : Nat) : Nat :=
+    if x = 1 then 1
+    else if x % 4 = 3 then
+      if bigOmega ((x + 1) / 2).divisors.card = 2 then x + 1 else 3 * x + 1
+    else if x % 4 = 2 then x / 2
+    else if x % 4 = 1 then x - 4
+    else 6 * 2 ^ (bigOmega x) - 1
+  exact (forall  k : Nat, P^[k] 7 != 1)  <-> 
+    (forall  N : Nat, 4 <= N  ->  Even N  -> 
+      exists  p q : Nat, Nat.Prime p  /\  Nat.Prime q  /\  p + q = N)) := by
+  exact <G018Orbit.forward,G018Orbit.reverse>
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/SevenOrbit/solo.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-jiamin-seven-orbit-iff}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b87249f48a48846813581f81290b34f189615af1}{来源}.
+\end{thebibliography}
+\end{document}

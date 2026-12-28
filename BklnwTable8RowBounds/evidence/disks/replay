@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Run in the Lean 4.36.0 environment with the pinned Mathlib.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+mode=${1:-part}
+work=$(mktemp -d)
+echo "Reconstructing in $work"
+cd "$work"
+cp -R "$here/../Phases/formal/." .
+cp -R "$here/lean/." .
+export LEAN_PATH="$work:${LEAN_PATH:-}"
+modules=(Conjectures/Goldbach/RhSchoenfeldPsi BklnwTableReduction MeshCore Ticks RunForty RunFortyFive RunFifty SignedZeros ErrorBounds Outcome Zeta/Summation/Basic Zeta/Summation/Complex Zeta/EulerMaclaurin/Basic Zeta/EulerMaclaurin/Continuation Zeta/EulerMaclaurin/ErrorBound Arithmetic Verdict Instructions MarkedSign)
+if [[ -e WeakBand.lean ]];then modules+=(WeakBand);fi
+for n in "${modules[@]}";do
+ /usr/bin/time -p lean -j1 -s440000 -DElab.async=false -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$n.olean" "$n.lean" >"$n.log" 2>&1 || { tail -24 "$n.log";exit 1; }
+ echo "PASS $n"
+done
+if [[ "$mode" == part ]];then
+ extra=(Disks00 Disks01 Disks02 Disks03 Subset)
+else
+ extra=(Disks??.lean)
+ extra=("${extra[@]%.lean}")
+ if [[ -f DiskChecks.lean && -f Delivery.lean ]];then extra+=(DiskChecks Delivery);fi
+ if [[ -f PublishedBridge.lean ]];then extra+=(PublishedBridge);fi
+fi
+for n in "${extra[@]}";do
+ /usr/bin/time -p lean -j1 -s300000 -DElab.async=false -DmaxHeartbeats=4000000 -DautoImplicit=false -o "$n.olean" "$n.lean" >"$n.log" 2>&1 || { tail -24 "$n.log";exit 1; }
+ grep 'depends on axioms' "$n.log" || true
+ echo "PASS $n"
+done

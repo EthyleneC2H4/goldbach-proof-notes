@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Büthe Table 1: Jump-Point Reduction and the First Sixteen Rows}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Büthe Table 1: Jump-Point Reduction and the First Sixteen Rows},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Lean reduces the 31 frozen real-variable rows to endpoint and one-sided prime-power checks. External integer enclosures cover the first 16 rows, ending at $4\cdot10^{14}$. \cite{source}
+\section{Proof reconstruction}
+Between prime powers, $\psi(x)$ is constant. Rewrite $(x-\psi(x))/\sqrt x$ as $\sqrt x-\psi/\sqrt x$ to get monotonicity on that segment. The lower bound comes from the actual value at its left end, and the upper bound from the left limit at the next jump. Check both the actual value and the left limit at each jump, with the right endpoint of the closed row treated explicitly. Lean retains the 31 frozen rows and proves equivalence with the finite tests.
+
+The external computation encloses the remainders with integer arithmetic and directed logarithm bounds. The sixteenth row $[2\cdot10^{14},4\cdot10^{14}]$ lies in $[-.4884593,.6494605]$. An independent quotient recurrence recomputed all 32 extreme witnesses of the first 16 rows, including a left-limit maximum. \cite{source,provenance}
+\section{Scope and verification}
+The jump-point reduction is formalized. The row checks described here are external computations with source and data. The numerical inequalities for the remaining 15 rows are outside their range. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/lean/TableReduction.lean#L51}{\path{row_iff}}
+\begin{Verbatim}
+theorem row_iff (X : Nat) (l h : Real) (hx : 0 < X) :
+    (forall  t : Real, (X : Real) <= t  ->  t <= 2 * (X : Real)  -> 
+      l <= (t - Chebyshev.psi t) / Real.sqrt t  /\ 
+      (t - Chebyshev.psi t) / Real.sqrt t <= h)  <->  check X l h := by
+  rw [Conjectures.Goldbach.ButheT1JumpEndpointIff X l h hx]
+  simp only [check, Finset.mem_Icc, Finset.mem_Ico, and_imp,
+    ArithmeticFunction.vonMangoldt_ne_zero_iff, Chebyshev.psi_eq_log_lcmUpto]
+  constructor
+  <U+00B7> exact fun <a,b,_> => <a,b>
+  rintro <a,b>
+  refine <a,b,?_>
+  -- The value at 2X is bounded by the preceding left limit even if 2X is a jump.
+  have ht := b (2*X-1) (by omega) (by omega) (Or.inl (by omega))
+  rw [<- Chebyshev.psi_eq_log_lcmUpto] at ht
+  have H : ((2*X-1:Nat) : Real) + 1 = 2 * (X:Real) := by
+    exact_mod_cast (show 2*X-1+1 = 2*X by omega)
+  rw [H] at ht
+  exact le_trans (div_le_div_of_nonneg_right
+    (sub_le_sub_left (Chebyshev.psi_mono (show ((2*X-1:Nat):Real) <= 2*(X:Real) by linarith)) _)
+    (Real.sqrt_nonneg _)) ht
+
+-- This equivalence preserves the complete list and the original real quantifiers.
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/lean/TableReduction.lean#L73}{\path{table_iff}}
+\begin{Verbatim}
+theorem table_iff :
+    (let rows : List (Nat * Int * Int) := [
+    (10000000000, -77, 85),
+    (20000000000, -75, 64),
+    (40000000000, -73, 80),
+    (80000000000, -80, 86),
+    (160000000000, -88, 68),
+    (320000000000, -88, 78),
+    (640000000000, -66, 74),
+    (1000000000000, -80, 81),
+    (2000000000000, -79, 76),
+    (4000000000000, -73, 73),
+    (8000000000000, -80, 76),
+    (16000000000000, -80, 68),
+    (32000000000000, -67, 93),
+    (64000000000000, -78, 77),
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Tables/Buthe/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/TableReduction.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/lean/TableReduction.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-buthe-table1-row-bounds}{Source}.
+\bibitem{ref1} Büthe, Table 1. \href{https://arxiv.org/abs/1511.02032}{Source}.
+\end{thebibliography}
+\end{document}

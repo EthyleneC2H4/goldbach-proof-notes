@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{商值递推独立核验素数计数和切比雪夫函数}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={商值递推独立核验素数计数和切比雪夫函数},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+本地形式化了带权 Legendre 筛递推和整数位宽条件。独立程序在十进制端点及中间拼接点重算 $\pi,\theta,\psi$，与 BMOR 和 Büthe 数值证据对照。 \cite{source}
+\section{证明推导}
+只保留不超过 $\sqrt X$ 的参数和形如 $\lfloor X/i\rfloor$ 的商，其除法仍在集合中。按素数 $p$ 递增筛去以 $p$ 为最小因子的合数。设前一步计数及对数和为 $N(v),F(v)$，删除数量 $c=N(\lfloor v/p\rfloor)-N(p-1)$。于是
+\[
+ N'(v)=N(v)-c,\qquad F'(v)=F(v)-F(\lfloor v/p\rfloor)+F(p-1)-c\log p .
+\]
+参数从大到小更新，右侧仍读旧状态。再补各个 $p^k,\ k\ge2$ 的 $\log p$ 即得 $\psi$。
+
+以小参数和阶乘余量递推初始化较大参数，采用对数奇幂级数向外舍入。端点对照按整数区间交集检验。另行重算极值见证及左极限，不需要读取原筛的素数序列。 \cite{source,provenance}
+\section{适用范围与核验状态}
+Lean 核验递推、误差传播和位宽不变量。外部 C++ 的整段轨迹与执行结果以计算记录归档。 \cite{provenance}
+\clearpage
+\section{Lean 声明与核验线索}
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/lean/WeightedLegendre.lean#L472}{\path{Trace.result}}
+\begin{Verbatim}
+theorem Trace.result (e : Trace X T) (hX : 1 <= X)
+    {L U : Real} (hL : L <= extra X) (hU : extra X <= U) :
+    let z := T (X.sqrt+1) X
+    z.cnt = Nat.primeCounting X  /\ 
+    z.lo <= Chebyshev.theta X  /\  Chebyshev.theta X <= z.lo + z.width  /\ 
+    z.lo + L <= Chebyshev.psi X  /\  Chebyshev.psi X <= z.lo + z.width + U := by
+  intro z
+  have h : stored X X := by simpa using quotient_stored X 1 (by decide)
+  have hs : 1 <= X.sqrt := Nat.le_sqrt.mpr hX
+  have hz : z.ok (X.sqrt+1) X := e.correct (by omega) le_rfl _ h
+  obtain <hc,ht,hp> := readout X
+  rw [<- hc,<- ht,<- hp]
+  exact <hz.1,hz.2.1,hz.2.2,add_le_add hz.2.1 hL,add_le_add hz.2.2 hU>
+
+end
+end G018Legendre
+
+#print axioms G018Legendre.detect
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Independent/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/WeightedLegendre.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/lean/WeightedLegendre.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\end{thebibliography}
+\end{document}

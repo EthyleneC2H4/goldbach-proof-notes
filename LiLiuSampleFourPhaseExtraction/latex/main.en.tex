@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Four-Phase Extraction for a Complex Matrix}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Four-Phase Extraction for a Complex Matrix},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Let $F(x,y)=\sum_{i,j}\overline{x_i}y_jK_{ij}$ and let $g(u)>0$ on $u\in\{1,-1,i,-i\}$. If $t\sum_u g(u)<4|F(c,d)|$, some phase has $t g(u)<|F(c+ud,c+ud)|$. The matrix $K$ is arbitrary. \cite{source}
+\section{Proof reconstruction}
+Expand each entry of $\overline uF(c+ud,c+ud)$. The sums of the phases and of their squares vanish, while $|u|=1$ leaves exactly one mixed term with unit coefficient. Thus the four expansions sum to $4F(c,d)$. Lean proves distinctness of the four phases and lifts this scalar identity to the finite matrix sum. The calculation applies to a general complex matrix.
+
+If every phase failed the strict bound, summing the four individual bounds would give at most $t\sum_u g(u)$. The triangle inequality applied to the polarization identity gives at least $4|F(c,d)|$, a contradiction. \cite{source,provenance}
+\section{Scope and verification}
+The general matrix lemma was checked locally for the Li–Liu proposal. Its applications supply the bilinear signal and the positive weights. \cite{provenance}
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.LiLiuSampleFourPhaseExtraction}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSampleFourPhaseExtraction/lean/Conjectures/Goldbach/LiLiuSampleFourPhaseExtraction.lean#L3}{\path{Conjectures.Goldbach.LiLiuSampleFourPhaseExtraction}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuSampleFourPhaseExtraction : (by
+  classical
+  exact forall  (m : Nat) (K : Fin m  ->  Fin m  ->  Complex) (c d : Fin m  ->  Complex) (g : Complex  ->  Real) (t : Real),
+    let phases : Finset Complex := {1, -1, Complex.I, -Complex.I}
+    let F := fun (x y : Fin m  ->  Complex) =>  sum  i,  sum  j, star (x i) * y j * K i j
+    let v := fun (u : Complex) (i : Fin m) => c i + u * d i
+    (forall  u  in  phases, 0 < g u)  -> 
+    t * ( sum  u  in  phases, g u) < 4 * <U+2016>F c d<U+2016>  -> 
+    exists  u  in  phases, 0 < g u  /\  t * g u < <U+2016>F (v u) (v u)<U+2016>) := by
+  classical
+  intro m K c d g t phases F v hpos hlt
+  have hn : forall  u  in  phases, <U+2016>u<U+2016> = 1 := by
+    intro u hu
+    simp only [phases, Finset.mem_insert, Finset.mem_singleton] at hu
+    rcases hu with rfl | rfl | rfl | rfl <;> simp
+  have hphase (a b c d k : Complex) :
+      ( sum  u  in  phases, star u * (star (a + u*b) * (c + u*d) * k)) =
+        4 * (star a * d * k) := by
+    have h<U+2081> : (1:Complex) != -1 := by intro e; norm_num at e
+    have h<U+2082> : (1:Complex) != Complex.I := by intro e; simpa using congrArg Complex.re e
+    have h<U+2083> : (1:Complex) != -Complex.I := by intro e; simpa using congrArg Complex.re e
+    have h<U+2084> : (-1:Complex) != Complex.I := by intro e; simpa using congrArg Complex.re e
+    have h<U+2085> : (-1:Complex) != -Complex.I := by intro e; simpa using congrArg Complex.re e
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/LiLiuSampleFourPhaseExtraction.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSampleFourPhaseExtraction/lean/Conjectures/Goldbach/LiLiuSampleFourPhaseExtraction.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{Source}.
+\end{thebibliography}
+\end{document}

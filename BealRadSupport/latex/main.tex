@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{正整数幂乘积的素因子支撑}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={正整数幂乘积的素因子支撑},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对正整数 $x,y,z,a,b,c$ 和素数 $p$，$p\mid x^ay^bz^c$ 当且仅当 $p\mid xyz$。因此取正次幂不改变这三个底数乘积的根基支撑。 \cite{source}
+\section{证明推导}
+在 Lean 中先从底数正性得到非零条件，再把素数整除改写成 \path{Nat.primeFactors} 的成员关系。两次使用乘积的素因子并集公式，将左侧拆成三个集合。用 \path{Nat.primeFactors_pow} 在对应指数正的条件下删除各个正次幂。
+
+对右侧做同样的乘积展开，两个并集现在定义相同。最后将成员关系换回整除命题。这一整条推导允许多个底数共享同一个素因子，因为集合并集不记录重数。 \cite{source,provenance}
+\section{适用范围与核验状态}
+平台登记的是这一局部支撑恒等式。它属于 Beal 独立验证计划中的素因子引理，原方程的解仍需另行研究。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.BealRadSupport}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BealRadSupport/lean/Conjectures/Goldbach/BealRadSupport.lean#L3}{\path{Conjectures.Goldbach.BealRadSupport}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.BealRadSupport : (by
+  classical
+  exact
+    forall  x y z a b c : Nat, 0 < x  ->  0 < y  ->  0 < z  ->  0 < a  ->  0 < b  ->  0 < c  ->  (x^a*y^b*z^c).primeFactors = (x*y*z).primeFactors) := by
+  intro x y z a b c hx hy hz ha hb hc
+  rw [Nat.primeFactors_mul (by positivity) (by positivity),
+    Nat.primeFactors_mul (by positivity) (by positivity),
+    Nat.primeFactors_pow x ha.ne', Nat.primeFactors_pow y hb.ne',
+    Nat.primeFactors_pow z hc.ne',
+    Nat.primeFactors_mul (by positivity) hz.ne', Nat.primeFactors_mul hx.ne' hy.ne']
+\end{Verbatim}
+源码提交 \path{66357f25b5e3718d5715f3b90e5059b37b2a90d0}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G015/BRcopy.log}
+\item \path{local-results/G015/g015a-final.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/BealRadSupport.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BealRadSupport/lean/Conjectures/Goldbach/BealRadSupport.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-beal-rad-support}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c575aa86bf97d4183a2f59c5c695de4b0a4f4bbd}{来源}.
+\end{thebibliography}
+\end{document}

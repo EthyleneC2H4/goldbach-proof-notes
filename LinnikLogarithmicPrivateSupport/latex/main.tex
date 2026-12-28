@@ -1,0 +1,85 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{对数长度移位的私有素数支撑}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={对数长度移位的私有素数支撑},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对大奇整数 $u$ 的移位 $u-2^k$，长度取 $J=\lfloor\delta^2\log X/(8\log2)\rfloor$。在题设整数 $abc$ 输入下，多数移位拥有至少 $X^{1-\delta}$ 的私有奇次素因子乘积，坏移位的比例由 $\delta$ 控制。 \cite{source}
+\section{证明推导}
+把每个移位的奇次核分为只出现在这一项的素数和共享素数。若素数 $p$ 同时出现在两项，移位之差使 $p$ 整除 $2^{j}-1$，其中 $j$ 是两下标之差。选取最小正返回间距 $d_p$，同一素数所占下标在一个模 $d_p$ 的余类中。
+
+\path{shared_budget} 按 $d_p$ 分组，并用 $2^{d_p}-1$ 控制该组不同素数的乘积。将下标重数与每个素数的对数权交换求和，得到整体损失预算。逐项的奇次核下界来自题设的 $abc$ 形态，私有支撑等于从中扣去共享部分。把共同预算分配给坏移位，得到所需的计数比例。 \cite{source,provenance}
+\section{适用范围与核验状态}
+本地完整证明保留整数 $abc$ 输入作为冻结命题的假设。送验前该题关闭，本条目保存独立 Lean 推导。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.LinnikLogarithmicPrivateSupport}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LinnikLogarithmicPrivateSupport/lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean#L283}{\path{shared_budget}}
+\begin{Verbatim}
+theorem shared_budget : budgetProp := by
+  intro u J ho _ hu
+  rw [by_prime,<- sum_fiberwise_of_maps_to (s := allP u J) (t := Icc 1 J) (g := ord)
+    (fun p hp => (order_data ho hu hp).1)]
+  refine (sum_le_sum (fun d hd => order_cost ho hu d hd)).trans ?_
+  rw [sum_const,nsmul_eq_mul,Nat.card_Icc,Nat.add_sub_cancel]
+  exact le_of_eq (by ring)
+
+end
+end ShiftBudget
+open ShiftBudget Finset Filter Real
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LinnikLogarithmicPrivateSupport/lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean#L295}{\path{Conjectures.Goldbach.LinnikLogarithmicPrivateSupport}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LinnikLogarithmicPrivateSupport : (by
+  classical
+  exact
+    let privatePart := fun u J k : Nat =>
+      let m := u-2^k
+      (m.primeFactors.filter fun p => Odd (m.factorization p)  /\ 
+        forall  i  in  Finset.Icc 1 J, i != k  ->  not  p  dvd  (u-2^i)).prod id
+    let len := fun (delta : Real) (x : Nat) => floor(delta^2 * Real.log (x : Real) / (8 * Real.log 2))<U+208A>
+    let good := fun (delta : Real) (x u : Nat) =>
+      ((1-delta)*(len delta x : Real) <=
+        (((Finset.Icc 1 (len delta x)).filter fun k =>
+           (x : Real)^(1-delta) <= (privatePart u (len delta x) k : Real)).card : Real))
+    let rad : Nat  ->  Nat := fun n => n.primeFactors.prod (fun p => p)
+    (forall  epsilon : Real, 0 < epsilon  ->  exists  C : Real, 0 < C  /\  forall  x y : Nat,
+      0 < x  ->  0 < y  ->  Nat.Coprime x y  -> 
+        ((x+y : Nat) : Real) <= C * (rad (x*y*(x+y)) : Real)^(1+epsilon))  -> 
+-- ...
+\end{Verbatim}
+源码提交 \path{d6c8cb2e41dfb2e041da72744b53542fcb8314fa}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G012/goldbach-327-check.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LinnikLogarithmicPrivateSupport/lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-linnik-logarithmic-private-support}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/be91ac27d7a8efb00c056698a7a4a8b70402e5d1}{来源}.
+\bibitem{ref1} Fixed-length radical comparison. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/2df9bc2114cdc2528ec62de272ed206fc977d2f6}{来源}.
+\end{thebibliography}
+\end{document}

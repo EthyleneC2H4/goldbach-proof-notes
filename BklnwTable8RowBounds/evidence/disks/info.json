@@ -1,0 +1,441 @@
+{
+ "time": "2026-12-28T11:40:40+08:00",
+ "checked": 640,
+ "sample": 64,
+ "complete": true,
+ "rh_is_explicit": true,
+ "formal_target_complete": false,
+ "upstream": "https://github.com/smmercuri/zeta/tree/4704234df2d97563936adcaf0b89e2f8955389f9",
+ "license": "Apache-2.0",
+ "ai": "OpenAI GPT-6 and Codex",
+ "files": [
+  {
+   "module": "Zeta/Summation/Basic",
+   "sha256": "ff9f134edd3a2327c6fa5e6a06387bf530ff3607ed8e14898b363a8416d39f82",
+   "log": "905281073246c138b07c41b86bfff74e4c6a71ecaa78eb7560d86d6fd2c84e43",
+   "axioms": []
+  },
+  {
+   "module": "Zeta/Summation/Complex",
+   "sha256": "7d5b752df9648d40965380e9c218d7b4fc8af9af0ff55f806295dcbc50fb70a3",
+   "log": "74d030995ee025bb9f06412d934df68da1409fdab961a48c8435e992f043083e",
+   "axioms": []
+  },
+  {
+   "module": "Zeta/EulerMaclaurin/Basic",
+   "sha256": "9e036e2885dcd6c7c293681b38eba84cc1d2e0ddafe73611fc4eefc478b39f79",
+   "log": "921b1ae98225c078a1be4baa33270f90e3f70770d7e8c474f86cf7e3b6c133bb",
+   "axioms": []
+  },
+  {
+   "module": "Zeta/EulerMaclaurin/Continuation",
+   "sha256": "2828f10003da30c2541f0e8a1fc51bb4976a410410d2af1be510c14715dba348",
+   "log": "f7ef36a3e48ba8dcf3d4fed29126b9521489e5269d91d1d4724788074423f1fb",
+   "axioms": []
+  },
+  {
+   "module": "Zeta/EulerMaclaurin/ErrorBound",
+   "sha256": "b22dce0788b0f770947708cca86efb1b51f6683f40d08ca8e8920f5091b463a2",
+   "log": "f5e9c095c88d75c4781883ee2957cdf5c70a5513e3c5cf92bfe7b41d62b4df80",
+   "axioms": []
+  },
+  {
+   "module": "Arithmetic",
+   "sha256": "c3a8a53c338bf778769e5e717ad2645906ea8f508df69aab2e5c69aa4a9ae39a",
+   "log": "51cb887ebc98e01451154f68391e54922e30acc1cb40c1aab04296e250f815ab",
+   "axioms": []
+  },
+  {
+   "module": "Verdict",
+   "sha256": "4393f747171bc51557288289e0e21fa431355ccce69fb5bc3a3d520b656d7a52",
+   "log": "93385629075457434b55dc3c505e2079a880f0e92f7f65facd587615ebb4c689",
+   "axioms": []
+  },
+  {
+   "module": "Instructions",
+   "sha256": "cb66756687624ca2fd584a32036fef0285e4f59a1be77fe8052f2bf172d83a72",
+   "log": "eefb7e79940ab674c6b1f615561dec5f875bf63d6d47b24e001a0841344dbf1a",
+   "axioms": []
+  },
+  {
+   "module": "MarkedSign",
+   "sha256": "9e24d970a7b6386c8868065fa2fe6cdf8199f5803c80480d6dd32ecf0427c58e",
+   "log": "9b9dfe9a5c6d62984a3ce255af27427ebdcf6ec7e08b0dbcd3b4ae4c5f508916",
+   "axioms": [
+    "'G018Zero.actual_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Zero.beta21' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Zero.two_points' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Disk.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Zero.certify_list' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  {
+   "module": "Disks00",
+   "sha256": "75eac08fc30ddcecc5b2289b45904a2249ed5a2b8458160a55177be1920311e7",
+   "log": "711b5485af76ec3963d63c159c5b18795d1649a7984e6e3770caf45e4cd77047",
+   "axioms": [
+    "'G018Zero.pass00' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks01",
+   "sha256": "f468ea7224d5b57d58c775d33fb8036d1fd6b99ea202ebcb0ebc40136c439eea",
+   "log": "9acc067428f2c85653ad6f4c563f015fde091fdf7a67123faef30a73b6957540",
+   "axioms": [
+    "'G018Zero.pass01' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks02",
+   "sha256": "007411b9f6d0da75abcbb28ecb8d97e076e1350236748bb95aebdb325dfe88e3",
+   "log": "4a3add2d471a0639883a6625e71e3b86d0bc820f9aa68cf0c11a6dd699bcdd3c",
+   "axioms": [
+    "'G018Zero.pass02' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks03",
+   "sha256": "ce7f6a9b0b948696a3e72e1d68d04aad87035fa1ddd8a6c072d9cceff88a6f9e",
+   "log": "0f3da230667bae1ee2fdcdce3ae214968d8537d14cc3c3d3ce1840d5c7a3641a",
+   "axioms": [
+    "'G018Zero.pass03' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks04",
+   "sha256": "f4e29acc6d4a6a9fb1f9f1fc81c0ff99546e1e5bbbed236ccc24d5043769fc7e",
+   "log": "bcf471b5fe6c179632363548f9a727b52a572e92476ff79028dc67e6683262b7",
+   "axioms": [
+    "'G018Zero.pass04' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks05",
+   "sha256": "89dc5eed89659b2d33303e3a97fa4436e261d86e90a0649b5aeb5ce56fc66837",
+   "log": "4cf44c7612aace6360ff652d178b328b10e846e430268d24f16244ef72605223",
+   "axioms": [
+    "'G018Zero.pass05' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks06",
+   "sha256": "721642c215d23d2eeddadeaa9f10f94807d796fa06588bfc52f5c2ce55129956",
+   "log": "b41ac31006264faa602841a85d901779fdef0e311a89aa1c4734113f569d921e",
+   "axioms": [
+    "'G018Zero.pass06' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks07",
+   "sha256": "07b88d5b0b428434f505dcb7fbfcb5d0021a9081be6e3ea2c3780cb15e51f2bc",
+   "log": "2725b0e010d1deef51e3b2eb68b88a41cd15ae9f08284788738f45f8ebc06a36",
+   "axioms": [
+    "'G018Zero.pass07' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks08",
+   "sha256": "649d79613513eddfae1d98329e9b8f17afee3534b27ab67e99a60d50d1cf4e23",
+   "log": "0e983ebe1b5482729defdbb2974616fa2bf5de7091c67bf5fe6ac48cd0c9437f",
+   "axioms": [
+    "'G018Zero.pass08' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks09",
+   "sha256": "66dea893a1e8c6b4d07d8663d9fcf8002be4e8b7a0572d97a6ed396b65e29c7a",
+   "log": "a05174231f41523b9596af67e01d899e3dddf575cbc83f405920fc74f0eeaf4f",
+   "axioms": [
+    "'G018Zero.pass09' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks10",
+   "sha256": "8398ac077c49fe09bd43594f3928986a2926a8a37f890a252ed99a62031c9159",
+   "log": "ea602645a0b90a552511d112eb2e0822efcc2282e8c52de9444909df9e851a59",
+   "axioms": [
+    "'G018Zero.pass10' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks11",
+   "sha256": "7f4e105401aa29493de90891060f2000aa81cff39688e24941339358e03bdd18",
+   "log": "574bcf98ece2db161a1569d30b76de61226eadee160d495086dfc08c202a1d68",
+   "axioms": [
+    "'G018Zero.pass11' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks12",
+   "sha256": "d8304fb4461424198febca84c12290e822192e7a28036804b79fec677caad1b4",
+   "log": "8b6a76d55a3dad4ea084214fc3b03a25d40136e7c9334df663a0516665e98164",
+   "axioms": [
+    "'G018Zero.pass12' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks13",
+   "sha256": "a7ded0bd22adbdf3e743c41b8bbb597fd2578b2c84fc0430155815f3290dac2f",
+   "log": "7e87777180f262153d52375fcc5df88f660c78737fe7f5cbca2d0a49cf244d5e",
+   "axioms": [
+    "'G018Zero.pass13' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks14",
+   "sha256": "67f42e477ade13ef888ea911ab77eeedc2e35bc7ba8607682b322c01e7264b6d",
+   "log": "9e84f8da1ed887d0de585566741570c6143da76db6b2e906b4b9a35c90483696",
+   "axioms": [
+    "'G018Zero.pass14' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks15",
+   "sha256": "0a41c5561d1c667befb9ac5ab7ea1fc070e9a172fb0755185b9463561d75729e",
+   "log": "9943063a9b28f115c2198674db26d605421ce6ef8e516262dc07842443742c2f",
+   "axioms": [
+    "'G018Zero.pass15' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks16",
+   "sha256": "7b462a93fc75cf0bad1d68764ce00f366aeef12b63a828e9ab543df972e3e971",
+   "log": "107e74fadbb2722f5ee7228747ebc30900244e8e3640fede7d4b1258b29f2f5d",
+   "axioms": [
+    "'G018Zero.pass16' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks17",
+   "sha256": "a3a20634ddc4b95120bc4518c279b68930ba2adf5ef669c13a9abe4645c966e4",
+   "log": "809f2d358314dbcacd0524347e0dc3df51fcd2f1819f9da4416bc73fa2d551f7",
+   "axioms": [
+    "'G018Zero.pass17' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks18",
+   "sha256": "30bee105209cb2ea4c0b24943ebc8ea84b4976258f4e8ea9b6e2a41bb12af6cc",
+   "log": "5aa88f0c7b6951f58eaac94a0a910ccd6743b0074f6f1913599063f19e83df71",
+   "axioms": [
+    "'G018Zero.pass18' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks19",
+   "sha256": "6e93a60d02ea97aa90314c734c893d7a05eb2e7f5ad959def6b7dfc0c4d24ae5",
+   "log": "e534dbb3e2d16e66113f141b1d12c0968a1f52ed02c93f32715110e1a754f8ba",
+   "axioms": [
+    "'G018Zero.pass19' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks20",
+   "sha256": "ad2b3b65be664f75bdb9d8610c87ea25fd54d5eddec6f75075fcdc72ec499b08",
+   "log": "989f4398913379db325677ce47c869a4cb36a25fd4d3effac06f0d044757c8f0",
+   "axioms": [
+    "'G018Zero.pass20' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks21",
+   "sha256": "e615168b38bbf4a45943a024d840f84a0ff83dbe34a345f12b031e9510de531e",
+   "log": "6ccb9fb8124ad29314e73ffb441e18eccb5496f7908ba8523ce27419d4d277ff",
+   "axioms": [
+    "'G018Zero.pass21' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks22",
+   "sha256": "fb96236b34fe381e836fa911067dcd95c266862b823152808ae794b38a78fae8",
+   "log": "3f9ef3f9fedc1afa133c75ef25b2d22b3ab4825f32bf6ebc2d27351cb68bf568",
+   "axioms": [
+    "'G018Zero.pass22' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks23",
+   "sha256": "c77b66d62aceef17f3deb7ca12ebc92327eab092a4329221e379e4121a7f3b85",
+   "log": "8e4d947afc187ff750bcdd4f58fb1a725b3574244eae093f5f4afcf92cf22590",
+   "axioms": [
+    "'G018Zero.pass23' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks24",
+   "sha256": "32fdf85c4814ed810e0ef0016e9a7ccd90cf92ba50f695964a019575feda7260",
+   "log": "60d46a52125c781b6e0230e3b61177e7e3f57fee9cf014217cf155ae1fa14e64",
+   "axioms": [
+    "'G018Zero.pass24' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks25",
+   "sha256": "4430db1f06d295669f53a962e17badd32e64396fd6e404bd8576f486eaf9831c",
+   "log": "21cbe467ea23c88a68f3b9d0f50fbcfc11f460c4c9863b6def4d76cb13087f05",
+   "axioms": [
+    "'G018Zero.pass25' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks26",
+   "sha256": "f84365531c2be639edd9ef74f6dfb87ab57f7442059bcd5c60973e760b05ea7f",
+   "log": "a6bf012f997065e30bb143c2b03b5a9b2edc7ba9f1e587c1b1ac649280c42c3a",
+   "axioms": [
+    "'G018Zero.pass26' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks27",
+   "sha256": "1b509fd35f37b4ff4f98d5b76bcbb5edeaa4920b2e87746fdc3e1a31cebb51f3",
+   "log": "651117f566bae70cc06691dc8544ceb099e7a4e3b6d5d0184a5dd990dbe91d47",
+   "axioms": [
+    "'G018Zero.pass27' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks28",
+   "sha256": "3c45ca44d6f3534d5bc518cb63a379eab65b1f611180c1debe6053fb380feac3",
+   "log": "644c37846b3ddda3d5e53266b4ea64e8784830becb93c7db63ed4b75f51f75b8",
+   "axioms": [
+    "'G018Zero.pass28' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks29",
+   "sha256": "803091ae2697efdd75857ccb86eed752c78201d0e82318fcfe9779a506b6cdf1",
+   "log": "21e1e14849e50341782c4ec68396fd187787f45f458c712f0c4bd9829881cb81",
+   "axioms": [
+    "'G018Zero.pass29' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks30",
+   "sha256": "d875dc7c2fc2a428b8197ab4ded6d2f0acc7717bad38eea717dbb58528b57dac",
+   "log": "6bd791091afc222292cfe72837dc4aef8cf867632db2e1ffe4db3ca9b4647c54",
+   "axioms": [
+    "'G018Zero.pass30' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks31",
+   "sha256": "e45c40a520bff8404561f8c7ba028a160e5e6ddd3b60ce69198812892eb8a109",
+   "log": "5a38b4f7205e0269c3288b944106ff82b3ec37d362050727c5c33f57220ecad5",
+   "axioms": [
+    "'G018Zero.pass31' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks32",
+   "sha256": "1b483deac37ae6e1a4aae44511b45b288cdca082f44041b5c05166a0b105a356",
+   "log": "d829bef172defe1172c60b401ff19ab261d94c0d68505063f7d6d9f7081ae3f1",
+   "axioms": [
+    "'G018Zero.pass32' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks33",
+   "sha256": "a165dc446123d2259fd044fe28ba3e381999380cbef4eb00108536f465459398",
+   "log": "1c18dd1670c9f118833bc890f2254fe3ff79181d932dc46939ada1e9b2405fae",
+   "axioms": [
+    "'G018Zero.pass33' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks34",
+   "sha256": "a9ae4145a15c3fba0c2c694fed00abee2ba1ce131d5c3e65bfb28229ab73c42a",
+   "log": "ba84cbd86429aedda5008827aaa8de702aa87a9f8cde73122542d3b2e9162d8d",
+   "axioms": [
+    "'G018Zero.pass34' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks35",
+   "sha256": "198a6d34f14b662084aa81ceb2d923f0c6bf24b4aad3c35ab65710b2fc5561ec",
+   "log": "54ea6423d0df9aca8da961010bb31de5f6b74326e559b5df7bd7fb4cac436656",
+   "axioms": [
+    "'G018Zero.pass35' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks36",
+   "sha256": "8ba912d9e771764633c2a68d6a647ca4ff44ee1c4a96017ddc7b3ab59f1540d0",
+   "log": "ed4b68d73b5f680d712fc5f423b0918d56fde59bb910ac7218fd0c77e30efc88",
+   "axioms": [
+    "'G018Zero.pass36' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks37",
+   "sha256": "d4e0458471ef8626567e110919654eb7f3bf6153f1112ad5e3c94cd1cc14bee7",
+   "log": "ac8d7893dcef4472d18c490058a95dbc1f878d740eb0432540734de51b09196d",
+   "axioms": [
+    "'G018Zero.pass37' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks38",
+   "sha256": "69a4f0c71fc82ad35803155f380b7c7bf28d97f7696cf59b0840618bce6ae956",
+   "log": "bae122959a7a5f87b2a67856a7bad3d9d9bf4d50cb6abba5cea408bc38f41746",
+   "axioms": [
+    "'G018Zero.pass38' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Disks39",
+   "sha256": "44afe3e04b06c39e254231eb18bd04ca3ba8a2df35b389793e050ef845c9d02f",
+   "log": "7ee4d3566560b36add9840dd80a322ff3ca7f0ad420074cfe43d28efef8f61dd",
+   "axioms": [
+    "'G018Zero.pass39' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Subset",
+   "sha256": "ac8d8fced90ef92ce982091fb179b795367d1cd33005a3927d7568d5e924cbaa",
+   "log": "430453b1c2781e8738a3726f3c94de8dfd29dcf07ff69b0bf8b82761f2c65c09",
+   "axioms": [
+    "'G018Zero.sample_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  {
+   "module": "WeakBand",
+   "sha256": "79751979ea2b7fd9ac0b89ef500d41bb9bb88058faf8a72c29519f91c1c5ca62",
+   "log": "96a9eeebf89ef0c1a7ae70467179c681f81bb566e8fe0c535b12364dc6120383",
+   "axioms": [
+    "'G018Weak.narrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Weak.from_weak' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Weak.from_published' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  {
+   "module": "DiskChecks",
+   "sha256": "2c7ee444532203e9b18194a0ab6cc368d29ee2207b295192474ea524bdf39eec",
+   "log": "f58949fb6b018b3576ed1c2969cef654a967b928f38cdf50892173ab874afe8d",
+   "axioms": [
+    "'G018Zero.all_marks' depends on axioms: [propext]"
+   ]
+  },
+  {
+   "module": "Delivery",
+   "sha256": "f0e051bf8cd9f6036984048fffe8579b12af678943a02009ff294df1978e7072",
+   "log": "afe8ac0b3165f43704d92d8feb50ddde3747d0ea74cea612a055996e99deda92",
+   "axioms": [
+    "'G018Delivery.all_signs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Delivery.after_first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Delivery.only_first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Delivery.wide' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Delivery.all_of_buthe' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  {
+   "module": "PublishedBridge",
+   "sha256": "f3827d248c3dad8e54a2e4ca6089a3999cb642e0ca0fef78392241b4933cc514",
+   "log": "4ec2c1071add0a78405240932921fcfc0de7b8bac0088f7dc45c3110e98c6918",
+   "axioms": [
+    "'G018Delivery.exact_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Delivery.suffices_nine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'G018Delivery.given_Buthe_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{哥德巴赫表示的均方误差与完整欧拉乘积}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={哥德巴赫表示的均方误差与完整欧拉乘积},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+在狄利克雷 GRH 下，冯·曼戈尔特权和素数对数权的表示数均满足
+\[
+ \sum_{n\le X}|R_w(n)-nS(n)|^2\le C_\varepsilon X^{5/2+\varepsilon}.
+\]
+正偶数处的欧拉乘积比值与 $S(2)$ 数值界独立成立。 \cite{source}
+\section{证明推导}
+在圆法模型取 $M=\lfloor\sqrt X\rfloor$、$Q=\lfloor\sqrt X/2\rfloor$。验证 $2Q^2<X$ 保证相应弧不重叠，并用有限 Bessel 将系数误差转为平方和。对截断奇异级数用 Rankin 加权控制遗漏项；当欧拉积截断点增大，分母不超过 $Q$ 的项全部稳定。因此模型可换成 $e^{-n/X}nS(n)$，逐项误差为 $O_\varepsilon(X^{3/4+\varepsilon})$。
+
+在 $n\le X$ 时用 $e^{-n/X}\ge e^{-1}$ 去掉指数权，再由素数幂修正将 $\Lambda$ 换成 $w(p)=\log p$。另把完整欧拉积按整除偶数 $n$ 的奇素数逐个拆分，得到 $S(n)=S(2)\prod_{p\mid n,p>2}(1+1/(p-2))$ 与 $1.320035\le S(2)\le1.320359$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+解析均方界显式使用 GRH。数值欧拉积与因子比值无条件，作为 GN45 异常数分析的输入。 \cite{provenance}
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Mean.mean_bound}, \path{G018Mean.prime_mean}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/FrontierPanW1PointwiseOneSided}{\nolinkurl{FrontierPanW1PointwiseOneSided}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachMean.lean#L321}{\path{mean_bound}}
+\begin{Verbatim}
+theorem mean_bound (hgrh : G018Pan.Line) (he : 0 < epsilon) :
+    exists  C : Real, 0 < C  /\  forall  X : Nat, 1 <= X  -> 
+      ( sum  n  in  Icc 1 X, err n ^ 2) <= C*(X:Real)^(5/2+epsilon) := by
+  obtain <A,hA,hmean> := main_mean_eventually hgrh he
+  obtain <N,hN> := eventually_atTop.mp hmean
+  let C :=  sum  n  in  Icc 1 N, err n ^ 2
+  have hc : 0 <= C := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  refine <A+C,by positivity,?_>
+  intro X hx
+  rcases le_total N X with h|h
+  <U+00B7> exact (hN X h).trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hc)
+      (by positivity))
+  <U+00B7> have ht : ( sum  n  in  Icc 1 X, err n ^ 2) <= C := by
+      apply sum_le_sum_of_subset_of_nonneg
+      <U+00B7> exact Finset.Icc_subset_Icc (le_refl _) h
+      <U+00B7> intro _ _ _;exact sq_nonneg _
+    exact (ht.trans (le_add_of_nonneg_left hA.le)).trans (le_mul_of_one_le_right
+      (by positivity) (Real.one_le_rpow (by exact_mod_cast hx) (by positivity)))
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachMean.lean#L361}{\path{prime_mean}}
+\begin{Verbatim}
+theorem prime_mean (hgrh : G018Pan.Line) (he : 0 < epsilon) :
+    exists  C : Real, 0 < C  /\  forall  X : Nat, 1 <= X  -> 
+      ( sum  n  in  Icc 1 X, (primeSum n - mainTerm n)^2) <= C*(X:Real)^(5/2+epsilon) := by
+  obtain <A,hA,hmean> := mean_bound hgrh he
+  refine <2*A+288,by positivity,?_>
+  intro X hx
+  have hxp : 0 < (X:Real) := Nat.cast_pos.mpr hx
+  let t := 12*(X:Real)^(3/4:Real)
+  have ht : X*t^2 <= 144*(X:Real)^(5/2+epsilon) := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le
+      (Nat.one_le_cast.mpr hx) (show (5/2:Real) <= 5/2+epsilon by linarith)) (by norm_num))
+    dsimp [t]
+    rw [mul_pow,<- Real.rpow_mul_natCast hxp.le, mul_left_comm,mul_comm (X:Real),
+      <- Real.rpow_add_one hxp.ne']
+    push_cast
+    apply le_of_eq
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachEuler.lean#L54}{\path{ratio_limit}}
+\begin{Verbatim}
+theorem ratio_limit (hn : 0 < n) (he : Even n) :
+    singular n = singular 2 *  prod  p  in  n.primeFactors.filter (fun p => 2 < p), localRatio p := by
+  refine tendsto_nhds_unique_of_eventuallyEq (euler_limit hn)
+    ((euler_limit (by decide : 0 < 2)).mul_const _) ?_
+  filter_upwards [eventually_ge_atTop n] with P h using ratio_finite hn he h
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/MeanSquare/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/GoldbachMean.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/GoldbachWeightedMeanSquare/lean/GoldbachMean.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\end{thebibliography}
+\end{document}

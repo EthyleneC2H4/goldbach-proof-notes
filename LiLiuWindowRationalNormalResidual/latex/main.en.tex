@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Rational Normal-Equation Residual}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Rational Normal-Equation Residual},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For a finite rational matrix $R_{pd}$, set $v_p=\sum_dx_dR_{pd}$. If $R^\mathsf{T}v=R^\mathsf{T}\mathbf 1$, then the squared window residual is $|P|-\sum_d x_d\sum_pR_{pd}$. \cite{source}
+\section{Proof reconstruction}
+Interchange the sums in $\sum_pv_p$ to obtain $\sum_dx_d\sum_pR_{pd}$. Expand one factor of $v_p^2$ by columns to get
+\[
+ \sum_p v_p^2=\sum_d x_d\sum_pR_{pd}v_p.
+\]
+The normal equations replace the inner sums by $\sum_pR_{pd}$. Thus $\sum_p v_p^2=\sum_p v_p$. Expanding $(1-v_p)^2$ gives the stated residual.
+
+The Lean proof uses finite sum interchange, distributivity and rational ring identities. The argument applies to a singular matrix or an empty column set when the requested equations hold. \cite{source,provenance}
+\section{Scope and verification}
+The local check proves the residual identity for a supplied solution. Constructing suitable coefficients belongs to the application. \cite{provenance}
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.LiLiuWindowRationalNormalResidual}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuWindowRationalNormalResidual/lean/Conjectures/Goldbach/LiLiuWindowRationalNormalResidual.lean#L3}{\path{Conjectures.Goldbach.LiLiuWindowRationalNormalResidual}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuWindowRationalNormalResidual : (by
+  classical
+  exact forall  (P D : Finset Nat) (R : Nat  ->  Nat  ->  Rat) (x : Nat  ->  Rat),
+    let v := fun p =>  sum  d  in  D, x d * R p d
+    (forall  d  in  D,  sum  p  in  P, R p d * v p =  sum  p  in  P, R p d)  -> 
+    ( sum  p  in  P, (1 - v p)^2) = (P.card : Rat) -  sum  d  in  D, x d *  sum  p  in  P, R p d) := by
+  classical
+  intro P D R x v h
+  have he : ( sum  p  in  P, v p) =  sum  d  in  D, x d *  sum  p  in  P, R p d := by
+    dsimp only [v]
+    rw [Finset.sum_comm]
+    simp_rw [Finset.mul_sum]
+  have hn : ( sum  p  in  P, v p ^ 2) =  sum  p  in  P, v p := by
+    calc
+      _ =  sum  p  in  P,  sum  d  in  D, x d * (R p d * v p) := by
+        refine Finset.sum_congr rfl fun p _ => ?_
+        rw [sq, show v p =  sum  d  in  D, x d * R p d from rfl, Finset.sum_mul]
+        simp only [mul_assoc]
+      _ = _ := by
+        rw [he, Finset.sum_comm]
+        exact Finset.sum_congr rfl fun d hd => by rw [<- Finset.mul_sum, h d hd]
+  simp_rw [show forall  a : Rat, (1-a)^2 = 1 - a - a + a^2 by intro a; ring,
+    Finset.sum_add_distrib, Finset.sum_sub_distrib]
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/LiLiuWindowRationalNormalResidual.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuWindowRationalNormalResidual/lean/Conjectures/Goldbach/LiLiuWindowRationalNormalResidual.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{Source}.
+\end{thebibliography}
+\end{document}

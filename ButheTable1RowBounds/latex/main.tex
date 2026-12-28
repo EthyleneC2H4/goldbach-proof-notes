@@ -1,0 +1,92 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Büthe 表 1 的跳点归约与前十六行}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={Büthe 表 1 的跳点归约与前十六行},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+Lean 把冻结 31 行实变量条件等价地改写为有限的端点与素数幂跳点检查。外部整数包络核完前 16 行，最后一行覆盖至 $4\cdot10^{14}$。 \cite{source}
+\section{证明推导}
+在相邻素数幂之间，$\psi(x)$ 保持常数。将 $(x-\psi(x))/\sqrt x$ 写成 $\sqrt x-\psi/\sqrt x$ 后可见它递增。所以每段的下界由左侧实际值给出，上界由右端的左极限给出。跳点处对实际值和左极限分别应用冻结不等式，闭区间最后端点也单独检查。Lean 保留冻结的全部 31 行，并证明这个检查与原逐实数条件互推。
+
+外部计算用整数与有向对数包络给出每段的可验证上下界。对第十六行 $[2\cdot10^{14},4\cdot10^{14}]$ 得到 $[-.4884593,.6494605]$。独立商值递推重算前 16 行的 32 个极值见证，包括最大值处的左极限。 \cite{source,provenance}
+\section{适用范围与核验状态}
+跳点等价式属于本地形式化证明。逐行数值核查属于有代码与数据的外部计算，剩余 15 行的数值不等式仍待该路线核完。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/lean/TableReduction.lean#L51}{\path{row_iff}}
+\begin{Verbatim}
+theorem row_iff (X : Nat) (l h : Real) (hx : 0 < X) :
+    (forall  t : Real, (X : Real) <= t  ->  t <= 2 * (X : Real)  -> 
+      l <= (t - Chebyshev.psi t) / Real.sqrt t  /\ 
+      (t - Chebyshev.psi t) / Real.sqrt t <= h)  <->  check X l h := by
+  rw [Conjectures.Goldbach.ButheT1JumpEndpointIff X l h hx]
+  simp only [check, Finset.mem_Icc, Finset.mem_Ico, and_imp,
+    ArithmeticFunction.vonMangoldt_ne_zero_iff, Chebyshev.psi_eq_log_lcmUpto]
+  constructor
+  <U+00B7> exact fun <a,b,_> => <a,b>
+  rintro <a,b>
+  refine <a,b,?_>
+  -- The value at 2X is bounded by the preceding left limit even if 2X is a jump.
+  have ht := b (2*X-1) (by omega) (by omega) (Or.inl (by omega))
+  rw [<- Chebyshev.psi_eq_log_lcmUpto] at ht
+  have H : ((2*X-1:Nat) : Real) + 1 = 2 * (X:Real) := by
+    exact_mod_cast (show 2*X-1+1 = 2*X by omega)
+  rw [H] at ht
+  exact le_trans (div_le_div_of_nonneg_right
+    (sub_le_sub_left (Chebyshev.psi_mono (show ((2*X-1:Nat):Real) <= 2*(X:Real) by linarith)) _)
+    (Real.sqrt_nonneg _)) ht
+
+-- This equivalence preserves the complete list and the original real quantifiers.
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/lean/TableReduction.lean#L73}{\path{table_iff}}
+\begin{Verbatim}
+theorem table_iff :
+    (let rows : List (Nat * Int * Int) := [
+    (10000000000, -77, 85),
+    (20000000000, -75, 64),
+    (40000000000, -73, 80),
+    (80000000000, -80, 86),
+    (160000000000, -88, 68),
+    (320000000000, -88, 78),
+    (640000000000, -66, 74),
+    (1000000000000, -80, 81),
+    (2000000000000, -79, 76),
+    (4000000000000, -73, 73),
+    (8000000000000, -80, 76),
+    (16000000000000, -80, 68),
+    (32000000000000, -67, 93),
+    (64000000000000, -78, 77),
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Tables/Buthe/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/TableReduction.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/lean/TableReduction.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-buthe-table1-row-bounds}{来源}.
+\bibitem{ref1} Büthe, Table 1. \href{https://arxiv.org/abs/1511.02032}{来源}.
+\end{thebibliography}
+\end{document}

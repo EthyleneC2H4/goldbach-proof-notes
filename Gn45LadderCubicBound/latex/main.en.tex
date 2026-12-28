@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Cubic Lower Bound for the GN45 Ladder Recurrence}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Cubic Lower Bound for the GN45 Ladder Recurrence},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For the frozen recurrence with nonnegative weights, let $B_k=\prod_{1\le j\le k}H(j)$. The proof establishes $Z(2k)^3\ge(2139/10000)16^ka^{2k}B_k^2$, which implies the proposed coefficient $27/128$. \cite{source}
+\section{Proof reconstruction}
+Combine two adjacent recurrence steps into one homogeneous inequality. Expand and reorganize the cubed lower bound into a degree-twelve inequality, balancing the powers of the initial value, center weight and the adjacent factors. Multiplication of nonnegative inequalities covers weights that may vanish.
+
+Check the initial boundary separately and adjust its exponents before inducting over the two-step transitions. The final endpoint has exactly the powers required for $Z(2k)$ and the frozen product. Lean finishes by comparing the two rational coefficients. \cite{source,provenance}
+\section{Scope and verification}
+The complete proposed recurrence statement appears in a single locally checked Lean file. The prime-window applications supply the nonnegative data. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.Gn45LadderCubicBound}.
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderCubicBound/lean/Gn45LadderCubicBound.lean#L257}{\path{strengthened}}
+\begin{Verbatim}
+theorem strengthened (h : recRule a H Z) {k : Nat} (hk : 1 <= k) :
+    2139 * 16^k * a^(2*k) * ( prod  j  in  Icc 1 k, H j)^2 <= 10000 * Z (2*k)^3 := by
+  match k with
+  | 0 => omega
+  | 1 => exact lift (jump8_12 h (base h 8)) (by decide) (by decide +kernel)
+  | 2 => exact lift (jump8_12 h (jump6_8 h (base h 6))) (by decide) (by decide +kernel)
+  | 3 => exact lift (jump8_12 h (jump6_8 h (jump6_6 h (base h 6)))) (by decide) (by decide +kernel)
+  | 4 => exact lift (jump8_12 h (jump6_8 h (jump5_6 h (jump5_5 h (base h 5)))))
+               (by decide) (by decide +kernel)
+  | n+5 => exact lift (jump8_12 h (jump6_8 h (jump5_6 h (jump4_5 h (middle h n)))))
+               (by decide) (by decide +kernel)
+end G018Ladder
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderCubicBound/lean/Gn45LadderCubicBound.lean#L270}{\path{Conjectures.Goldbach.Gn45LadderCubicBound}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderCubicBound :
+    (forall  (a : Nat) (H Z : Nat  ->  Nat), Z 0 = 1  ->  Z 1 = a  ->  (forall  i : Nat, Z (i+2) = a * Z (i+1) + H ((i+2)/2) * Z i)  ->  forall  k : Nat, 1 <= k  ->  27 * 16^k * a^(2*k) * ( prod  j  in  Finset.Icc 1 k, H j)^2 <= 128 * Z (2*k)^3) := by
+  intro a H Z hz hu h k hk
+  have hh := G018Ladder.strengthened (a:=a) (H:=H) (Z:=Z) <hz,hu,h> hk
+  simp only [mul_assoc] at hh |-
+  omega
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Gn45LadderCubicBound.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderCubicBound/lean/Gn45LadderCubicBound.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-cubic-bound}{Source}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{Source}.
+\end{thebibliography}
+\end{document}

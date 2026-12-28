@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{自适应模数下的 Sidon 余类能量}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={自适应模数下的 Sidon 余类能量},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对每个有限 Sidon 块选取自己的模数 $q_i\le Q$。冻结命题控制各余类的有限位移能量之和，并保留跨块共享正差的重数与最大模数成本。 \cite{source}
+\section{证明推导}
+先借用有限相关窗口恒等式，把能量展开为对位移和位置的求和。每个块内正差唯一，因此固定差 $d$ 和模数时，属于同一余类的有序位置对至多有一个。对有限集像使用单射计数，可将相关和压到正差集合及条件 $q_i\mid d$。
+
+跨块按同一个 $d$ 重新分组。若共有 $R(d)$ 个块收费，以最大可用模数 $M(d)$ 支付第一份，其余项各按总上限 $Q$ 控制。用题中的窗口末尾误差将有限代价传给原能量式。这个分拆解释了为何 $q_i$ 可随块而变。 \cite{source,provenance}
+\section{适用范围与核验状态}
+独立 Lean 证明已本地复编。平台采用另一贡献者版本后，送验查询返回题目已关闭。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Erdos.SidonAdaptiveModuliResidueEnergy}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SidonAdaptiveModuliResidueEnergy/lean/Conjectures/Erdos/SidonAdaptiveModuliResidueEnergy.lean#L300}{\path{Conjectures.Erdos.SidonAdaptiveModuliResidueEnergy}}
+\begin{Verbatim}
+theorem Conjectures.Erdos.SidonAdaptiveModuliResidueEnergy : (by
+  classical
+  exact
+    let sid := fun S : Finset Nat =>
+      forall  a  in  S, forall  b  in  S, forall  c  in  S, forall  d  in  S, a < b  ->  c < d  -> 
+        b - a = d - c  ->  a = c  /\  b = d
+    let D := fun S : Finset Nat =>
+      (S *<U+02E2> S).filter (fun p => p.1 < p.2) |>.image (fun p => p.2 - p.1)
+    forall  (n H Q : Nat) (B : Fin n  ->  Finset Nat) (a L q : Fin n  ->  Nat),
+    0 < H  ->  (forall  i, 0 < L i  /\  0 < q i  /\  q i <= Q)  -> 
+    (forall  i, sid (B i)  /\  B i  subset  Finset.Ioc (a i) (a i + L i))  -> 
+    let R := fun d : Nat => (Finset.univ.filter (fun i => q i  dvd  d  /\  d  in  D (B i))).card
+    let M := fun d : Nat => (Finset.univ.filter (fun i => q i  dvd  d)).sup q
+    let u := fun i r => ((B i).filter (fun x => x % q i = r)).card
+    ( sum  i, (q i : Real) * (H : Real)^2 * ( sum  r  in  Finset.range (q i), (u i r : Real)^2) /
+        ((L i : Real) + H - 1)) <=
+      (Q : Real) * H * ( sum  i, ((B i).card : Real)) +
+      2 *  sum  d  in  Finset.Ico 1 H, ((H : Real) - d) *
+        ((M d : Real) + Q * (Nat.choose (R d) 2 : Real))) := by
+  classical
+  intro sid<U+2080> D n H Q B a L q hh h b R M u
+  have hx := sum_le_sum (s := univ) (fun i _ => block (b i).1 (b i).2 (h i).1 hh (h i).2.1 (h i).2.2)
+  refine hx.trans ?_
+-- ...
+\end{Verbatim}
+源码提交 \path{4f000699fd3c9eae0065a1c0c3bab28c8fd014ec}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G013/erdos-384-check.log}
+\item \path{local-results/G013/other-proofs.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Erdos/SidonAdaptiveModuliResidueEnergy.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SidonAdaptiveModuliResidueEnergy/lean/Conjectures/Erdos/SidonAdaptiveModuliResidueEnergy.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-erdos-sidon-adaptive-moduli-residue-energy}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8575b510081328607a408839ea9f426eca8bf5fe}{来源}.
+\end{thebibliography}
+\end{document}

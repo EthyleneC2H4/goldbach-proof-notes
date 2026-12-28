@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{GN45 彩色梯形板的成功计数与失败集合}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={GN45 彩色梯形板的成功计数与失败集合},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对 $X\ge2^{32}$，成功中心数无条件至少为 $107X/(2500\log X)$。在狄利克雷 GRH 下，共用例外集至 $X$ 的个数为 $O_\varepsilon(X^{1/2+\varepsilon})$。原严格递推在有限证书区间上已完全核验。 \cite{source}
+\section{证明推导}
+先把有任意非负权重的三次递推下界代入同一中心的成对窗口。以中心与邻点的完整欧拉积作模型，在每一个框架条件满足的中心比较实际表示数和模型。定义误差费
+\[
+ D(n)=k e(n)^2+\sum_{j=1}^k(e(n-6j)^2+e(n+6j)^2).
+\]
+框架外或 $kn^2\le10^5D(n)$ 的中心加入例外集。对其余中心，误差费不足以抵消递推严格余量。
+
+要数成功中心，先由固定二进长度内的邻居总和推出有限素数计数不等式，再用已知素数个数下界给出显式 $107/2500$。要数失败中心，将上面的误差费在倍区间求和，调用 GRH 均方界，保留 $\tfrac12+\varepsilon$ 的指数。 \cite{source,provenance}
+\section{适用范围与核验状态}
+原题要求每个不小于 $65536$ 的偶数。有限 Lean 证书证明到 $2097026$，余下的点可由例外集路线缩小。 \cite{provenance}
+冻结题面见 \cite{task1}。
+\section{Lean 声明与核验线索}
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45ColoredLadderFreeEnergy/lean/LadderExplicitCount.lean#L65}{\path{success_lower}}
+\begin{Verbatim}
+theorem success_lower (hx : 2^32 <= X) :
+    (107:Real)*X/(2500*Real.log X) <= (paid X).card := by
+  let y := X/2-1
+  have hu : 4294967296 <= X := hx
+  have hl : 4 <= y := by unfold y;omega
+  have hx' : (4294967296:Real) <= X := by exact_mod_cast hu
+  have hy : (X:Real) <= 2*y+3 := by exact_mod_cast (show X <= 2*y+3 by unfold y;omega)
+  have hh : (1:Real) < y := by exact_mod_cast (show 1<y by omega)
+  have hlx := Real.log_pos (by linarith : (1:Real) < X)
+  have hly := Real.log_pos hh
+  have hc : (Nat.primeCounting y : Real) <=
+      8*(paid X).card + 524289 + 96*(width X:Real)^2 := by exact_mod_cast width_cost X
+  have hb := (div_le_iff<U+2080> hly).mp (Chebyshev.pi_ge_of_four_le hl)
+  have ha : (y:Real) <= X := by exact_mod_cast (show y<=X by unfold y;omega)
+  have ht := hb.trans (mul_le_mul hc (Real.log_le_log (by linarith) ha) hly.le (by positivity))
+  have hs := mul_lt_mul_of_pos_left Real.log_two_gt_d9 (show (0:Real)<y by linarith)
+  rw [div_le_iff<U+2080> (by positivity)]
+  linarith only [ht,hs,cost_core hx,hy,hx']
+
+end G018Count
+#print axioms G018Count.cost_core
+#print axioms G018Count.width_cost
+#print axioms G018Count.success_lower
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45ColoredLadderFreeEnergy/lean/OneCluster.lean#L19}{\path{three}}
+\begin{Verbatim}
+theorem three (n : Nat) (hn : 65536 <= n) (he : Even n) (h : not fringe n) :
+    G018Transfer.good n  /\  G018Disc.OK n  /\  realTest n  /\ 
+    1.315*(n:Real) <= (G018Transfer.A n:Real)*G018Transfer.L n := by
+  have hd : not G018Joint.danger n := fun hh => h (covers hh)
+  obtain <hl,hp,_> := G018Joint.safe hn he hd
+  have hw : goodWindow n := Classical.byContradiction (fun hu => h <hn,he,hu>)
+  exact <hl,G018Disc.off_set hn he hd,holds hw he,hp>
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45ColoredLadderFreeEnergy/lean/OneCluster.lean#L27}{\path{common}}
+\begin{Verbatim}
+theorem common (h : G018Pan.Line) :
+    (forall  epsilon : Real, 0 < epsilon  ->  exists  C : Real, 0 < C  /\  forall  X : Nat, 1 <= X  -> 
+      ((badSet X).card:Real) <= C*(X:Real)^(1/2+epsilon))  /\ 
+    (forall  sigma : Real, 0 < sigma  ->  forall <U+1DA0> n : Nat in atTop, Even n  ->  not fringe n  -> 
+      G018Transfer.good n  /\  G018Disc.OK n  /\  realTest n  /\ 
+      1.315*(n:Real) <= (G018Transfer.A n:Real)*G018Transfer.L n  /\ 
+      forall  delta : Real, sigma <= delta  -> 
+        2 * G018Pan.target n delta <= G018Pan.refMain (G018Pan.cut delta n) n -
+          Goldbach.SingleN.panT (G018Pan.cut delta n) n) := by
+  refine <fun _ he => bound h he,?_>
+  intro sigma hs
+  filter_upwards [eventually_ge_atTop 65536,G018Joint.uniform h hs] with n hn hu he hh
+  obtain <ha,hb,hc,hd> := three n hn he hh
+  exact <ha,hb,hc,hd,(hu he (fun he' => hh (covers he'))).2.2>
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/LadderExplicitCount.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45ColoredLadderFreeEnergy/lean/LadderExplicitCount.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-colored-ladder-free-energy}{来源}.
+\end{thebibliography}
+\end{document}

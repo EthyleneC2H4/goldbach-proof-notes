@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Semiprime Quadratic Criterion for Goldbach Representations}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Semiprime Quadratic Criterion for Goldbach Representations},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For every $m\ge3$, the even number $2m$ is a sum of two primes if and only if there are primes $p,q$ with $pq+1\ne2m$ for which $X^2-2mX+pq$ is reducible over the integers. \cite{source}
+\section{Proof reconstruction}
+If $2m=p+q$, the polynomial factors as $(X-p)(X-q)$ with two nonunits. The equality $pq+1=p+q$ would give $(p-1)(q-1)=0$, contrary to the prime lower bounds.
+
+Conversely, the Mathlib root criterion for monic polynomials of degree at most three produces an integer root $r$. Substitution gives $r(2m-r)=pq$. Both factors are positive because their product and sum are positive. The hypothesis $pq+1\ne2m$ excludes the unit pair $(1,pq)$ and its reversal. Prime divisibility of the remaining product forces the pair $(p,q)$ up to order, including the equal-prime case.
+
+The recorded examples check the repeated root for $6$, the excluded constant term $15$ for $16$, and the valid constant term $39$ corresponding to $3+13$. \cite{source,provenance}
+\section{Scope and verification}
+The platform adopted this Lean entry. The equivalence reduces each Goldbach representation to existence of a specified polynomial witness. Universal existence of those witnesses is a separate goal. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/lean/Conjectures/Goldbach/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv.lean#L4}{\path{Conjectures.Goldbach.AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv : (by
+  classical
+  exact forall  m : Nat, 3 <= m  -> 
+    ((exists  p q : Nat, p.Prime  /\  q.Prime  /\  p + q = 2 * m)  <-> 
+      (exists  p q : Nat, p.Prime  /\  q.Prime  /\  p * q + 1 != 2 * m  /\ 
+        not  Irreducible (Polynomial.X ^ 2 - Polynomial.C (2 * (m : Int)) * Polynomial.X + Polynomial.C ((p * q : Nat) : Int))))) := by
+  classical
+  intro m hm
+  -- For this monic quadratic, reducibility is equivalent to an integral root.
+  have test (p q : Nat) :
+      not  Irreducible (X ^ 2 - C (2 * (m : Int)) * X + C ((p * q : Nat) : Int))  <-> 
+        exists  r : Int, r * (2 * (m : Int) - r) = (p:Int)*q := by
+    let f : Int[X] := X ^ 2 - C (2 * (m : Int)) * X + C ((p * q : Nat) : Int)
+    have hle : f.natDegree <= 2 := by
+      unfold f
+      compute_degree!
+    have hc : f.coeff 2 = 1 := by simp [f, coeff_X_pow]
+    have hd := natDegree_eq_of_le_of_coeff_ne_zero hle (by rw [hc];decide)
+    have hmon := monic_of_natDegree_le_of_coeff_eq_one 2 hle hc
+    change not  Irreducible f  <->  _
+    rw [hmon.irreducible_iff_roots_eq_zero_of_degree_le_three (by omega) (by omega),
+      roots_eq_zero_iff_not_isRoot hmon.ne_zero, not_forall]
+    apply exists_congr
+-- ...
+\end{Verbatim}
+Originating commit \path{95ef8a10b388d56e309e333df19a0c3e2ae76cd4}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G017/verify.log}
+\item \path{local-results/G017/final.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/lean/Conjectures/Goldbach/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-agf-poly-semiprime-quadratic-reducibility-goldbach-equiv}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/cedfa86efc157e8822a849d9c644c49088dcf535}{Source}.
+\end{thebibliography}
+\end{document}

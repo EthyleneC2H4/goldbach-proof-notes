@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Pan W1 Half-Cutoff Equivalence and a Common Exceptional Set}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Pan W1 Half-Cutoff Equivalence and a Common Exceptional Set},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Under Dirichlet GRH, the frozen W1 statement is equivalent to $R(N)\ge\sqrt N(\log N)^4$ for all sufficiently large even $N$. It is enough to check this on one set $E$ with $|E\cap[0,X]|=O_\varepsilon(X^{1/2+\varepsilon})$. \cite{source}
+\section{Proof reconstruction}
+At $\delta=1/2$, a finite rearrangement gives the exact endpoint identity. For each fixed $0<\delta<1/2$, the progression error gives $|M-T-R|\le C N^{1-\delta}(\log N)^3$. The frozen fourth logarithmic power absorbs that error and forces the endpoint condition. The prime-power estimate then transfers von Mangoldt counts to log-weighted ordinary prime pairs.
+
+The major-arc lower bound and squared error produce a constant $r>0$ independent of $\varepsilon$. Every even integer in $E=\{n:R(n)\le rn\}$ incurs a squared loss on a dyadic block. Combining the blocks gives the count. Outside $E$, for every fixed $\sigma>0$, all $\delta\ge\sigma$ simultaneously attain twice the required W1 margin for large $N$. \cite{source,provenance}
+\section{Scope and verification}
+Dirichlet GRH is explicit in the common exceptional-set theorem. The remaining pointwise claim concerns the large even elements of $E$. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Near.simultaneous}, \path{G018Near.dense}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanW1PointwiseOneSided/lean/PanRare.lean#L28}{\path{simultaneous}}
+\begin{Verbatim}
+theorem simultaneous (hA : MajorControl) (hr : 0 < r) (hs : 0 < sigma) :
+    forall <U+1DA0> n : Nat in atTop, r*n <= rN n  ->  forall  delta : Real, sigma <= delta  -> 
+      2*target n delta <= refMain (cut delta n) n - panT (cut delta n) n := by
+  obtain <C,hC,hf> := hA
+  filter_upwards [eventually_ge_atTop 2,logs (by positivity : 0 < r/(2*C)) hs 3,
+    logs (by positivity : 0<r/4) hs 4] with n hn h<U+2081> h<U+2082> hlarge delta hd
+  have hp : (0:Real) < n := Nat.cast_pos.mpr (by omega)
+  have hge : (1:Real) <= n := Nat.one_le_cast.mpr (by omega)
+  have hc : (n:Real)^sigma <= (n:Real)^delta := Real.rpow_le_rpow_of_exponent_le hge hd
+  have h<U+2083> : C * Real.log n^3 + 2*Real.log n^4 <= r*(n:Real)^delta := by
+    have h<U+2084> := (mul_le_mul_of_nonneg_left h<U+2081> hC.le)
+    rw [<- mul_assoc, show C*(r/(2*C)) = r/2 by field_simp] at h<U+2084>
+    linarith only [h<U+2084>,h<U+2082>,mul_le_mul_of_nonneg_left hc hr.le]
+  have hsum := mul_le_mul_of_nonneg_right h<U+2083>
+    (by positivity : 0 <= (n:Real)^(1-delta))
+  rw [mul_assoc r, <- Real.rpow_add hp,show delta+(1-delta)=1 by ring,Real.rpow_one] at hsum
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanW1PointwiseOneSided/lean/PanRare.lean#L48}{\path{dense}}
+\begin{Verbatim}
+theorem dense (hr : 0 < r) :
+    forall <U+1DA0> n : Nat in atTop, r*n <= rN n  -> 
+      r/2*n <= ((pairs n).card:Real)*Real.log n^2 := by
+  filter_upwards [logs (by positivity : 0 < r/6) (by norm_num : (0:Real)<1/2) 1]
+    with n h hlarge
+  rw [pow_one,<- Real.sqrt_eq_rpow] at h
+  have hv := mul_le_mul_of_nonneg_left h (Real.sqrt_nonneg (n:Real))
+  rw [<- mul_assoc,mul_right_comm,Real.mul_self_sqrt (by positivity)] at hv
+  refine le_trans ?_ (weighted_pairs n)
+  linarith only [hv,hlarge,(G018Sharp.one_log n).2,
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/PanRoutes/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/PanRare.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanW1PointwiseOneSided/lean/PanRare.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-w1-pointwise-one-sided}{Source}.
+\end{thebibliography}
+\end{document}

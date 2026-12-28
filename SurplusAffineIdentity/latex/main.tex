@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{仿射剩余的六项恒等式}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={仿射剩余的六项恒等式},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+利用左右混合估计和精确代数分拆，将原始剩余写成主量、相关项 $R$ 和显式误差。该结果保留相关项的实际符号和归一化。 \cite{source}
+\section{证明推导}
+选左右混合项共同的 $\varepsilon$ 窗口，在同一偶数 $N$ 上展开原恒等式。交换有限和的顺序时保留截断端点。分拆后的差由六项组成，各分配 $\eta/6$ 的绝对值预算，再取全部门槛的最大值。把六项放在同一实数尺度上后以三角不等式收尾。
+
+送验原稿同时导入两条声明均定义的 \path{ZThin.twin}。局部签名可分别检查，合并时出现同名冲突。修订从上游已发布的恒等式依赖中选取三个相容的辅助模块，以逐项类型比对维持上述代数推导。归档记录两份确切源码。 \cite{source,provenance}
+\section{适用范围与核验状态}
+原稿终局拒绝。修订稿已经核对签名，真实依赖闭包的全量重编仍待完成。相关项 $R$ 的数值下界属于后续问题。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.SurplusAffineIdentity}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineIdentity/lean/Conjectures/Goldbach/SurplusAffineIdentity.lean#L103}{\path{Conjectures.Goldbach.SurplusAffineIdentity}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SurplusAffineIdentity : (by
+  classical
+  exact
+    forall  delta : Real, 0 < delta  ->  delta < 1/20  ->  forall  eta : Real, 0 < eta  -> 
+    exists  e<U+2080> : Real, 0 < e<U+2080>  /\  forall  epsilon : Real, 0 < epsilon  ->  epsilon < 1/1000  ->  epsilon < e<U+2080>  -> 
+    exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+    let L := Real.log (N : Real)
+    let c : Real := 1/2 - delta
+    let Z := (N : Real) ^ ((1:Real)/2 + epsilon)
+    let b := Real.log (2*c/(1-c))
+    let sigma := 2 * ( prod ' p : Nat, if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1)^2 else 1) *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real)-1)/((p : Real)-2)
+    let M := sigma * (N : Real) / L^2
+    let lo := (N : Real)/L^300
+    let X := (Finset.Icc (2:Nat) (N-2)).filter fun (x : Nat) => x.Coprime N  /\  lo <= (x:Real)  /\  lo <= ((N-x:Nat):Real)
+    let br : (Nat  ->  Real)  ->  (Nat  ->  Real)  ->  Real := fun f g => ( sum  x  in  X, f x * g (N-x)) / M
+    let mu : Nat  ->  Real := fun d => (ArithmeticFunction.moebius d : Real)
+    let A : Nat  ->  Finset Nat := fun n => n.primeFactors.filter fun r => N < r^3  /\  (r:Real) <= (N:Real)^c
+    let h : Nat  ->  Real := fun r => 1/(1-Real.log r/L)
+    let C : Nat  ->  Real := fun n => 1 +  sum  r  in  A n, h r
+    let U : Nat  ->  Real := fun _ => 1
+    let P : Nat  ->  Real := fun n => if n.Prime then 1 else 0
+    let omega : Nat  ->  Nat := fun n =>  sum  r  in  n.primeFactors, n.factorization r
+    let J : Nat  ->  Real := fun n => if omega n = 2  /\  (forall  r  in  n.primeFactors, N < r^3)  /\  A n = <U+2205> then 1 else 0
+-- ...
+\end{Verbatim}
+源码提交 \path{b71ac581cc90ce05dac6a8db71010f620498bb09}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/SurplusAffineIdentity/record.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/SurplusAffineIdentity.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineIdentity/lean/Conjectures/Goldbach/SurplusAffineIdentity.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-identity}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d705401d90b3ad0222a507a2c4e34b684b2034f3}{来源}.
+\bibitem{ref1} Two-Möbius affine route. \href{https://github.com/OurGoldbachProofs/goldbach-rough-surplus/blob/1b92fb7c811d1141ecef1132cb299a707424bf77/JoinedAffine.md}{来源}.
+\end{thebibliography}
+\end{document}

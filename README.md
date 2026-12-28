@@ -1,8 +1,8 @@
 # Lean proofs and bilingual notes
 
-**English** · [简体中文](README.zh-CN.md) · [Manifest](proofs.json) · [Recheck a proof](#recheck-a-lean-proof)
+**English** · [简体中文](README.zh-CN.md) · [Manifest](proofs.json) · [Research progress](#new-local-proofs-and-research-progress) · [Recheck a proof](#recheck-a-lean-proof)
 
-This archive records 30 Lean results from the December 12, 2026 workspace snapshot at 23:35 China Standard Time. The results cover Goldbach-related number theory, the lonely runner problem, and Erdős #1191. Four were published by the platform under EthyleneC2H4. Each result has its own directory with Lean source and English and Chinese proof notes in AMS `amsart` format.
+The archive contains 87 entries, including 9 results published by the platform under EthyleneC2H4. The initial snapshot ends at the early G009 results. This update covers research from the remainder of G009 through G018. Each entry has Lean source and AMS proof notes in Chinese and English. The new notes trace the argument from hypotheses to Lean declarations and specify the scope of verification.
 
 ## Browse by verification status
 
@@ -11,7 +11,7 @@ Each entry retains the recorded verification status. Use the PDFs to read the ar
 **Worked entry**　[Local Valuation Compression](LocalValuationCompression/) · [Lean](LocalValuationCompression/lean/Conjectures/LonelyRunner/LocalValuationCompression.lean) · [English PDF](LocalValuationCompression/proof.en.pdf) · [中文 PDF](LocalValuationCompression/proof.pdf)
 
 <details>
-<summary>Published by the platform under EthyleneC2H4 (4)</summary>
+<summary>Published by the platform under EthyleneC2H4 (9)</summary>
 
 **[Local Valuation Compression](LocalValuationCompression/)**  
 [Lean](LocalValuationCompression/lean/Conjectures/LonelyRunner/LocalValuationCompression.lean) · [English PDF](LocalValuationCompression/proof.en.pdf) · [EN TeX](LocalValuationCompression/latex/main.en.tex) · [中文 PDF](LocalValuationCompression/proof.pdf) · [中文 TeX](LocalValuationCompression/latex/main.tex)  
@@ -28,6 +28,26 @@ Published by the platform under EthyleneC2H4 · [Platform publication](https://g
 **[A Weighted Short-Difference Certificate for Erdős #1191](E1191WeightedShortLagPrefixCertificate/)**  
 [Lean](E1191WeightedShortLagPrefixCertificate/lean/Conjectures/Erdos/E1191WeightedShortLagPrefixCertificate.lean) · [English PDF](E1191WeightedShortLagPrefixCertificate/proof.en.pdf) · [EN TeX](E1191WeightedShortLagPrefixCertificate/latex/main.en.tex) · [中文 PDF](E1191WeightedShortLagPrefixCertificate/proof.pdf) · [中文 TeX](E1191WeightedShortLagPrefixCertificate/latex/main.tex)  
 Published by the platform under EthyleneC2H4 · [Platform publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/3f5a99b61b559e661d4aadf54bf96bbf4de151e9)
+
+**[Real-Cutoff Row Defects and Triple Smoothness Density](SmoothTriplesRealRowsToTripleLimit/)**<br>
+[Lean](SmoothTriplesRealRowsToTripleLimit/lean/Conjectures/Erdos/SmoothTriplesRealRowsToTripleLimit.lean) · [English PDF](SmoothTriplesRealRowsToTripleLimit/proof.en.pdf) · [EN TeX](SmoothTriplesRealRowsToTripleLimit/latex/main.en.tex) · [中文 PDF](SmoothTriplesRealRowsToTripleLimit/proof.pdf) · [中文 TeX](SmoothTriplesRealRowsToTripleLimit/latex/main.tex)<br>
+G012 · Published by the platform under EthyleneC2H4 · [Platform publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e28ee451393065708c4ae5ab505a65887f5d7831) · [Task](https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-real-rows-to-triple-limit)
+
+**[Excess Measure for Three Harmonic Groups](ThreeHarmonicGroupsExcessMeasure/)**<br>
+[Lean](ThreeHarmonicGroupsExcessMeasure/lean/Conjectures/LonelyRunner/ThreeHarmonicGroupsExcessMeasure.lean) · [English PDF](ThreeHarmonicGroupsExcessMeasure/proof.en.pdf) · [EN TeX](ThreeHarmonicGroupsExcessMeasure/latex/main.en.tex) · [中文 PDF](ThreeHarmonicGroupsExcessMeasure/proof.pdf) · [中文 TeX](ThreeHarmonicGroupsExcessMeasure/latex/main.tex)<br>
+G013 · Published by the platform under EthyleneC2H4 · [Platform publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ad67c684023d28c5cbad458cf72634bf70b8348c) · [Task](https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-three-harmonic-groups-excess-measure)
+
+**[Prime Support of Products of Positive Powers](BealRadSupport/)**<br>
+[Lean](BealRadSupport/lean/Conjectures/Goldbach/BealRadSupport.lean) · [English PDF](BealRadSupport/proof.en.pdf) · [EN TeX](BealRadSupport/latex/main.en.tex) · [中文 PDF](BealRadSupport/proof.pdf) · [中文 TeX](BealRadSupport/latex/main.tex)<br>
+G015 · Published by the platform under EthyleneC2H4 · [Platform publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c575aa86bf97d4183a2f59c5c695de4b0a4f4bbd) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-beal-rad-support)
+
+**[A Semiprime Quadratic Criterion for Goldbach Representations](AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/)**<br>
+[Lean](AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/lean/Conjectures/Goldbach/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv.lean) · [English PDF](AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/proof.en.pdf) · [EN TeX](AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/latex/main.en.tex) · [中文 PDF](AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/proof.pdf) · [中文 TeX](AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/latex/main.tex)<br>
+G017 · Published by the platform under EthyleneC2H4 · [Platform publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/cedfa86efc157e8822a849d9c644c49088dcf535) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-agf-poly-semiprime-quadratic-reducibility-goldbach-equiv)
+
+**[Eventual Goldbach and an Orbit from Some Positive Start](LiJiaminEventualOrbitIff/)**<br>
+[Lean](LiJiaminEventualOrbitIff/lean/Conjectures/Goldbach/LiJiaminEventualOrbitIff.lean) · [English PDF](LiJiaminEventualOrbitIff/proof.en.pdf) · [EN TeX](LiJiaminEventualOrbitIff/latex/main.en.tex) · [中文 PDF](LiJiaminEventualOrbitIff/proof.pdf) · [中文 TeX](LiJiaminEventualOrbitIff/latex/main.tex)<br>
+G018 · Published by the platform under EthyleneC2H4 · [Platform publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d0bf7565cf58b4903b9c1cb99f1e6b23141fd743) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-jiamin-eventual-orbit-iff)
 
 </details>
 
@@ -160,6 +180,253 @@ Local reduction with a verified upstream input · [Upstream publication](https:/
 
 </details>
 
+## New local proofs and research progress
+
+Successive versions for the same target share a directory. Each note records its verified range, external computations or hypotheses, and submission outcome where applicable.
+
+<details>
+<summary>Independent proof with platform acceptance, superseded (3)</summary>
+
+**[A Common-Divisor Bound for Squarefree Kloosterman Sums](SquarefreeKloostermanCommonDivisor/)**<br>
+[Lean](SquarefreeKloostermanCommonDivisor/lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean) · [English PDF](SquarefreeKloostermanCommonDivisor/proof.en.pdf) · [EN TeX](SquarefreeKloostermanCommonDivisor/latex/main.en.tex) · [中文 PDF](SquarefreeKloostermanCommonDivisor/proof.pdf) · [中文 TeX](SquarefreeKloostermanCommonDivisor/latex/main.tex)<br>
+G015 · Independent proof with platform acceptance, superseded · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/59a5eb447b8d79e8ee46e54b35d171a7cc349209) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-squarefree-kloosterman-common-divisor)
+
+**[A Zero Criterion for Rationally Twisted Goldbach Sums](RationalTwistedGoldbachZeroTest/)**<br>
+[Lean](RationalTwistedGoldbachZeroTest/lean/Conjectures/Goldbach/RationalTwistedGoldbachZeroTest.lean) · [English PDF](RationalTwistedGoldbachZeroTest/proof.en.pdf) · [EN TeX](RationalTwistedGoldbachZeroTest/latex/main.en.tex) · [中文 PDF](RationalTwistedGoldbachZeroTest/proof.pdf) · [中文 TeX](RationalTwistedGoldbachZeroTest/latex/main.tex)<br>
+G016 · Independent proof with platform acceptance, superseded · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8e46e1a0f10359557de9f5d03ba4ace0472d89f1) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-rational-twisted-goldbach-zero-test)
+
+**[Goldbach Exceptions for a Moving Fourier Cutoff](RedMovingCutoffGoldbachExceptions/)**<br>
+[Lean](RedMovingCutoffGoldbachExceptions/lean/Conjectures/Goldbach/RedMovingCutoffGoldbachExceptions.lean) · [English PDF](RedMovingCutoffGoldbachExceptions/proof.en.pdf) · [EN TeX](RedMovingCutoffGoldbachExceptions/latex/main.en.tex) · [中文 PDF](RedMovingCutoffGoldbachExceptions/proof.pdf) · [中文 TeX](RedMovingCutoffGoldbachExceptions/latex/main.tex)<br>
+G016 · Independent proof with platform acceptance, superseded · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d3580173718b10e561f79bbb9183403471a752c8) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-moving-cutoff-goldbach-exceptions)
+
+</details>
+
+<details>
+<summary>Complete local proof (7)</summary>
+
+**[The Sparse Eleven-Coordinate Binary Grid](SparseElevenBinaryGrid/)**<br>
+[Lean](SparseElevenBinaryGrid/lean/Conjectures/LonelyRunner/SparseElevenBinaryGrid.lean) · [English PDF](SparseElevenBinaryGrid/proof.en.pdf) · [EN TeX](SparseElevenBinaryGrid/latex/main.en.tex) · [中文 PDF](SparseElevenBinaryGrid/proof.pdf) · [中文 TeX](SparseElevenBinaryGrid/latex/main.tex)<br>
+G009 · Complete local proof · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/55f50b18638231ac30751967727f703d6e03c08f) · [Task](https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-sparse-eleven-binary-grid)
+
+**[A Finite Overlap Penalty for Consecutive Triples](SmoothTriplesOverlapPenalty/)**<br>
+[Lean](SmoothTriplesOverlapPenalty/lean/Conjectures/Erdos/SmoothTriplesOverlapPenalty.lean) · [English PDF](SmoothTriplesOverlapPenalty/proof.en.pdf) · [EN TeX](SmoothTriplesOverlapPenalty/latex/main.en.tex) · [中文 PDF](SmoothTriplesOverlapPenalty/proof.pdf) · [中文 TeX](SmoothTriplesOverlapPenalty/latex/main.tex)<br>
+G011 · Complete local proof · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/9e6c312e04fa71a3c3f5d574261da58a3de08b42) · [Task](https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-overlap-penalty)
+
+**[Private Prime Support in Logarithmically Many Shifts](LinnikLogarithmicPrivateSupport/)**<br>
+[Lean](LinnikLogarithmicPrivateSupport/lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean) · [English PDF](LinnikLogarithmicPrivateSupport/proof.en.pdf) · [EN TeX](LinnikLogarithmicPrivateSupport/latex/main.en.tex) · [中文 PDF](LinnikLogarithmicPrivateSupport/proof.pdf) · [中文 TeX](LinnikLogarithmicPrivateSupport/latex/main.tex)<br>
+G012 · Complete local proof · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/be91ac27d7a8efb00c056698a7a4a8b70402e5d1) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-linnik-logarithmic-private-support)
+
+**[Sidon Residue Energy with Adaptive Moduli](SidonAdaptiveModuliResidueEnergy/)**<br>
+[Lean](SidonAdaptiveModuliResidueEnergy/lean/Conjectures/Erdos/SidonAdaptiveModuliResidueEnergy.lean) · [English PDF](SidonAdaptiveModuliResidueEnergy/proof.en.pdf) · [EN TeX](SidonAdaptiveModuliResidueEnergy/latex/main.en.tex) · [中文 PDF](SidonAdaptiveModuliResidueEnergy/proof.pdf) · [中文 TeX](SidonAdaptiveModuliResidueEnergy/latex/main.tex)<br>
+G013 · Complete local proof · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8575b510081328607a408839ea9f426eca8bf5fe) · [Task](https://www.goldbach.tech/api/v1/tasks/L-erdos-sidon-adaptive-moduli-residue-energy)
+
+**[A Common Safe Seed for Two Consecutive Drifts](ConsecutiveDriftsAdmitASafeSeed/)**<br>
+[Lean](ConsecutiveDriftsAdmitASafeSeed/lean/Conjectures/LonelyRunner/ConsecutiveDriftsAdmitASafeSeed.lean) · [English PDF](ConsecutiveDriftsAdmitASafeSeed/proof.en.pdf) · [EN TeX](ConsecutiveDriftsAdmitASafeSeed/latex/main.en.tex) · [中文 PDF](ConsecutiveDriftsAdmitASafeSeed/proof.pdf) · [中文 TeX](ConsecutiveDriftsAdmitASafeSeed/latex/main.tex)<br>
+G013 · Complete local proof · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/be5228433eb5deab531f09f164711524ce2903de) · [Task](https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-consecutive-drifts-admit-a-safe-seed)
+
+**[The Five-Strip Prefix Bound Modulo 443](FivePrefixBoundForDistinctUndoubledStrips/)**<br>
+[Lean](FivePrefixBoundForDistinctUndoubledStrips/lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean) · [English PDF](FivePrefixBoundForDistinctUndoubledStrips/proof.en.pdf) · [EN TeX](FivePrefixBoundForDistinctUndoubledStrips/latex/main.en.tex) · [中文 PDF](FivePrefixBoundForDistinctUndoubledStrips/proof.pdf) · [中文 TeX](FivePrefixBoundForDistinctUndoubledStrips/latex/main.tex)<br>
+G014 · Complete local proof · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a8a8db0d87de2f782c08e732ac3fbfd6c42e85d8) · [Task](https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-five-prefix-bound-for-distinct-undoubled-strips)
+
+**[The Orbit from Seven and Strong Goldbach](LiJiaminSevenOrbitIff/)**<br>
+[Lean](LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean) · [English PDF](LiJiaminSevenOrbitIff/proof.en.pdf) · [EN TeX](LiJiaminSevenOrbitIff/latex/main.en.tex) · [中文 PDF](LiJiaminSevenOrbitIff/proof.pdf) · [中文 TeX](LiJiaminSevenOrbitIff/latex/main.tex)<br>
+G018 · Complete local proof · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b87249f48a48846813581f81290b34f189615af1) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-jiamin-seven-orbit-iff)
+
+</details>
+
+<details>
+<summary>Complete proof of a proposed statement, locally checked (11)</summary>
+
+**[Four-Phase Extraction for a Complex Matrix](LiLiuSampleFourPhaseExtraction/)**<br>
+[Lean](LiLiuSampleFourPhaseExtraction/lean/Conjectures/Goldbach/LiLiuSampleFourPhaseExtraction.lean) · [English PDF](LiLiuSampleFourPhaseExtraction/proof.en.pdf) · [EN TeX](LiLiuSampleFourPhaseExtraction/latex/main.en.tex) · [中文 PDF](LiLiuSampleFourPhaseExtraction/proof.pdf) · [中文 TeX](LiLiuSampleFourPhaseExtraction/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked
+
+**[Image Energy Controls a Hilbert Spectral Tail](LiLiuCImageEnergyTailBridge/)**<br>
+[Lean](LiLiuCImageEnergyTailBridge/lean/Conjectures/Goldbach/LiLiuCImageEnergyTailBridge.lean) · [English PDF](LiLiuCImageEnergyTailBridge/proof.en.pdf) · [EN TeX](LiLiuCImageEnergyTailBridge/latex/main.en.tex) · [中文 PDF](LiLiuCImageEnergyTailBridge/proof.pdf) · [中文 TeX](LiLiuCImageEnergyTailBridge/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked
+
+**[The Rational Normal-Equation Residual](LiLiuWindowRationalNormalResidual/)**<br>
+[Lean](LiLiuWindowRationalNormalResidual/lean/Conjectures/Goldbach/LiLiuWindowRationalNormalResidual.lean) · [English PDF](LiLiuWindowRationalNormalResidual/proof.en.pdf) · [EN TeX](LiLiuWindowRationalNormalResidual/latex/main.en.tex) · [中文 PDF](LiLiuWindowRationalNormalResidual/proof.pdf) · [中文 TeX](LiLiuWindowRationalNormalResidual/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked
+
+**[The Exact Chebyshev Gap Maximum and the Pan Prime-Power Correction](FrontierPanPrimePowerCorrectionOneLog/)**<br>
+[Lean](FrontierPanPrimePowerCorrectionOneLog/lean/FrontierPanPrimePowerCorrectionOneLog.lean) · [English PDF](FrontierPanPrimePowerCorrectionOneLog/proof.en.pdf) · [EN TeX](FrontierPanPrimePowerCorrectionOneLog/latex/main.en.tex) · [中文 PDF](FrontierPanPrimePowerCorrectionOneLog/proof.pdf) · [中文 TeX](FrontierPanPrimePowerCorrectionOneLog/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-prime-power-correction-one-log)
+
+**[Odd-Part Prime Reflection in the Pan Sum](FrontierPanOddPrimeReflections/)**<br>
+[Lean](FrontierPanOddPrimeReflections/lean/FrontierPanOddPrimeReflections.lean) · [English PDF](FrontierPanOddPrimeReflections/proof.en.pdf) · [EN TeX](FrontierPanOddPrimeReflections/latex/main.en.tex) · [中文 PDF](FrontierPanOddPrimeReflections/proof.pdf) · [中文 TeX](FrontierPanOddPrimeReflections/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-odd-prime-reflections)
+
+**[Signed Pan Tails at Positive Parameters](FrontierPanPositiveSignedTails/)**<br>
+[Lean](FrontierPanPositiveSignedTails/lean/FrontierPanPositiveSignedTails.lean) · [English PDF](FrontierPanPositiveSignedTails/proof.en.pdf) · [EN TeX](FrontierPanPositiveSignedTails/latex/main.en.tex) · [中文 PDF](FrontierPanPositiveSignedTails/proof.pdf) · [中文 TeX](FrontierPanPositiveSignedTails/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-positive-signed-tails)
+
+**[A Cubic Lower Bound for the GN45 Ladder Recurrence](Gn45LadderCubicBound/)**<br>
+[Lean](Gn45LadderCubicBound/lean/Gn45LadderCubicBound.lean) · [English PDF](Gn45LadderCubicBound/proof.en.pdf) · [EN TeX](Gn45LadderCubicBound/latex/main.en.tex) · [中文 PDF](Gn45LadderCubicBound/proof.pdf) · [中文 TeX](Gn45LadderCubicBound/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-cubic-bound)
+
+**[Transferring a Dyadic Mean Square to GN45 Failure Counts](Gn45LadderMeanSquareTransfer/)**<br>
+[Lean](Gn45LadderMeanSquareTransfer/lean/Gn45LadderMeanSquareTransfer.lean) · [English PDF](Gn45LadderMeanSquareTransfer/proof.en.pdf) · [EN TeX](Gn45LadderMeanSquareTransfer/latex/main.en.tex) · [中文 PDF](Gn45LadderMeanSquareTransfer/proof.pdf) · [中文 TeX](Gn45LadderMeanSquareTransfer/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-mean-square-transfer)
+
+**[Counting Successful GN45 Centers from Prime Counts](Gn45LadderPrimeCount/)**<br>
+[Lean](Gn45LadderPrimeCount/lean/Gn45LadderPrimeCount.lean) · [English PDF](Gn45LadderPrimeCount/proof.en.pdf) · [EN TeX](Gn45LadderPrimeCount/latex/main.en.tex) · [中文 PDF](Gn45LadderPrimeCount/proof.pdf) · [中文 TeX](Gn45LadderPrimeCount/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-prime-count)
+
+**[The Singular-Series Product in a GN45 Window](Gn45LadderSingularProduct/)**<br>
+[Lean](Gn45LadderSingularProduct/lean/Gn45LadderSingularProduct.lean) · [English PDF](Gn45LadderSingularProduct/proof.en.pdf) · [EN TeX](Gn45LadderSingularProduct/latex/main.en.tex) · [中文 PDF](Gn45LadderSingularProduct/proof.pdf) · [中文 TeX](Gn45LadderSingularProduct/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-singular-product)
+
+**[A Successful GN45 Center Near a Prime Sum](Gn45NearbyPrimeSum/)**<br>
+[Lean](Gn45NearbyPrimeSum/lean/Gn45NearbyPrimeSum.lean) · [English PDF](Gn45NearbyPrimeSum/proof.en.pdf) · [EN TeX](Gn45NearbyPrimeSum/latex/main.en.tex) · [中文 PDF](Gn45NearbyPrimeSum/proof.pdf) · [中文 TeX](Gn45NearbyPrimeSum/latex/main.tex)<br>
+G018 · Complete proof of a proposed statement, locally checked · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-nearby-prime-sum)
+
+</details>
+
+<details>
+<summary>Verified partial result (9)</summary>
+
+**[Li's S2 Lower Bound and the High-Modulus Input](WeakChenLi2026S2SieveLower/)**<br>
+[Lean](WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean) · [English PDF](WeakChenLi2026S2SieveLower/proof.en.pdf) · [EN TeX](WeakChenLi2026S2SieveLower/latex/main.en.tex) · [中文 PDF](WeakChenLi2026S2SieveLower/proof.pdf) · [中文 TeX](WeakChenLi2026S2SieveLower/latex/main.tex)<br>
+G010 · Verified partial result · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c932d6433d35d09441b31cff61dcb953a4fe1dc5) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-li2026-s2-sieve-lower)
+
+**[Branch and Reachability Checks for an 18-State Candidate](Tm18BranchAudit/)**<br>
+[Lean](Tm18BranchAudit/lean/Tm18BranchAudit.lean) · [English PDF](Tm18BranchAudit/proof.en.pdf) · [EN TeX](Tm18BranchAudit/latex/main.en.tex) · [中文 PDF](Tm18BranchAudit/proof.pdf) · [中文 TeX](Tm18BranchAudit/latex/main.tex)<br>
+G015 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach18-behavior-challenge)
+
+**[Cutoff Replacement in the Left Affine Mixed Term](SurplusAffineMixedLeft/)**<br>
+[Lean](SurplusAffineMixedLeft/lean/Conjectures/Goldbach/SurplusAffineMixedLeft.lean) · [English PDF](SurplusAffineMixedLeft/proof.en.pdf) · [EN TeX](SurplusAffineMixedLeft/latex/main.en.tex) · [中文 PDF](SurplusAffineMixedLeft/proof.pdf) · [中文 TeX](SurplusAffineMixedLeft/latex/main.tex)<br>
+G018 · Verified partial result · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b0a930c2d93536305cfa1b40c4a899ac57e4dc81) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-mixed-left)
+
+**[Boundary Reduction for the DSW Short-Frequency Kernel](DswStepCuspShortBlock/)**<br>
+[Lean](DswStepCuspShortBlock/lean/ProductBoundary.lean) · [English PDF](DswStepCuspShortBlock/proof.en.pdf) · [EN TeX](DswStepCuspShortBlock/latex/main.en.tex) · [中文 PDF](DswStepCuspShortBlock/proof.pdf) · [中文 TeX](DswStepCuspShortBlock/latex/main.tex)<br>
+G018 · Verified partial result · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e5bf4bd78b824f3233f7a38684cce56a3e9006b5) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-dsw-step-cusp-short-block)
+
+**[The BMOR Small-Modulus Bound: Certified Ranges and the Full Entry](BmorPsiPerQSmall/)**<br>
+[Lean](BmorPsiPerQSmall/lean/Conjectures/Goldbach/BmorPsiPerQSmall.lean) · [English PDF](BmorPsiPerQSmall/proof.en.pdf) · [EN TeX](BmorPsiPerQSmall/latex/main.en.tex) · [中文 PDF](BmorPsiPerQSmall/proof.pdf) · [中文 TeX](BmorPsiPerQSmall/latex/main.tex)<br>
+G018 · Verified partial result · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/66b452fa369adb4c245e5b6e2fad784b04d027cf) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-psi-per-q-small)
+
+**[BKLNW Table 8: Zero Disks and the Last Forty-Nine Rows](BklnwTable8RowBounds/)**<br>
+[Lean](BklnwTable8RowBounds/lean/Delivery.lean) · [English PDF](BklnwTable8RowBounds/proof.en.pdf) · [EN TeX](BklnwTable8RowBounds/latex/main.en.tex) · [中文 PDF](BklnwTable8RowBounds/proof.pdf) · [中文 TeX](BklnwTable8RowBounds/latex/main.tex)<br>
+G018 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-bklnw-table8-row-bounds)
+
+**[A Common Exceptional Set for Six Deep-Arc Correlations](SixPairCorrelationExceptionalSet/)**<br>
+[Lean](SixPairCorrelationExceptionalSet/lean/SixPairs.lean) · [English PDF](SixPairCorrelationExceptionalSet/proof.en.pdf) · [EN TeX](SixPairCorrelationExceptionalSet/latex/main.en.tex) · [中文 PDF](SixPairCorrelationExceptionalSet/proof.pdf) · [中文 TeX](SixPairCorrelationExceptionalSet/latex/main.tex)<br>
+G018 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-type2-b1-b1)
+
+**[TH-8002 Exact Moment Weights and Unconditional Exception Bounds](HeckeMomentShadow/)**<br>
+[Lean](HeckeMomentShadow/lean/WeightDelta.lean) · [English PDF](HeckeMomentShadow/proof.en.pdf) · [EN TeX](HeckeMomentShadow/latex/main.en.tex) · [中文 PDF](HeckeMomentShadow/proof.pdf) · [中文 TeX](HeckeMomentShadow/latex/main.tex)<br>
+G018 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-a-hecke-moment-shadow)
+
+**[Two-Step Cycles of a 17-State Blank-Tape Machine](TmGoldbach17BlankSearch/)**<br>
+[Lean](TmGoldbach17BlankSearch/lean/Cycle17.lean) · [English PDF](TmGoldbach17BlankSearch/proof.en.pdf) · [EN TeX](TmGoldbach17BlankSearch/latex/main.en.tex) · [中文 PDF](TmGoldbach17BlankSearch/proof.pdf) · [中文 TeX](TmGoldbach17BlankSearch/latex/main.tex)<br>
+G018 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach17-blank-search)
+
+</details>
+
+<details>
+<summary>Finite range with recorded computation and formal checks (4)</summary>
+
+**[Büthe Table 1: Jump-Point Reduction and the First Sixteen Rows](ButheTable1RowBounds/)**<br>
+[Lean](ButheTable1RowBounds/lean/TableReduction.lean) · [English PDF](ButheTable1RowBounds/proof.en.pdf) · [EN TeX](ButheTable1RowBounds/latex/main.en.tex) · [中文 PDF](ButheTable1RowBounds/proof.pdf) · [中文 TeX](ButheTable1RowBounds/latex/main.tex)<br>
+G018 · Finite range with recorded computation and formal checks · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-buthe-table1-row-bounds)
+
+**[The Sharp Square-Root Constant for Chebyshev Errors in Progressions](BmorThm19PsiSqrt/)**<br>
+[Lean](BmorThm19PsiSqrt/lean/Conjectures/Goldbach/BmorSqrtInitialMillion.lean) · [English PDF](BmorThm19PsiSqrt/proof.en.pdf) · [EN TeX](BmorThm19PsiSqrt/latex/main.en.tex) · [中文 PDF](BmorThm19PsiSqrt/proof.pdf) · [中文 TeX](BmorThm19PsiSqrt/latex/main.tex)<br>
+G018 · Finite range with recorded computation and formal checks · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-9-psi-sqrt)
+
+**[Kernel Certificates for the First 1,015,746 GN45 Centers](Gn45CertifiedFiniteInterval/)**<br>
+[Lean](Gn45CertifiedFiniteInterval/lean/Attach3.lean) · [English PDF](Gn45CertifiedFiniteInterval/proof.en.pdf) · [EN TeX](Gn45CertifiedFiniteInterval/latex/main.en.tex) · [中文 PDF](Gn45CertifiedFiniteInterval/proof.pdf) · [中文 TeX](Gn45CertifiedFiniteInterval/latex/main.tex)<br>
+G018 · Finite range with recorded computation and formal checks · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-even-set-disc)
+
+**[An Independent Quotient Recurrence for Prime Counts and Chebyshev Functions](WeightedLegendrePrimeCounts/)**<br>
+[Lean](WeightedLegendrePrimeCounts/lean/WeightedLegendre.lean) · [English PDF](WeightedLegendrePrimeCounts/proof.en.pdf) · [EN TeX](WeightedLegendrePrimeCounts/latex/main.en.tex) · [中文 PDF](WeightedLegendrePrimeCounts/proof.pdf) · [中文 TeX](WeightedLegendrePrimeCounts/latex/main.tex)<br>
+G018 · Finite range with recorded computation and formal checks
+
+</details>
+
+<details>
+<summary>Formal reduction with explicit inputs (16)</summary>
+
+**[Transfer of Two Centered Twist Losses](LiLiuSplitCenteredTwoLossTransfer/)**<br>
+[Lean](LiLiuSplitCenteredTwoLossTransfer/lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean) · [English PDF](LiLiuSplitCenteredTwoLossTransfer/proof.en.pdf) · [EN TeX](LiLiuSplitCenteredTwoLossTransfer/latex/main.en.tex) · [中文 PDF](LiLiuSplitCenteredTwoLossTransfer/proof.pdf) · [中文 TeX](LiLiuSplitCenteredTwoLossTransfer/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs
+
+**[The Fifteen-Component Buchstab Pair-B Reduction](BuchstabPairBReduction/)**<br>
+[Lean](BuchstabPairBReduction/lean/BuchstabPairBReduction.lean) · [English PDF](BuchstabPairBReduction/proof.en.pdf) · [EN TeX](BuchstabPairBReduction/latex/main.en.tex) · [中文 PDF](BuchstabPairBReduction/proof.pdf) · [中文 TeX](BuchstabPairBReduction/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-buchstab-d1a-wu-pair-b-term-bounds)
+
+**[A Common Rough-Factor Error Budget and a Six-Input Lower Bound](RoughSixCommonBudget/)**<br>
+[Lean](RoughSixCommonBudget/lean/RoughSix.lean) · [English PDF](RoughSixCommonBudget/proof.en.pdf) · [EN TeX](RoughSixCommonBudget/latex/main.en.tex) · [中文 PDF](RoughSixCommonBudget/proof.pdf) · [中文 TeX](RoughSixCommonBudget/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs
+
+**[Two-Block Rough Shifts and the Exceptional-Set Input](RoughShiftExceptionalSet/)**<br>
+[Lean](RoughShiftExceptionalSet/lean/ExplicitBands.lean) · [English PDF](RoughShiftExceptionalSet/proof.en.pdf) · [EN TeX](RoughShiftExceptionalSet/latex/main.en.tex) · [中文 PDF](RoughShiftExceptionalSet/proof.pdf) · [中文 TeX](RoughShiftExceptionalSet/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0fd0ff43d196dd206383b047a65c724150fe468d) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-rough-shift-exceptional-set)
+
+**[The BMOR Blanket Bound and Its Finite-to-Analytic Joins](BmorThm11PsiBlanket/)**<br>
+[Lean](BmorThm11PsiBlanket/lean/CombinedEstimate.lean) · [English PDF](BmorThm11PsiBlanket/proof.en.pdf) · [EN TeX](BmorThm11PsiBlanket/latex/main.en.tex) · [中文 PDF](BmorThm11PsiBlanket/proof.pdf) · [中文 TeX](BmorThm11PsiBlanket/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-1-psi-blanket)
+
+**[A Progression Error Bound with Variable Smoothing Width](BmorVariableWidthSmoothing/)**<br>
+[Lean](BmorVariableWidthSmoothing/lean/TwoResults.lean) · [English PDF](BmorVariableWidthSmoothing/proof.en.pdf) · [EN TeX](BmorVariableWidthSmoothing/latex/main.en.tex) · [中文 PDF](BmorVariableWidthSmoothing/proof.pdf) · [中文 TeX](BmorVariableWidthSmoothing/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs
+
+**[The Main Term in the Li–Liu Short-Divisor Ramp](LiLiuRampFloor/)**<br>
+[Lean](LiLiuRampFloor/lean/RampApplied.lean) · [English PDF](LiLiuRampFloor/proof.en.pdf) · [EN TeX](LiLiuRampFloor/latex/main.en.tex) · [中文 PDF](LiLiuRampFloor/proof.pdf) · [中文 TeX](LiLiuRampFloor/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b7456ec48edea00921c59fa82074b4f02a97aba2) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-liu-ramp-floor)
+
+**[Discrete Matrix Estimates for the B12 Wide-Arc Correction](B12FrozenWideLambdaCorrection/)**<br>
+[Lean](B12FrozenWideLambdaCorrection/lean/Energy.lean) · [English PDF](B12FrozenWideLambdaCorrection/proof.en.pdf) · [EN TeX](B12FrozenWideLambdaCorrection/latex/main.en.tex) · [中文 PDF](B12FrozenWideLambdaCorrection/proof.pdf) · [中文 TeX](B12FrozenWideLambdaCorrection/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/13de6120b06aefde56db14db14403cce263c4a52) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b12-frozen-wide-lambda-correction)
+
+**[An Exceptional-Set Bound for the B12 Bilateral Residual](B12CenteredBoundaryBilateralResidual/)**<br>
+[Lean](B12CenteredBoundaryBilateralResidual/lean/FrozenInputs.lean) · [English PDF](B12CenteredBoundaryBilateralResidual/proof.en.pdf) · [EN TeX](B12CenteredBoundaryBilateralResidual/latex/main.en.tex) · [中文 PDF](B12CenteredBoundaryBilateralResidual/proof.pdf) · [中文 TeX](B12CenteredBoundaryBilateralResidual/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-b12-centered-boundary-bilateral-residual)
+
+**[The Pan W1 Half-Cutoff Equivalence and a Common Exceptional Set](FrontierPanW1PointwiseOneSided/)**<br>
+[Lean](FrontierPanW1PointwiseOneSided/lean/PanRare.lean) · [English PDF](FrontierPanW1PointwiseOneSided/proof.en.pdf) · [EN TeX](FrontierPanW1PointwiseOneSided/latex/main.en.tex) · [中文 PDF](FrontierPanW1PointwiseOneSided/proof.pdf) · [中文 TeX](FrontierPanW1PointwiseOneSided/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-w1-pointwise-one-sided)
+
+**[A Mean-Square Goldbach Estimate and the Full Euler Product](GoldbachWeightedMeanSquare/)**<br>
+[Lean](GoldbachWeightedMeanSquare/lean/GoldbachMean.lean) · [English PDF](GoldbachWeightedMeanSquare/proof.en.pdf) · [EN TeX](GoldbachWeightedMeanSquare/latex/main.en.tex) · [中文 PDF](GoldbachWeightedMeanSquare/proof.pdf) · [中文 TeX](GoldbachWeightedMeanSquare/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs
+
+**[The GN45 Disk: A Finite Coefficient Test and the Pan Interface](Gn45EvenSetDisc/)**<br>
+[Lean](Gn45EvenSetDisc/lean/DiscReduction.lean) · [English PDF](Gn45EvenSetDisc/proof.en.pdf) · [EN TeX](Gn45EvenSetDisc/latex/main.en.tex) · [中文 PDF](Gn45EvenSetDisc/proof.pdf) · [中文 TeX](Gn45EvenSetDisc/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-even-set-disc)
+
+**[Success Counts and a Failure Set for the GN45 Colored Ladder](Gn45ColoredLadderFreeEnergy/)**<br>
+[Lean](Gn45ColoredLadderFreeEnergy/lean/LadderExplicitCount.lean) · [English PDF](Gn45ColoredLadderFreeEnergy/proof.en.pdf) · [EN TeX](Gn45ColoredLadderFreeEnergy/latex/main.en.tex) · [中文 PDF](Gn45ColoredLadderFreeEnergy/proof.pdf) · [中文 TeX](Gn45ColoredLadderFreeEnergy/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-colored-ladder-free-energy)
+
+**[Negative Real Roots for the GN45 Damped Window](Gn45DampedRealRootedWindow/)**<br>
+[Lean](Gn45DampedRealRootedWindow/lean/DampedCriterion.lean) · [English PDF](Gn45DampedRealRootedWindow/proof.en.pdf) · [EN TeX](Gn45DampedRealRootedWindow/latex/main.en.tex) · [中文 PDF](Gn45DampedRealRootedWindow/proof.pdf) · [中文 TeX](Gn45DampedRealRootedWindow/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-damped-real-rooted-window)
+
+**[TH-8003 Signed Residuals with Five Fixed Symmetric Powers](HeckeSignedResidual/)**<br>
+[Lean](HeckeSignedResidual/lean/FiberFinal.lean) · [English PDF](HeckeSignedResidual/proof.en.pdf) · [EN TeX](HeckeSignedResidual/latex/main.en.tex) · [中文 PDF](HeckeSignedResidual/proof.pdf) · [中文 TeX](HeckeSignedResidual/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-b-hecke-signed-residual)
+
+**[Three Consequences of the Hecke Small-Modulus Sign Prefix](HeckeSmallModulusPrefixReduction/)**<br>
+[Lean](HeckeSmallModulusPrefixReduction/lean/FiberChain.lean) · [English PDF](HeckeSmallModulusPrefixReduction/proof.en.pdf) · [EN TeX](HeckeSmallModulusPrefixReduction/latex/main.en.tex) · [中文 PDF](HeckeSmallModulusPrefixReduction/proof.pdf) · [中文 TeX](HeckeSmallModulusPrefixReduction/latex/main.tex)<br>
+G018 · Formal reduction with explicit inputs · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-blue-hecke-small-modulus-sign-prefixes)
+
+</details>
+
+<details>
+<summary>Rejected submission with a local import repair (2)</summary>
+
+**[The Six-Term Affine Surplus Identity](SurplusAffineIdentity/)**<br>
+[Lean](SurplusAffineIdentity/lean/Conjectures/Goldbach/SurplusAffineIdentity.lean) · [English PDF](SurplusAffineIdentity/proof.en.pdf) · [EN TeX](SurplusAffineIdentity/latex/main.en.tex) · [中文 PDF](SurplusAffineIdentity/proof.pdf) · [中文 TeX](SurplusAffineIdentity/latex/main.tex)<br>
+G018 · Rejected submission with a local import repair · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d705401d90b3ad0222a507a2c4e34b684b2034f3) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-identity)
+
+**[From the Affine Identity to a One-Sided Surplus Bound](SurplusAffineTransfer/)**<br>
+[Lean](SurplusAffineTransfer/lean/Conjectures/Goldbach/SurplusAffineTransfer.lean) · [English PDF](SurplusAffineTransfer/proof.en.pdf) · [EN TeX](SurplusAffineTransfer/latex/main.en.tex) · [中文 PDF](SurplusAffineTransfer/proof.pdf) · [中文 TeX](SurplusAffineTransfer/latex/main.tex)<br>
+G018 · Rejected submission with a local import repair · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/5da8a7f86e1342bdd968bee3596dfc6c68481de6) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-transfer)
+
+</details>
+
 ## Reading the provenance
 
 [proofs.json](proofs.json) records the main Lean declarations, originating commits, and SHA-256 hashes of the Lean files. Publication links point to the published upstream versions. The Lean column links to the archived source.
@@ -178,6 +445,8 @@ python3 check-lean.py LocalValuationCompression --upstream ../goldbach-upstream
 ```
 
 An existing upstream checkout works if it contains the pinned revision and has the matching Mathlib cache. Replace `LocalValuationCompression` with the result's directory name. The first build of a result that imports substantial upstream modules may take longer.
+
+New entries record their own `upstream_revision`. The archive runner covers entries marked `archive_replay: true`. The manifest and notes record the source layout, version and scope of verification for the other entries.
 
 ## Build the PDFs
 

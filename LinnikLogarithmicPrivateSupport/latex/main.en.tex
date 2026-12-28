@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Private Prime Support in Logarithmically Many Shifts}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Private Prime Support in Logarithmically Many Shifts},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For shifts $u-2^k$ of a large odd integer, use $J=\lfloor\delta^2\log X/(8\log2)\rfloor$. Under the prescribed integer $abc$ input, most shifts have private odd-exponent prime product at least $X^{1-\delta}$. The bad fraction is bounded by $\delta$. \cite{source}
+\section{Proof reconstruction}
+Split the odd-exponent kernel of each shift into private primes and primes shared across the list. If $p$ occurs in two shifts, their difference makes $p$ divide $2^j-1$ for the index difference $j$. Let $d_p$ be its least positive return spacing. All occurrences of $p$ then lie in one class modulo $d_p$.
+
+The lemma \path{shared_budget} groups primes by $d_p$ and bounds their product within each group by $2^{d_p}-1$. Exchanging the index count with the logarithmic prime weights gives a total loss bound. The $abc$ input supplies a lower bound on each odd-exponent kernel. Removing the shared part leaves the private support. Charging the total loss to the bad indices proves the required fraction. \cite{source,provenance}
+\section{Scope and verification}
+The frozen theorem takes the integer $abc$ input explicitly. The desk closed before this independent Lean derivation was submitted. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.LinnikLogarithmicPrivateSupport}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LinnikLogarithmicPrivateSupport/lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean#L283}{\path{shared_budget}}
+\begin{Verbatim}
+theorem shared_budget : budgetProp := by
+  intro u J ho _ hu
+  rw [by_prime,<- sum_fiberwise_of_maps_to (s := allP u J) (t := Icc 1 J) (g := ord)
+    (fun p hp => (order_data ho hu hp).1)]
+  refine (sum_le_sum (fun d hd => order_cost ho hu d hd)).trans ?_
+  rw [sum_const,nsmul_eq_mul,Nat.card_Icc,Nat.add_sub_cancel]
+  exact le_of_eq (by ring)
+
+end
+end ShiftBudget
+open ShiftBudget Finset Filter Real
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LinnikLogarithmicPrivateSupport/lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean#L295}{\path{Conjectures.Goldbach.LinnikLogarithmicPrivateSupport}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LinnikLogarithmicPrivateSupport : (by
+  classical
+  exact
+    let privatePart := fun u J k : Nat =>
+      let m := u-2^k
+      (m.primeFactors.filter fun p => Odd (m.factorization p)  /\ 
+        forall  i  in  Finset.Icc 1 J, i != k  ->  not  p  dvd  (u-2^i)).prod id
+    let len := fun (delta : Real) (x : Nat) => floor(delta^2 * Real.log (x : Real) / (8 * Real.log 2))<U+208A>
+    let good := fun (delta : Real) (x u : Nat) =>
+      ((1-delta)*(len delta x : Real) <=
+        (((Finset.Icc 1 (len delta x)).filter fun k =>
+           (x : Real)^(1-delta) <= (privatePart u (len delta x) k : Real)).card : Real))
+    let rad : Nat  ->  Nat := fun n => n.primeFactors.prod (fun p => p)
+    (forall  epsilon : Real, 0 < epsilon  ->  exists  C : Real, 0 < C  /\  forall  x y : Nat,
+      0 < x  ->  0 < y  ->  Nat.Coprime x y  -> 
+        ((x+y : Nat) : Real) <= C * (rad (x*y*(x+y)) : Real)^(1+epsilon))  -> 
+-- ...
+\end{Verbatim}
+Originating commit \path{d6c8cb2e41dfb2e041da72744b53542fcb8314fa}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G012/goldbach-327-check.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LinnikLogarithmicPrivateSupport/lean/Conjectures/Goldbach/LinnikLogarithmicPrivateSupport.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-linnik-logarithmic-private-support}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/be91ac27d7a8efb00c056698a7a4a8b70402e5d1}{Source}.
+\bibitem{ref1} Fixed-length radical comparison. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/2df9bc2114cdc2528ec62de272ed206fc977d2f6}{Source}.
+\end{thebibliography}
+\end{document}

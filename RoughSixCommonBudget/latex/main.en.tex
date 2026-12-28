@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Common Rough-Factor Error Budget and a Six-Input Lower Bound}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Common Rough-Factor Error Budget and a Six-Input Lower Bound},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The shared local budget controls exceptional weights for layers with two through seven prime factors, counted with multiplicity. With six additional estimates, the formal reduction gives at least $(.0006-\varepsilon)Y_N$ ordered prime-pair representations. \cite{source}
+\section{Proof reconstruction}
+Bound the second difference of the positive-square function by $8xy$. Each further difference at most doubles the bound, yielding $256xy$ through seven steps. Pay for nonsquarefree, noncoprime and short-end exceptions with the accepted uniform estimate. In the remaining small-first-factor case, choose the least $j$ with $4^j\log p_2/\log N\ge1$. The pointwise bound has the factor $8192z8^{-j}$, and the zero-frequency sieve costs $4^j$, leaving the summable $2^{-j}$.
+
+The three-factor price is $1.2831=0.852+0.254889+0.176211$ and the seven-factor price is $0.0397$. Reflection cancels the four- and six-factor layers, and the five-factor difference is nonpositive. Subtracting these prices and $2.2466$ from the net mass $3.57$ leaves exactly $0.0006$. \cite{source,provenance}
+\section{Scope and verification}
+The common exceptional budget was compiled with its real dependencies. The conditional lower bound retains the joint mass, the long residual, two seven-factor estimates, and two three-factor estimates as explicit inputs. \cite{provenance}
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Net.six_to_even}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSixCommonBudget/lean/RoughSix.lean#L1054}{\path{improved}}
+\begin{Verbatim}
+theorem improved (k : Known) (b : SmallMass) (h<U+2080> : Long) (h<U+2081> : SevenFirst)
+    (h<U+2082> : SevenThree) (h<U+2083> : TripLong) (h<U+2084> : TripTri) (h<U+2085> : Joint) : StrongConclusion := by
+  have hz := six_inputs k b h<U+2080> h<U+2081> h<U+2082> h<U+2083> h<U+2084> h<U+2085>
+  unfold Output at hz
+  rw [show (3.57:Real)-2.2466-1.2831-0.0397 = 0.0006 by norm_num] at hz
+  exact hz
+
+end G018Net
+
+#print axioms G018Net.improved
+
+namespace G018Net
+open G018Rough
+
+-- Counting ordered summands in [2,N) gives a direct eventual representation.
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSixCommonBudget/lean/RoughSix.lean#L1093}{\path{six_to_even}}
+\begin{Verbatim}
+theorem six_to_even (k : Known) (h<U+2080> : Long) (h<U+2081> : SevenFirst) (h<U+2082> : SevenThree)
+    (h<U+2083> : TripLong) (h<U+2084> : TripTri) (h<U+2085> : Joint) : positive :=
+  representation MV.tailConstant_pos
+    (improved k Conjectures.Goldbach.RoughThreeSevenSharedBadMass h<U+2080> h<U+2081> h<U+2082> h<U+2083> h<U+2084> h<U+2085>)
+
+end G018Net
+
+#print axioms G018Net.six_to_even
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Rough/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/RoughSix.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSixCommonBudget/lean/RoughSix.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\end{thebibliography}
+\end{document}

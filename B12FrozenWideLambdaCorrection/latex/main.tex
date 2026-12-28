@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{B12 宽弧修正的离散矩阵估计}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={B12 宽弧修正的离散矩阵估计},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+冻结问题所需的宽弧 von Mangoldt 修正，可分拆成同余分组的矩阵预算、两端误差和连续弧积分。局部 Lean 文件核验了其中有限矩阵与能量推导。 \cite{source}
+\section{证明推导}
+固定目标 $N$ 的四道截断，按最小模数和固定长度分组。用线性同余计算交叉的行列重数，并用 Ramanujan 和界得到相应平方能量。靠近分组端点的项单独支付，以保留原式中地板函数位置。
+
+\path{Matrix.lean} 将几何配置作为 \path{Frame}，将 Ramanujan 输入作为 \path{RamBound}。\path{Energy.lean} 保留这些前提并整理矩阵输出到总量界。纸面路线通过 Dirichlet GRH 和离散幅度控制得到 $N^{63/64+\varepsilon}$ 量级。接入完整弧并集时，第一因子的平方积分及从有限和恢复弧积分还需证明。 \cite{source,provenance}
+\section{适用范围与核验状态}
+正式题由另一贡献者完成。当前源文件保存独立的有限估计和有明确输入的纸面路线。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12FrozenWideLambdaCorrection/lean/Energy.lean#L887}{\path{frame_result}}
+\begin{Verbatim}
+theorem frame_result (hc : Frame n R) (hb : RamBound) : <U+2016>original n<U+2016> * R <= n := by
+  rw [split_arcs hc,hc.size]
+  have he := (norm_add_le _ _).trans (add_le_add (all_models hc hb) (total_cost hc))
+  have hw : R^18916+R^18488 <= R^18917 := pair_le (i:=18916) hc le_rfl
+    (rising hc.one (by decide))
+  refine (mul_le_mul_of_nonneg_right (he.trans hw) hc.pos.le).trans ?_
+  rw [<- pow_succ]
+  exact rising hc.one (by decide)
+end G018Arc
+end
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/B12/proof.md}
+\item \path{local-results/G018/verified/B12/execution.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Energy.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12FrozenWideLambdaCorrection/lean/Energy.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-b12-frozen-wide-lambda-correction}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/13de6120b06aefde56db14db14403cce263c4a52}{来源}.
+\bibitem{ref1} B12 research discussion. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/15081}{来源}.
+\end{thebibliography}
+\end{document}

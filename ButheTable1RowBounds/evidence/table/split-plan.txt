@@ -1,0 +1,7 @@
+For row 13 in zero-based numbering, use the ordinary prefix through 64 trillion,
+then contiguous segments 64-82 and 82-100 and 100-128 (leadA,leadB,riseA).
+For row 14, begin with riseA and continue with 128-172, 172-200. The first raw
+record file for 128 onward came from a longer stream stopped at the checkpoint
+after 136956191684473. A new run restarted the same code with an earlier end,
+172000000000000. The final record file includes the entire 128-172 interval.
+The previous log is preserved as archived-B-first.log.

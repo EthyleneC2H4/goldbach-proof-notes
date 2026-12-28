@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Zero Criterion for Rationally Twisted Goldbach Sums}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Zero Criterion for Rationally Twisted Goldbach Sums},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Let $P=\{p:p,n-p\text{ are prime}\}$, $z_p=\exp(2\pi i ap/d)$, and $d>0$. The weighted sum $\sum_{p\in P}z_p\log p\log(n-p)$ vanishes precisely when every unordered pair is off the diagonal and its phases add to zero. For odd $d$, nonvanishing is equivalent to $P\ne\varnothing$. \cite{source}
+\section{Proof reconstruction}
+Group terms by orbits of $p\mapsto n-p$. Each orbit gives one monomial in prime logarithms with a coefficient equal to a phase or a sum of two phases. Those coefficients are algebraic. The accepted independence result for $\pi$ and prime logarithms forces each monomial coefficient to vanish separately.
+
+A diagonal orbit has one nonzero phase. On an off-diagonal orbit, opposite phases would give two $d$th roots of unity with quotient $-1$, which is impossible when $d$ is odd. Thus an odd denominator forces the zero sum to have empty support. The local examples check cancellation at $8$ with even denominator, the diagonal at $6$, and an empty support at $11$. \cite{source,provenance}
+\section{Scope and verification}
+The platform replay accepted this proof with the real dependencies. It adopted a slightly earlier proof for publication. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.RationalTwistedGoldbachZeroTest}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RationalTwistedGoldbachZeroTest/lean/Conjectures/Goldbach/RationalTwistedGoldbachZeroTest.lean#L6}{\path{Conjectures.Goldbach.RationalTwistedGoldbachZeroTest}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.RationalTwistedGoldbachZeroTest : (by
+  classical
+  exact
+    let e := fun t : Real => Complex.exp (((2*Real.pi*t:Real):Complex)*Complex.I)
+    forall  n d : Nat, 0 < d  ->  forall  a : Int,
+      let P := (Finset.Icc 2 n).filter fun p => Nat.Prime p  /\  Nat.Prime (n-p)
+      let z := fun p : Nat => e ((a:Real)*p/d)
+      let F :=  sum  p  in  P, z p * (Real.log p:Complex) * (Real.log (n-p:Nat):Complex)
+      (F=0  <->  forall  p  in  P, p != n-p  /\  z p + z (n-p) = 0)  /\ 
+      (Odd d  ->  (F != 0  <->  P.Nonempty))) := by
+  have hind := Conjectures.Goldbach.OaiDec12B13AlgebraicindependentPiPrimelogs
+  classical
+  intro e n d hd a P z F
+  have hz (p : Nat) : z p ^ d = 1 := by
+    dsimp only [z, e]
+    rw [<- Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+    refine <a * (p : Int), ?_>
+    push_cast
+    have hd' : (d : Complex) != 0 := by exact_mod_cast hd.ne'
+    field_simp
+  have rev (p : Nat) (hp : p  in  P) : n-p  in  P := by
+    obtain <hi, h1, h2> := Finset.mem_filter.mp hp
+    have hle := (Finset.mem_Icc.mp hi).2
+-- ...
+\end{Verbatim}
+Originating commit \path{75dffeea2232d25d77b168f778d976b54c318ffc}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G016/g016a-LECK.log}
+\item \path{local-results/G016/g016a-final.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/RationalTwistedGoldbachZeroTest.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RationalTwistedGoldbachZeroTest/lean/Conjectures/Goldbach/RationalTwistedGoldbachZeroTest.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-rational-twisted-goldbach-zero-test}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8e46e1a0f10359557de9f5d03ba4ace0472d89f1}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{BMOR 小模数误差的严格有限段及闭合入口}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={BMOR 小模数误差的严格有限段及闭合入口},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+记 $D(x;q,a)=|\psi(x;q,a)-x/\varphi(q)|$。对 $3\le q\le105$、$(a,q)=1$，已由 Lean 直接证明 $2\cdot10^9\le x\le10^{10}$ 时 $D<.00096x/\log x$。另有 27 个奇模数高段的无条件严格界及 128 文件的整题候选。 \cite{source}
+\section{证明推导}
+低段以 $105000$ 的初值接入逐页模 30 位筛，在每页的八条通道上同时恢复 167 类余数配置。页群内部按素数和素数幂分别更新上下界。各组用独立起始状态核算，只有当本组起点与上组终点逐格相等才接合。最后把整数比较推广到闭实区间，得到 \path{StrictPrefix32}。
+
+在 $10^{11}<n<10^{12}$，低奇模数使用四倍模数的两个互素类，还原主项并支付 $2$ 的高幂。剩余 $29,31,37,41,43,47$ 用 $1/32768$ 步长的新网格，定点尺度 $2^{112}$，逐项预留偶倍模数的误差。高段其余范围接入三条历史区间证明。超过 $10^{12}$ 使用低零点泊松估计，依赖右半平面非零性。 \cite{source,provenance}
+\section{适用范围与核验状态}
+两次早稿被平台的导入守卫拒绝，现有版本用四倍投影和六素数网格消除了问题依赖。127 个辅助模块本地复编，入口核对将三个区间输入和半平面输入显式化。完整历史闭包未在同次核验重建，平台采用另一稿。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.BmorPsiPerQSmall}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorPsiPerQSmall/lean/Conjectures/Goldbach/BmorPsiPerQSmall.lean#L32}{\path{Conjectures.Goldbach.BmorPsiPerQSmall}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.BmorPsiPerQSmall :
+  (let psiAP := fun (x : Real) (q a : Nat) =>
+     sum  n  in  Finset.range (Nat.floor x + 1),
+    if n % q = a % q then ArithmeticFunction.vonMangoldt n else 0
+  forall  (q a : Nat) (x : Real)
+    (hq3 : 3 <= q) (hq105 : q <= 105) (ha : a.Coprime q)
+    (hx : (2 * 10 ^ 9 : Real) <= x),
+        |psiAP x q a - x / (q.totient : Real)| <= (9600 : Real) / 10 ^ 7 * x / Real.log x) := by
+  exact G018Combine.full LFunction_ne_zero_of_half_lt_re
+    (G018Wheel.start_to_ten_billion G018Packed.small_base)
+    Conjectures.Cuts.Task2151d33a3e5e4c787ae85cb5
+    Conjectures.Cuts.Task2ad0eab4fc1ead57a1ac07f4
+    Conjectures.Cuts.Taskc83fcd7a65be97e2bbaf87e7
+    High1042Glue.high29
+    High1042Glue.high31
+    High1042Glue.high37
+    High1042Glue.high41
+    High1042Glue.high43
+    High1042Glue.high47
+\end{Verbatim}
+源码提交 \path{f1e2471a9c8f0e077d8542e43971233a65b2e964}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/BMOR/Small/README.md}
+\item \path{local-results/G018/verified/BMOR/Small/outcome.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/BmorPsiPerQSmall.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorPsiPerQSmall/lean/Conjectures/Goldbach/BmorPsiPerQSmall.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-psi-per-q-small}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/66b452fa369adb4c245e5b6e2fad784b04d027cf}{来源}.
+\bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{来源}.
+\end{thebibliography}
+\end{document}

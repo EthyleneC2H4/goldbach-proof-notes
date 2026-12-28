@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{十七态空带两步循环与哥德巴赫反例}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={十七态空带两步循环与哥德巴赫反例},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+一张 17 态表从空带出发，存在相隔两步的完整构型重复，当且仅当存在哥德巴赫反例。若循环从第 $t$ 步开始，反例可取 $n\le2t+4$。 \cite{source}
+\section{证明推导}
+先用内核有限运行证明空带 58 步后到达 $count(3,3)$。对一般计数构型，证明逐对试除、重新定位和外层扫描的不变量，分别处理合法素数对与失败分支。完整构型记录控制状态、绝对头位置和所有带元，故两步判据真正是构型等同。
+
+对正常轮次逐次跟踪计数器的增长，重复状态只能来自失败后的双步循环。把进入循环前的轮号及步数的不等式传给反例偶数，得 $2t+4$。反向从最小反例构造到失败分支的有限运行。附加证明显示 34 个动作格在前 1025 个读入中都已用到而 $2052$ 内无反例，单靠删除任一非空动作集合不保留要求的停机行为。 \cite{source,provenance}
+\section{适用范围与核验状态}
+现表所有 34 个动作有定义，结论是两步循环而非真停机。附带参数化试除模块与时间界；平台真停机目标仍待新构造。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1,ref2}。
+\section{Lean 声明与核验线索}
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean#L554}{\path{physical_two_iff}}
+\begin{Verbatim}
+theorem physical_two_iff : (exists  i : Nat, record (i+2) = record i)  <->  exists  n, bad n := by
+  constructor
+  <U+00B7> rintro <i,he>
+    exact full_repeat_iff.mp <i,i+2,by omega,he.symm>
+  intro h
+  obtain <i,hi> := hit_unit h
+  exact <i,physical_at hi>
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean#L577}{\path{physical_bound}}
+\begin{Verbatim}
+theorem physical_bound (ht : record (t+2)=record t) :
+    exists  n, bad n  /\  n <= 2*t+4 := by
+  have hp : view (t+2)=view t := by rw [<- forget,<- forget,ht]
+  by_contra! he
+  let k := max t 2
+  have hk : t <= k  /\  2 <= k := <le_max_left ..,le_max_right ..>
+  have hw (i : Nat) (hi : i < k) : gold (2*i+6) := by
+    rcases lt_or_ge i t with h|h
+    <U+00B7> by_contra hh
+      have hbad : bad (2*i+6) := bad_iff.mpr <by omega,<i+3,by omega>,hh>
+      have := he _ hbad
+      omega
+    have hn : i=0  \/  i=1 := by unfold k at hi;omega
+    rcases hn with rfl|rfl
+    <U+00B7> exact <3,3,by decide,by decide,rfl>
+    exact <3,5,by decide,by decide,rfl>
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean#L614}{\path{physical_certificate}}
+\begin{Verbatim}
+theorem physical_certificate :
+    ((exists  t : Nat, record (t+2) = record t)  <->  exists  n, bad n)  /\ 
+    (forall  t : Nat, record (t+2) = record t  ->  exists  n, bad n  /\  n <= 2*t+4) :=
+  <physical_two_iff,fun _ ht => physical_bound ht>
+
+#print axioms G018Sweep.Loop.total
+#print axioms G018Sweep.Loop.unit_cycle
+#print axioms G018Sweep.Loop.one_round
+#print axioms G018Sweep.Loop.first_trace
+#print axioms G018Sweep.Loop.boot
+#print axioms G018Sweep.Loop.round_all
+#print axioms G018Sweep.Loop.hit_unit
+#print axioms G018Sweep.Loop.stage_inj
+#print axioms G018Sweep.Loop.repeat_bound
+#print axioms G018Sweep.Loop.any_return_iff
+#print axioms G018Sweep.Loop.two_steps_iff
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Cycle17/README.md}
+\item \path{local-results/G018/verified/Cycle17/verification.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Cycle17.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbach17BlankSearch/lean/Cycle17.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach17-blank-search}{来源}.
+\bibitem{ref1} 18-state predecessor. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72da4dbca55f66fa6244700cfb5bf848726a9e13}{来源}.
+\bibitem{ref2} Cryptids baseline. \href{https://github.com/google-deepmind/cryptids/blob/e525a72eafd243c034206e4a1ac2220f63661518/Cryptids/Goldbach19.lean}{来源}.
+\end{thebibliography}
+\end{document}

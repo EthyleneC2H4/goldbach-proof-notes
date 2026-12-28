@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Main Term in the Li--Liu Short-Divisor Ramp}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Main Term in the Li--Liu Short-Divisor Ramp},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For positive even $N$ and real $z\ge4$, set
+$J_N(z)=\sum_{d\le z,(d,N)=1}\mu(d)\log(z/d)/\varphi(d)$. The local Lean proof gives $J_N(z)\ge J_2(z)\ge127/125$. Under half-plane nonvanishing, the short-divisor sum exceeds $X/3$ by at least $X/3000$ on even $X\ge10^{30}$. \cite{source}
+\section{Proof reconstruction}
+Begin with a harmonic estimate with quartic polynomial weight and convert the coefficient $\mu(d)/d$ to $\mu(d)/\varphi(d)$. A geometric-series argument removes the even divisors. Monotonicity under removal of the additional odd prime divisors of $N$ gives the comparison with $J_2$. Small arguments are covered by finite bounds and a logarithmic endpoint argument for real $z$.
+
+The application splits the short-divisor sum into the $J_N$ main term and progression errors. Apply the half-plane progression bound and absorb the tail, retaining the positive linear margin. External computations check each even integer through $196608$ and extend the interval checks through $25769803776$ in 22 dyadic ranges. \cite{source,provenance}
+\section{Scope and verification}
+The external finite range and the formal large threshold have distinct coverage. This route still needs the intervening range. Another contribution supplied the platform's published proof. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Ramp.large}, \path{G018Ramp.finite_reduction}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuRampFloor/lean/RampApplied.lean#L25}{\path{large}}
+\begin{Verbatim}
+theorem large (hg : HalfPlane) {X : Nat} (hx : 10^30 <= X) (he : Even X) :
+    (1/3:Real)*X + X/3000 < total X :=
+  tail_from_inputs (ap_bound hg) (fun t ht => (ExplicitPsiSubTheta t ht).2) hx he
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuRampFloor/lean/RampApplied.lean#L29}{\path{finite_reduction}}
+\begin{Verbatim}
+theorem finite_reduction (hg : HalfPlane) : Frozen  <->  FiniteFloor :=
+  finite_equiv (ap_bound hg) fun t ht => (ExplicitPsiSubTheta t ht).2
+end G018Ramp
+#print axioms G018Ramp.ap_bound
+#print axioms G018Ramp.large
+#print axioms G018Ramp.finite_reduction
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Ramp/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/RampApplied.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuRampFloor/lean/RampApplied.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-liu-ramp-floor}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b7456ec48edea00921c59fa82074b4f02a97aba2}{Source}.
+\end{thebibliography}
+\end{document}

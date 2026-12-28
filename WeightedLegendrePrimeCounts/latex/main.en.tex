@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{An Independent Quotient Recurrence for Prime Counts and Chebyshev Functions}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={An Independent Quotient Recurrence for Prime Counts and Chebyshev Functions},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The local formalization establishes a weighted Legendre recurrence and integer-width invariants. An independent program recomputes $\pi,\theta,\psi$ at decimal and intermediate checkpoints for the BMOR and Büthe runs. \cite{source}
+\section{Proof reconstruction}
+Store only arguments at most $\sqrt X$ and quotients $\lfloor X/i\rfloor$, a set closed under the required division. Remove composites in order of their least prime factor $p$. For previous count and log-sum $N(v),F(v)$, set $c=N(\lfloor v/p\rfloor)-N(p-1)$. Then
+\[
+ N'(v)=N(v)-c,\qquad F'(v)=F(v)-F(\lfloor v/p\rfloor)+F(p-1)-c\log p.
+\]
+Updating in descending $v$ leaves the source states unchanged until they are read. Add $\log p$ for each higher prime power to recover $\psi$.
+
+Initialize large arguments from small sums and a controlled factorial remainder. Use outward-rounded odd-power logarithm series. Compare checkpoint enclosures by integer interval intersection, and recompute extremal witnesses including left limits. This computation does not read the primes produced by the original sieve. \cite{source,provenance}
+\section{Scope and verification}
+Lean checks the recurrence, propagation and width hypotheses. The external C++ execution and its checkpoint outputs are computational evidence. \cite{provenance}
+\clearpage
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/lean/WeightedLegendre.lean#L472}{\path{Trace.result}}
+\begin{Verbatim}
+theorem Trace.result (e : Trace X T) (hX : 1 <= X)
+    {L U : Real} (hL : L <= extra X) (hU : extra X <= U) :
+    let z := T (X.sqrt+1) X
+    z.cnt = Nat.primeCounting X  /\ 
+    z.lo <= Chebyshev.theta X  /\  Chebyshev.theta X <= z.lo + z.width  /\ 
+    z.lo + L <= Chebyshev.psi X  /\  Chebyshev.psi X <= z.lo + z.width + U := by
+  intro z
+  have h : stored X X := by simpa using quotient_stored X 1 (by decide)
+  have hs : 1 <= X.sqrt := Nat.le_sqrt.mpr hX
+  have hz : z.ok (X.sqrt+1) X := e.correct (by omega) le_rfl _ h
+  obtain <hc,ht,hp> := readout X
+  rw [<- hc,<- ht,<- hp]
+  exact <hz.1,hz.2.1,hz.2.2,add_le_add hz.2.1 hL,add_le_add hz.2.2 hU>
+
+end
+end G018Legendre
+
+#print axioms G018Legendre.detect
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Independent/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/WeightedLegendre.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/lean/WeightedLegendre.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\end{thebibliography}
+\end{document}

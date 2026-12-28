@@ -1,0 +1,23 @@
+import SixPairs
+#print axioms G018Balanced.mesh
+#print axioms G018Balanced.row
+#print axioms G018Balanced.point_bound
+#print axioms G018Balanced.exception_count
+#print axioms G018Balanced.power_estimate
+#print axioms G018Balanced.at_proportion
+#print axioms G018Pairs.case1793
+#print axioms G018Pairs.case1794
+#print axioms G018Pairs.case1795
+#print axioms G018Pairs.case1796
+#print axioms G018Pairs.case1797
+#print axioms G018Pairs.case1798
+#print axioms G018Pairs.sparse1793
+#print axioms G018Pairs.sparse1794
+#print axioms G018Pairs.sparse1795
+#print axioms G018Pairs.sparse1796
+#print axioms G018Pairs.sparse1797
+#print axioms G018Pairs.sparse1798
+#print axioms G018Pairs.common_count
+#print axioms G018Pairs.small_elsewhere
+#print axioms G018Pairs.target_small
+#print axioms G018Pairs.on_sparse

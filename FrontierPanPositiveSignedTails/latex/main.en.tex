@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Signed Pan Tails at Positive Parameters}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Signed Pan Tails at Positive Parameters},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+A total-mass bound excludes $\delta\le0$ for the positive target. For $0<\delta\le1/2$, put $K=\lfloor N^{1/2+\delta}\rfloor$ and $D=\lfloor(N-1)/(K+1)\rfloor$. When $D^2<N$, the proof gives the exact signed tail expression. \cite{source}
+\section{Proof reconstruction}
+After exchanging the finite sums, each divisor has an inner integer interval. Apply summation by parts on that interval, retaining the endpoints and floor cutoffs. Reduced classes use the specified centering. Noncoprime classes keep their original masses, which are then carried into the signed expression.
+
+Reassemble the equality before applying any inequalities. Each sign is retained in the Lean types, as required for the one-sided use. When $\delta\le0$ the crude mass estimate is incompatible with the required positive growth and closes that parameter branch. \cite{source,provenance}
+\section{Scope and verification}
+The full proposed statement was checked locally, with eight axiom reports. The signed equality is an input to the remaining lower-bound problem. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.FrontierPanPositiveSignedTails}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPositiveSignedTails/lean/FrontierPanPositiveSignedTails.lean#L303}{\path{Conjectures.Goldbach.FrontierPanPositiveSignedTails}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.FrontierPanPositiveSignedTails :
+  ((by
+  classical
+  exact
+    exists  delta : Real, delta <= 1 / 2  /\ 
+      exists  N<U+2080> : Nat, 2 <= N<U+2080>  /\  forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+        let K := floor((N : Real) ^ (1 / 2 + delta))<U+208A>
+        let M : Real :=
+          -( sum  d  in  Finset.Icc 1 (N - 1),
+            if Nat.Coprime N d then
+              (ArithmeticFunction.moebius d : Real) * Real.log (d : Real) *
+                (((N - d * (K + 1) : Nat) : Real) / (Nat.totient d : Real))
+            else 0)
+        let T : Real :=
+           sum  k  in  Finset.Icc 1 K,  sum  j  in  Finset.Icc 1 ((N - 1) / k),
+            (ArithmeticFunction.moebius j : Real) * Real.log (j : Real) *
+              ArithmeticFunction.vonMangoldt (N - k * j)
+        T <= M - (N : Real) ^ (1 - delta) * (Real.log (N : Real)) ^ 4)  <-> 
+  exists  delta : Real, 0 < delta  /\  delta <= 1 / 2  /\ 
+      forall <U+1DA0> N : Nat in Filter.atTop, Even N  -> 
+        let K := floor((N : Real) ^ (1 / 2 + delta))<U+208A>
+        let D := (N - 1) / (K + 1)
+        let Y := fun d : Nat => N - d * (K + 1)
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/PanRoutes/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/FrontierPanPositiveSignedTails.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FrontierPanPositiveSignedTails/lean/FrontierPanPositiveSignedTails.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-frontier-pan-positive-signed-tails}{Source}.
+\bibitem{ref1} Proposed statement. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15337}{Source}.
+\end{thebibliography}
+\end{document}

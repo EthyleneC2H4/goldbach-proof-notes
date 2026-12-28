@@ -1,0 +1,8 @@
+{
+  "id": "L-goldbach-gn45-even-set-disc",
+  "module": "Conjectures.Goldbach.Gn45EvenSetDisc",
+  "original": "by\n  classical\n  exact\n    ∀ n : ℕ, 65536 ≤ n → Even n →\n      let P := (Finset.Ico 3 n).filter Nat.Prime\n      let k := Nat.log 2 n + 1\n      let A := fun i : ℕ => ((Finset.univ : Finset (Fin (2*i+2) → Fin n)).filter\n        (fun f => (∀ j, (f j).val ∈ P) ∧ (∑ j, (f j).val) = n)).card\n      let F := fun z : ℂ => ∑ i ∈ Finset.range n,\n        (A i : ℂ) * z^i / (Nat.factorial (2*i+2) : ℂ)\n      ∀ z : ℂ, (n:ℝ)^2 * ‖z‖ ≤ k → 2*‖F z - F 0‖ < ‖F 0‖",
+  "finite": "by\n  classical\n  exact\n    ∀ n : ℕ, 65536 ≤ n → n ≤ 2097026 → Even n →\n      let P := (Finset.Ico 3 n).filter Nat.Prime\n      let k := Nat.log 2 n + 1\n      let A := fun i : ℕ => ((Finset.univ : Finset (Fin (2*i+2) → Fin n)).filter\n        (fun f => (∀ j, (f j).val ∈ P) ∧ (∑ j, (f j).val) = n)).card\n      let F := fun z : ℂ => ∑ i ∈ Finset.range n,\n        (A i : ℂ) * z^i / (Nat.factorial (2*i+2) : ℂ)\n      ∀ z : ℂ, (n:ℝ)^2 * ‖z‖ ≤ k → 2*‖F z - F 0‖ < ‖F 0‖",
+  "site_sha256": "f6de13dc7006dc8ce09b6503a1140aa808045c7138b042794428aa693556d3bb",
+  "checked": "Gn45EvenSetDiscThrough2097026"
+}

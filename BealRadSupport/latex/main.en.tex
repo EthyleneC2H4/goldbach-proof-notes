@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Prime Support of Products of Positive Powers}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Prime Support of Products of Positive Powers},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For positive integers $x,y,z,a,b,c$ and a prime $p$, one has $p\mid x^ay^bz^c$ if and only if $p\mid xyz$. The products therefore have the same radical support. \cite{source}
+\section{Proof reconstruction}
+Lean first turns positivity of the bases into nonzero hypotheses and rewrites prime divisibility as membership in \path{Nat.primeFactors}. Apply the product support identity twice to split the left side into three sets. With the corresponding exponent positive, \path{Nat.primeFactors_pow} removes each exponent.
+
+Apply the product identity to $xyz$. Both results are the same union. Convert membership back to divisibility. Shared factors are allowed throughout because the finite sets record support and discard multiplicity. \cite{source,provenance}
+\section{Scope and verification}
+The platform publication establishes this support identity within the independent Beal verification program. Conclusions about solutions of the Beal equation require further results. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.BealRadSupport}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BealRadSupport/lean/Conjectures/Goldbach/BealRadSupport.lean#L3}{\path{Conjectures.Goldbach.BealRadSupport}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.BealRadSupport : (by
+  classical
+  exact
+    forall  x y z a b c : Nat, 0 < x  ->  0 < y  ->  0 < z  ->  0 < a  ->  0 < b  ->  0 < c  ->  (x^a*y^b*z^c).primeFactors = (x*y*z).primeFactors) := by
+  intro x y z a b c hx hy hz ha hb hc
+  rw [Nat.primeFactors_mul (by positivity) (by positivity),
+    Nat.primeFactors_mul (by positivity) (by positivity),
+    Nat.primeFactors_pow x ha.ne', Nat.primeFactors_pow y hb.ne',
+    Nat.primeFactors_pow z hc.ne',
+    Nat.primeFactors_mul (by positivity) hz.ne', Nat.primeFactors_mul hx.ne' hy.ne']
+\end{Verbatim}
+Originating commit \path{66357f25b5e3718d5715f3b90e5059b37b2a90d0}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G015/BRcopy.log}
+\item \path{local-results/G015/g015a-final.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/BealRadSupport.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BealRadSupport/lean/Conjectures/Goldbach/BealRadSupport.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-beal-rad-support}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c575aa86bf97d4183a2f59c5c695de4b0a4f4bbd}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Sparse Eleven-Coordinate Binary Grid}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Sparse Eleven-Coordinate Binary Grid},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Under the frozen modulus, speed, short-relation and search hypotheses, the Lean proof gives good-grid density strictly above $1/10000$. The frozen density target is $1/125000$. The same search uses the prescribed binary-box merges and retains the finite step bounds. \cite{source}
+\section{Proof reconstruction}
+The trigonometric polynomials in \path{Arc.lean} majorize slightly widened closed bad arcs. Each coordinate has a budget of $10001h/100000$ bad points on a grid of size $h$. Character orthogonality removes every nonresonant term from the grid sum. For a three-color resonance, projection is injective. This lets the proof apply Hölder to the single-coordinate cubic coefficient sums, each bounded by $31/4000$.
+
+In \path{Fourier.lean}, nineteen pair savings and nine triple deductions leave a net gain of $401h/4000$. Together with the eleven one-coordinate budgets, at least $14h/100000$ of the grid remains. These three estimates share the same normalization. In \path{Grid.lean}, each merge of boxes pays its displacement loss in those units, so the surviving count supplies an actual grid point. \cite{source,provenance}
+\section{Scope and verification}
+The platform adopted a different proof. The four local modules were reimported to check the frozen statement, the strengthened statement, and the bitwise search lemmas. The stronger constant concerns the prescribed finite grid. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.LonelyRunner.SparseElevenBinaryGrid}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SparseElevenBinaryGrid/lean/Conjectures/LonelyRunner/SparseElevenBinaryGrid.lean#L18}{\path{Conjectures.LonelyRunner.SparseElevenBinaryGrid}}
+\begin{Verbatim}
+theorem Conjectures.LonelyRunner.SparseElevenBinaryGrid : (by
+  classical
+  exact forall  (h : Nat) (a : Fin 11  ->  Nat) (phi : Fin 11  ->  Rat),
+    0 < h  ->  (forall  i, 150000 < h / Nat.gcd h (a i))  -> 
+    let x : Fin 11  ->  Nat  ->  Rat := fun i j =>
+      Int.fract (phi i + (j : Rat) * (a i : Rat) / (h : Rat))
+    let sparse : Prop := exists  color : Fin 11  ->  Fin 3, Function.Surjective color  /\ 
+      forall  i j : Fin 11, color i != color j  ->  forall  p q : Int,
+        0 < p.natAbs  ->  p.natAbs <= 378  ->  0 < q.natAbs  ->  q.natAbs <= 378  -> 
+        not  ((h : Int)  dvd  p * (a i : Int) + q * (a j : Int))
+    let b := Nat.log 2 (h - 1) + 1
+    let M := 2000000 * b
+    let key : Nat  ->  Fin 11  ->  Int := fun j i => floor((M : Rat) * x i j)
+    let R : Nat  ->  Finset Nat := Nat.rec (motive := fun _ => Finset Nat) {0}
+      (fun k A =>
+        let C := A <U+222A> A.image (fun j => (j + 2 ^ k) % h)
+        C.filter (fun j => forall  t  in  C, key t = key j  ->  j <= t))
+    sparse  -> 
+      h < 125000 * ((Finset.range h).filter (fun j =>
+        forall  i : Fin 11, (50001 : Rat) / 1000000 < x i j  /\ 
+          x i j < (949999 : Rat) / 1000000)).card  /\ 
+      (forall  k <= b, (R k).card <= M ^ 11  /\  R k  subset  Finset.range h)  /\ 
+      exists  j  in  R b, forall  i : Fin 11, (1 : Rat) / 20 < x i j  /\  x i j < (19 : Rat) / 20) := by
+-- ...
+\end{Verbatim}
+Originating commit \path{56842e875297e8b6e44c2aa80571ede424c251d7}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{GOLDBACH_CONTROL.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/LonelyRunner/SparseElevenBinaryGrid.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SparseElevenBinaryGrid/lean/Conjectures/LonelyRunner/SparseElevenBinaryGrid.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-sparse-eleven-binary-grid}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/55f50b18638231ac30751967727f703d6e03c08f}{Source}.
+\end{thebibliography}
+\end{document}

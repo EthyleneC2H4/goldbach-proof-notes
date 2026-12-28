@@ -1,0 +1,66 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Branch and Reachability Checks for an 18-State Candidate}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Branch and Reachability Checks for an 18-State Candidate},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+This candidate advances on legal non-prime-pair inputs and stops as prescribed when the left value is one. The same controller fails to reach the intended $(4,2)$ branch from $(2,2)$ and fails to initialize from a blank tape to $(2,2)$. \cite{source}
+\section{Proof reconstruction}
+Separate the existing nineteen-state formalization into symbolic trial division and outer control. Retain the trial subroutine's input and output invariants and recheck the read, write and head-movement actions of the new controller. Induction on legal encodings establishes the shift on a non-prime-pair branch and the stopping case at one.
+
+For the candidate's failure, isolate twelve relevant transition entries and prove a closed constraint on the configurations reachable from $(2,2)$. Every available branch preserves the constraint, excluding the intended $(4,2)$ encoding. The failed blank-tape initialization is checked separately. \cite{source,provenance}
+\section{Scope and verification}
+Six recorded axiom checks substantiate these local behaviors and obstructions. They apply to this controller and encoding. The broader existence problem for eighteen-state machines remains open. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+\clearpage
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Tm18BranchAudit/lean/Tm18BranchAudit.lean#L1278}{\path{bad_boot}}
+\begin{Verbatim}
+theorem bad_boot : not  arrives blank (startPair 2 2) := by
+  have hn : (after blank 37).isNone = true := by decide +kernel
+  let test (z : Option Input) := match z with
+    | none => false
+    | some (s,t) => s == 14 && t 0 && t 1 && t 2 && !t 3 && t 4 && t 5 && t 6
+  have hc : (List.range 37).all (fun j => !(test (after blank j))) = true := by
+    decide +kernel
+  rintro <t,_,ht>
+  by_cases he : t < 37
+  <U+00B7> have f := List.all_eq_true.mp hc t (List.mem_range.mpr he)
+    change (!test (after blank t)) = true at f
+    rw [ht] at f
+    exact (by decide +kernel : (!test (some (startPair 2 2))) != true) f
+  <U+00B7> have h := persists (Option.isNone_iff_eq_none.mp hn) (t-37)
+    rw [Nat.add_sub_of_le (by omega : 37 <= t),ht] at h
+    contradiction
+
+end Goldbach18Search
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G015/Tm18BranchAudit.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Tm18BranchAudit.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Tm18BranchAudit/lean/Tm18BranchAudit.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach18-behavior-challenge}{Source}.
+\end{thebibliography}
+\end{document}

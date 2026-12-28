@@ -1,0 +1,22 @@
+--- a/Zeta/EulerMaclaurin/Continuation.lean
++++ b/Zeta/EulerMaclaurin/Continuation.lean
+@@ -389,10 +389,15 @@
+     -- glue the four convex pieces at `I`, `-I` and `2 + I`
+     have mem : ∀ z : ℂ, ∀ S : Set ℂ, z ∈ S → 0 ≤ z.re → z ∈ S ∩ H := fun _ _ h hz ↦ ⟨h, hmH _ hz⟩
+     rw [hUV]
+-    exact ((hA.union Complex.I (mem _ _ (by simp) (by simp)) (mem _ _ (by simp) (by simp))
+-        hC).union (-Complex.I) (.inr (mem _ _ (by simp) (by simp)))
+-        (mem _ _ (by simp) (by simp)) hB).union
+-      (2 + Complex.I) (.inl (.inl (mem _ _ (by simp) (by simp))))
++    -- Local Lean 4.36 port, introducing intermediate types so that Set union
++    -- membership is known before the constructor is elaborated.
++    have hAC : IsPreconnected (({z : ℂ | 0 < z.im} ∩ H) ∪ ({z : ℂ | z.re < 1} ∩ H)) :=
++      hA.union Complex.I (mem _ _ (by simp) (by simp)) (mem _ _ (by simp) (by simp)) hC
++    have hACB : IsPreconnected ((({z : ℂ | 0 < z.im} ∩ H) ∪ ({z : ℂ | z.re < 1} ∩ H))
++        ∪ ({z : ℂ | z.im < 0} ∩ H)) :=
++      hAC.union (-Complex.I) (Or.inr (mem _ _ (by simp) (by simp)))
++        (mem _ _ (by simp) (by simp)) hB
++    exact hACB.union (2 + Complex.I) (Or.inl (Or.inl (mem _ _ (by simp) (by simp))))
+       (mem _ _ (by simp) (by simp)) hD
+   have hagree : riemannZeta =ᶠ[𝓝 (2 : ℂ)] (fun z ↦ zetaEMExpansion z M N) := by
+     filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds

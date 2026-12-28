@@ -1,0 +1,92 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Fifteen-Component Buchstab Pair-B Reduction}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Fifteen-Component Buchstab Pair-B Reduction},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The frozen Buchstab pair-B parent statement is equivalent to fifteen component estimates. The local check matches every coefficient, direction, index, and eventual threshold. \cite{source}
+\section{Proof reconstruction}
+Map the exponent pairs to the frozen finite component table, retaining its signed contributions and weights. In the forward direction, specialize the parent bound to the selected component and tolerance. In the reverse direction, take the maximum of the fifteen thresholds so that the same sufficiently large integer lies within every component's range.
+
+Substitute each bound into the parent expression and sum it with the frozen weights. The finite index proof handles all endpoints. The lemma \path{all_indices} checks coverage of the table, and \path{parent_iff} gives both implications. \cite{source,provenance}
+\section{Scope and verification}
+The evidence covers the split, its reassembly, and all fifteen type matches. The component estimates remain inputs of this reduction. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BuchstabPairBReduction/lean/BuchstabPairBReduction.lean#L153}{\path{parent_iff}}
+\begin{Verbatim}
+theorem parent_iff :
+    (by
+  classical
+  exact
+    let C2 : Real :=  prod ' p : Nat.Primes, if 2 < p.1 then 1 - 1 / ((p.1 : Real) - 1) ^ 2 else 1
+    let theta : Nat  ->  Real := fun N =>
+      (C2 *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real) - 1) / ((p : Real) - 2)) *
+        (N : Real) / (Real.log (N : Real)) ^ 2
+    let terms : List Rat := [
+        14036356315, 6876221295, 12534831573, 3512079689, 256983796,
+        4239500250, 4083075582, 3096721005, 1995623481, 1820534256,
+        768224705, 4258787679, 3140669227, 255300929, 479529321]
+    forall  eta : Real, 0 < eta  ->  exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+      let z (t : Rat) : Real := (N : Real) ^ (t : Real)
+      let sift (u : Real) (m : Nat) := forall  p : Nat, p.Prime  ->  p  dvd  m  ->  u <= (p : Real)
+      let siftStrict (u m : Nat) := forall  p : Nat, p.Prime  ->  p  dvd  m  ->  u < p
+      let alpha := z (2 / 25)
+      let beta := z (5 / 32)
+      let sigma := z (13 / 50)
+      let a := (N : Real) ^ ((25 : Real) / 128)
+      let b := (N : Real) ^ ((1 : Real) / 4)
+      let c := (N : Real) ^ ((57 : Real) / 224)
+      let d := (N : Real) ^ ((1 : Real) / 3)
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BuchstabPairBReduction/lean/BuchstabPairBReduction.lean#L224}{\path{all_indices}}
+\begin{Verbatim}
+theorem all_indices :
+    (forall  i, eventuallyItem i)  <-> 
+    eventuallyItem 0  /\ 
+    eventuallyItem 1  /\ 
+    eventuallyItem 2  /\ 
+    eventuallyItem 3  /\ 
+    eventuallyItem 4  /\ 
+    eventuallyItem 5  /\ 
+    eventuallyItem 6  /\ 
+    eventuallyItem 7  /\ 
+    eventuallyItem 8  /\ 
+    eventuallyItem 9  /\ 
+    eventuallyItem 10  /\ 
+    eventuallyItem 11  /\ 
+    eventuallyItem 12  /\ 
+    eventuallyItem 13  /\ 
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/CheckBatch.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/BuchstabPairBReduction.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BuchstabPairBReduction/lean/BuchstabPairBReduction.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-buchstab-d1a-wu-pair-b-term-bounds}{Source}.
+\bibitem{ref1} Fifteen component estimates. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14227}{Source}.
+\end{thebibliography}
+\end{document}

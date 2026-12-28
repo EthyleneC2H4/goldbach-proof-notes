@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{有理相位加权哥德巴赫和的零点判据}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={有理相位加权哥德巴赫和的零点判据},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+令 $P=\{p:p,n-p\text{ 均为素数}\}$，$z_p=\exp(2\pi i ap/d)$，且 $d>0$。加权和 $\sum_{p\in P}z_p\log p\log(n-p)$ 为零，当且仅当每一项所在的无序对为非对角，且 $z_p+z_{n-p}=0$。当 $d$ 为奇数，非零恰好等价于 $P$ 非空。 \cite{source}
+\section{证明推导}
+用反射 $p\mapsto n-p$ 按无序对分组。每个轨道对应一个素数对数单项式，系数为一个相位或两个相位之和，均为代数数。应用已验收的 $\pi$ 与素数对数独立性定理，逐个单项式提取零系数。这一步解释了为什么跨不同素数对的抵消被排除。
+
+对角项的单位相位总非零。对非对角项，相位相反要求两个 $d$ 次单位根之比为 $-1$。当 $d$ 奇数时这是不可能的。从而无需区分可能的轨道数目，零和只能在求和集合为空时出现。本地附例检查 $8$ 上的偶分母抵消、$6$ 上的对角项和 $11$ 上的空集合。 \cite{source,provenance}
+\section{适用范围与核验状态}
+平台用真实的依赖环境回放我方证明并判为通过，公开稿采用稍早通过的版本。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.RationalTwistedGoldbachZeroTest}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RationalTwistedGoldbachZeroTest/lean/Conjectures/Goldbach/RationalTwistedGoldbachZeroTest.lean#L6}{\path{Conjectures.Goldbach.RationalTwistedGoldbachZeroTest}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.RationalTwistedGoldbachZeroTest : (by
+  classical
+  exact
+    let e := fun t : Real => Complex.exp (((2*Real.pi*t:Real):Complex)*Complex.I)
+    forall  n d : Nat, 0 < d  ->  forall  a : Int,
+      let P := (Finset.Icc 2 n).filter fun p => Nat.Prime p  /\  Nat.Prime (n-p)
+      let z := fun p : Nat => e ((a:Real)*p/d)
+      let F :=  sum  p  in  P, z p * (Real.log p:Complex) * (Real.log (n-p:Nat):Complex)
+      (F=0  <->  forall  p  in  P, p != n-p  /\  z p + z (n-p) = 0)  /\ 
+      (Odd d  ->  (F != 0  <->  P.Nonempty))) := by
+  have hind := Conjectures.Goldbach.OaiDec12B13AlgebraicindependentPiPrimelogs
+  classical
+  intro e n d hd a P z F
+  have hz (p : Nat) : z p ^ d = 1 := by
+    dsimp only [z, e]
+    rw [<- Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+    refine <a * (p : Int), ?_>
+    push_cast
+    have hd' : (d : Complex) != 0 := by exact_mod_cast hd.ne'
+    field_simp
+  have rev (p : Nat) (hp : p  in  P) : n-p  in  P := by
+    obtain <hi, h1, h2> := Finset.mem_filter.mp hp
+    have hle := (Finset.mem_Icc.mp hi).2
+-- ...
+\end{Verbatim}
+源码提交 \path{75dffeea2232d25d77b168f778d976b54c318ffc}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G016/g016a-LECK.log}
+\item \path{local-results/G016/g016a-final.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/RationalTwistedGoldbachZeroTest.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RationalTwistedGoldbachZeroTest/lean/Conjectures/Goldbach/RationalTwistedGoldbachZeroTest.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-rational-twisted-goldbach-zero-test}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8e46e1a0f10359557de9f5d03ba4ace0472d89f1}{来源}.
+\end{thebibliography}
+\end{document}

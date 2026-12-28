@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Orbit from Seven and Strong Goldbach}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Orbit from Seven and Strong Goldbach},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For Li Jiamin's frozen iteration, the orbit starting at $7$ avoids $1$ forever if and only if every even integer at least $4$ is the sum of two primes. \cite{source}
+\section{Proof reconstruction}
+Compute $7\to22\to11$. Encode $a,b\ge2$ by $X(a,b)=2^a3^{b-1}-1$. Then $11=X(2,2)$, and $(X+1)/2$ has exactly $ab$ divisors. Its divisor count has two prime factors with multiplicity precisely when both parameters are prime.
+
+Two prime parameters take the state in two steps to $X(a+b,2)$ and begin the next even target. Otherwise the scan moves to $X(a-1,b+1)$, preserving the sum. The failure endpoint $X(1,b)$ enters the residue-one branch and decreases by fours to $1$. An orbit avoiding $1$ cannot have such an endpoint. Conversely, a prime pair in each round gives a positive-step transition to the next round. Strong induction on a hypothetical hitting time, with $1$ fixed, rules out hitting $1$ within a round. \cite{source,provenance}
+\section{Scope and verification}
+The local equivalence is complete. A different contributor's version was published. The theorem leaves the common truth value of the two statements open. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.LiJiaminSevenOrbitIff}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean#L126}{\path{forward}}
+\begin{Verbatim}
+lemma forward (h : Safe 7) : All := by
+  have h<U+2080> : Safe (val 2 2) := by
+    rw [<- start]
+    exact fun k => h (k+2)
+  intro N hN he
+  suffices Safe (val (N-2) 2) by
+    have he' := (scan (N-2) 2 (by omega) (by omega) this).1
+    rwa [Nat.sub_add_cancel (by omega)] at he'
+  induction N using Nat.strong_induction_on with
+  | ind N ih =>
+    by_cases h4 : N=4
+    <U+00B7> subst N;exact h<U+2080>
+    have hv : Even (N-2) := by rw [even_iff_two_dvd] at he |-;omega
+    have h6 : 6 <= N := by rw [even_iff_two_dvd] at he;omega
+    have hh := ih (N-2) (by omega) (by omega) hv
+    have hr := (scan (N-2-2) 2 (by omega) (by omega) hh).2
+    rwa [show N-2-2+2=N-2 by omega] at hr
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean#L164}{\path{reverse}}
+\begin{Verbatim}
+lemma reverse (h : All) : Safe 7 := by
+  have hv (k N : Nat) (hn : 4 <= N) (he : Even N) :
+      step^[k] (val (N-2) 2) != 1 := by
+    induction k using Nat.strong_induction_on generalizing N with
+    | ind k ih =>
+      obtain <p,q,hp,hq,heq> := h N hn he
+      have hq' := hq.two_le
+      obtain <l,hl,hl'> := reach (N-2) 2 p q hp hq (by omega) (by omega) (by omega)
+      rw [Nat.sub_add_cancel (by omega)] at hl'
+      by_cases hk : l <= k
+      <U+00B7> have hne := ih (k-l) (by omega) (N+2) (by omega) (he.add (by decide))
+        rw [Nat.add_sub_cancel] at hne
+        rw [show k=k-l+l by omega,Function.iterate_add_apply,hl']
+        exact hne
+      intro hh
+      have hf : step 1 = 1 := by decide
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean#L197}{\path{Conjectures.Goldbach.LiJiaminSevenOrbitIff}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiJiaminSevenOrbitIff : (by
+  classical
+  let bigOmega (n : Nat) : Nat := n.primeFactorsList.length
+  let P (x : Nat) : Nat :=
+    if x = 1 then 1
+    else if x % 4 = 3 then
+      if bigOmega ((x + 1) / 2).divisors.card = 2 then x + 1 else 3 * x + 1
+    else if x % 4 = 2 then x / 2
+    else if x % 4 = 1 then x - 4
+    else 6 * 2 ^ (bigOmega x) - 1
+  exact (forall  k : Nat, P^[k] 7 != 1)  <-> 
+    (forall  N : Nat, 4 <= N  ->  Even N  -> 
+      exists  p q : Nat, Nat.Prime p  /\  Nat.Prime q  /\  p + q = N)) := by
+  exact <G018Orbit.forward,G018Orbit.reverse>
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/SevenOrbit/solo.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiJiaminSevenOrbitIff/lean/Conjectures/Goldbach/LiJiaminSevenOrbitIff.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-jiamin-seven-orbit-iff}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b87249f48a48846813581f81290b34f189615af1}{Source}.
+\end{thebibliography}
+\end{document}

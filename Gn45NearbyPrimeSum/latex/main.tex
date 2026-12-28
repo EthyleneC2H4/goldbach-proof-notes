@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{已有素数和附近的 GN45 成功中心}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={已有素数和附近的 GN45 成功中心},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+设偶数 $m\ge131072$ 是两个奇素数之和。存在与 $m$ 同余模 6 的成功偶数 $n\ge65536$，满足 $(n-m)^2<36(\lfloor\log_2m\rfloor+2)^3$，强于提案系数 $90$。 \cite{source}
+\section{证明推导}
+在含 $m$ 的有限同余类中最大化一个表示数幂减去二次距离惩罚的量。起点 $m$ 的正表示数给比较基准，所以极大元的惩罚不能超过可用的表示数预算。整型幂界把这个预算转成显式距离上界。
+
+若极大中心的梯形板不成功，冻结的递推不等式迫使其窗口某个 $\pm6j$ 邻位有更大的修正值。用所选的惩罚常数估计移动时二次项的变化，得到与最大性冲突。边界检查保证该邻位仍在选定的有限集合中，且目标保持偶性与同余类。 \cite{source,provenance}
+\section{适用范围与核验状态}
+本地证明保存了母提案及较强半径界。它从已有奇素数和出发，得到存在成功邻近中心。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.Gn45NearbyPrimeSum}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45NearbyPrimeSum/lean/Gn45NearbyPrimeSum.lean#L510}{\path{Conjectures.Goldbach.Gn45NearbyPrimeSum}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45NearbyPrimeSum :
+    (forall  m : Nat, 131072 <= m  ->  Even m  -> 
+      (let P := (Finset.Ico 3 m).filter Nat.Prime
+       0 < (P.filter (fun p => m-p  in  P)).card)  -> 
+    exists  n : Nat, 65536 <= n  /\  Even n  /\  n % 6 = m % 6  /\ 
+      ((n - m) + (m - n))^2 < 90 * (Nat.log 2 m + 2)^3  /\ 
+      (let P := (Finset.Ico 3 n).filter Nat.Prime
+       let k := Nat.log 2 n + 1
+       let R := fun m : Nat => (P.filter (fun p => m-p  in  P)).card
+       let H := fun j : Nat => R (n+6*j) * R (n-6*j)
+       forall  Z : Nat  ->  Nat, Z 0 = 1  ->  Z 1 = R n  -> 
+         (forall  i : Nat, Z (i+2) = R n * Z (i+1) + H ((i+2)/2) * Z i)  -> 
+         2^k * ( prod  j  in  Finset.Icc 1 k, H j) < Z (2*k))) := by
+  intro m hm he ha
+  obtain <n,hn,h<U+2082>,h<U+2083>,h<U+2084>,h<U+2085>> := G018Nearby.nearby hm he ha
+  refine <n,hn,h<U+2082>,h<U+2083>,?_,h<U+2085>>
+  unfold G018Nearby.dist G018Nearby.radius at h<U+2084>
+  omega
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Gn45NearbyPrimeSum.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45NearbyPrimeSum/lean/Gn45NearbyPrimeSum.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-nearby-prime-sum}{来源}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{来源}.
+\end{thebibliography}
+\end{document}

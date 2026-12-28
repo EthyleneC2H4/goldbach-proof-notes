@@ -120,7 +120,14 @@ def main():
     args = parser.parse_args()
     if args.proposition not in entries:
         parser.error(f"unknown proposition {args.proposition!r}. See README.md for names.")
-    replay(entries[args.proposition], args.upstream.expanduser().resolve(), catalogue["upstream_revision"])
+    entry = entries[args.proposition]
+    if not entry.get("archive_replay", True):
+        parser.error(
+            f"{args.proposition} has a separate verification environment. "
+            "See its proof note and provenance in proofs.json."
+        )
+    revision = entry.get("upstream_revision", catalogue["upstream_revision"])
+    replay(entry, args.upstream.expanduser().resolve(), revision)
 
 
 if __name__ == "__main__":

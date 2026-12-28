@@ -1,0 +1,5 @@
+2026-12-28 00:48:52
+1e9-8e9 complete [0, 1, 2] moduli 9895 reduced classes 30394112 integer comparisons 30073320016 ppm 495601
+8e9-1.7e12 complete [0, 1, 2] moduli 9895 reduced classes 30394112 integer comparisons 60699702032 ppm 462878
+through 1.3e9 from 1e6, all 103 small moduli PASS
+ALL FINITE SUMMARY CHECKS PASSED

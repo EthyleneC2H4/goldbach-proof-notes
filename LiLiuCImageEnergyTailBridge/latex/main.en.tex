@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Image Energy Controls a Hilbert Spectral Tail}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Image Energy Controls a Hilbert Spectral Tail},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Suppose a self-adjoint operator $T$ has real eigenvalues $\mu_j$ in the supplied Hilbert basis and $\|Tv\|^2\le S^2/(4U)$ for $S,U>0$. The positive spectral tail above $S/(4U)$ is summable and at most $S/4$. \cite{source}
+\section{Proof reconstruction}
+Parseval for the image $Tv$ provides a summable series of squared coefficients. Self-adjointness rewrites each image coefficient as $\mu_j$ times the coefficient of $v$. Since $\mu_j$ is real, conjugation leaves it unchanged. The square $(2U\mu-S)^2$ proves
+\[
+ (\mu-S/(4U))_+\le (U/S)\mu^2
+\]
+for every real $\mu$, including negative eigenvalues.
+
+Multiply by the squared norm of the original coordinate and compare nonnegative terms with Parseval's summable sequence. The sum is at most $(U/S)\|Tv\|^2\le S/4$. The Lean conclusion uses \path{HasSum} to retain the convergence statement. \cite{source,provenance}
+\section{Scope and verification}
+The abstract bridge is locally checked. Its applications supply the stated spectral decomposition and the bound on the image energy. \cite{provenance}
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.LiLiuCImageEnergyTailBridge}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuCImageEnergyTailBridge/lean/Conjectures/Goldbach/LiLiuCImageEnergyTailBridge.lean#L3}{\path{Conjectures.Goldbach.LiLiuCImageEnergyTailBridge}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuCImageEnergyTailBridge : (by
+  classical
+  exact forall  (E : Type) [NormedAddCommGroup E] [InnerProductSpace Complex E] [CompleteSpace E]
+    (T : E  -> L[Complex] E) (basis : HilbertBasis Nat Complex E) (mu : Nat  ->  Real) (v : E)
+    (S U : Real), 0 < S  ->  0 < U  ->  IsSelfAdjoint T  -> 
+    (forall  j, T (basis j) = (<U+2191>(mu j) : Complex)  *  basis j)  -> 
+    <U+2016>T v<U+2016>^2 <= S^2 / (4*U)  -> 
+    exists  tail : Real, HasSum (fun j => max (mu j - S/(4*U)) 0 * <U+2016>inner Complex (basis j) v<U+2016> ^ 2) tail  /\ 
+      tail <= S / 4) := by
+  classical
+  intro E _ _ _ T basis mu v S U hS hU hT hmu hE
+  -- Parseval for the image vector includes both signs of the spectrum.
+  have hp : HasSum (fun j => <U+2016>inner Complex (basis j) (T v)<U+2016> ^ 2) (<U+2016>T v<U+2016> ^ 2) := by
+    have h := lp.hasSum_norm (p := 2) (by norm_num) (basis.repr (T v))
+    simpa [Real.rpow_two, HilbertBasis.repr_apply_apply] using h
+  have hc (j : Nat) :
+      inner Complex (basis j) (T v) = (mu j : Complex) * inner Complex (basis j) v := by
+    have hs : inner Complex (T (basis j)) v = inner Complex (basis j) (T v) :=
+      hT.isSymmetric (basis j) v
+    rw [<- hs, hmu, inner_smul_left, Complex.conj_ofReal]
+  have hmaj (j : Nat) :
+      max (mu j - S / (4*U)) 0 * <U+2016>inner Complex (basis j) v<U+2016> ^ 2 <=
+      (U / S) * <U+2016>inner Complex (basis j) (T v)<U+2016> ^ 2 := by
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/LiLiuCImageEnergyTailBridge.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuCImageEnergyTailBridge/lean/Conjectures/Goldbach/LiLiuCImageEnergyTailBridge.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The GN45 Disk: A Finite Coefficient Test and the Pan Interface}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The GN45 Disk: A Finite Coefficient Test and the Pan Interface},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Let $A_i$ count ordered representations of $n$ by $2i+2$ odd primes, $k=\lfloor\log_2n\rfloor+1$, and $r=k/n^2$. The disk bound reduces to $4\sum_{i=1}^{n-1}A_i r^i/(2i+2)!<A_0$. The shared finite certificate reaches $2097026$, and the asymptotic reduction leaves a common exceptional set. \cite{source}
+\section{Proof reconstruction}
+All coefficients are nonnegative, so the deviation anywhere in the disk is bounded by its value at the positive real endpoint $r$. Since that endpoint belongs to the disk, the test is equivalent. Deleting the first coordinate leaves a tuple that determines the entire representation, hence $A_i\le|P|^{2i+1}$. Combine this count with the factorial to bound the tail geometrically. On centers with the established prime-pair bound, the resulting quantity is below $A_0$.
+
+Outside the GRH exceptional set, many middle splits of a large target have many prime pairs at both ends. Combining them gives $A_1\log^4 n\ge n^3/20$. An eventual disk bound then implies $kA_1<6n^2A_0$ from its linear term. This suffices for the Pan W1 half-cutoff condition. \cite{source,provenance}
+\section{Scope and verification}
+The finite certificate covers even centers through $2097026$. The asymptotic count and transfer to Pan use the explicit GRH input. The remaining disk centers still need verification. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+\clearpage
+\section{Lean declarations and replay}
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45EvenSetDisc/lean/DiscReduction.lean#L245}{\path{radial}}
+\begin{Verbatim}
+theorem radial (hn : 0 < n) : OK n  <->  4*tail n (radius n) < coeff n 0 := by
+  have h<U+2080> : <U+2016>F n 0<U+2016> = (coeff n 0:Real)/2 := by
+    rw [at_zero hn,norm_div,Complex.norm_natCast,Complex.norm_ofNat]
+  have hr : 0 <= radius n := by unfold radius;positivity
+  constructor
+  <U+00B7> intro h
+    have hh := h (radius n) (by
+      rw [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hr]
+      exact le_of_eq (mul_div_cancel<U+2080> _ (by positivity : (n:Real)^2!=0)))
+    rw [boundary hn hr,h<U+2080>] at hh
+    linarith
+  intro hh z hz
+  have hu : <U+2016>z<U+2016> <= radius n := (le_div_iff<U+2080>' (by positivity : 0 < (n:Real)^2)).mpr hz
+  rw [h<U+2080>]
+  linarith only [dominates hn hu,hh]
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45EvenSetDisc/lean/DiscReduction.lean#L284}{\path{equivalent}}
+\begin{Verbatim}
+theorem equivalent :
+  (by
+  classical
+  exact
+    forall  n : Nat, 65536 <= n  ->  Even n  -> 
+      let P := (Finset.Ico 3 n).filter Nat.Prime
+      let k := Nat.log 2 n + 1
+      let A := fun i : Nat => ((Finset.univ : Finset (Fin (2*i+2)  ->  Fin n)).filter
+        (fun f => (forall  j, (f j).val  in  P)  /\  ( sum  j, (f j).val) = n)).card
+      let F := fun z : Complex =>  sum  i  in  Finset.range n,
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/DiscReduction.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45EvenSetDisc/lean/DiscReduction.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-even-set-disc}{Source}.
+\end{thebibliography}
+\end{document}

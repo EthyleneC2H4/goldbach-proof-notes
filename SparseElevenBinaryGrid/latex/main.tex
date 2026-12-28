@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{稀疏十一坐标二进制网格}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={稀疏十一坐标二进制网格},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+在冻结题的模数、速度、短关系和算法假设下，Lean 证明好格点的比例严格超过 $1/10000$，并由此得到原题要求的 $1/125000$。同一见证搜索按二进制箱合并，保留题设的有限步骤约束。 \cite{source}
+\section{证明推导}
+先用 \path{Arc.lean} 中的三角多项式包住略放宽的闭坏弧，把格点指标改写为有限 Fourier 和。每个坐标的坏点预算为 $10001h/100000$，其中 $h$ 是网格点数。模 $h$ 的角色正交让非共振频率在全格求和时消失。对三色共振使用投影单射，把三系数乘积的和还原到单坐标的三次和，再用 Hölder 不等式和 $31/4000$ 的显式上界。
+
+接着在 \path{Fourier.lean} 将十九次二项节省与九次三项扣除合并，净节省 $401h/4000$。减去十一项单坐标坏点预算后，留下至少 $14h/100000$ 的余量。这里放宽坏弧、三次和上界与净节省必须使用同一个格点归一化。最后 \path{Grid.lean} 每次按同箱合并和移位估计损失，将仍为正的计数换为实际见证。 \cite{source,provenance}
+\section{适用范围与核验状态}
+上游采用另一份证明。本地四模块版以原题声明、加强版及逐位引理分别重导入核验。加强版使用同一组题设，未另行送验。$1/10000$ 是该冻结网格的下界。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.LonelyRunner.SparseElevenBinaryGrid}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SparseElevenBinaryGrid/lean/Conjectures/LonelyRunner/SparseElevenBinaryGrid.lean#L18}{\path{Conjectures.LonelyRunner.SparseElevenBinaryGrid}}
+\begin{Verbatim}
+theorem Conjectures.LonelyRunner.SparseElevenBinaryGrid : (by
+  classical
+  exact forall  (h : Nat) (a : Fin 11  ->  Nat) (phi : Fin 11  ->  Rat),
+    0 < h  ->  (forall  i, 150000 < h / Nat.gcd h (a i))  -> 
+    let x : Fin 11  ->  Nat  ->  Rat := fun i j =>
+      Int.fract (phi i + (j : Rat) * (a i : Rat) / (h : Rat))
+    let sparse : Prop := exists  color : Fin 11  ->  Fin 3, Function.Surjective color  /\ 
+      forall  i j : Fin 11, color i != color j  ->  forall  p q : Int,
+        0 < p.natAbs  ->  p.natAbs <= 378  ->  0 < q.natAbs  ->  q.natAbs <= 378  -> 
+        not  ((h : Int)  dvd  p * (a i : Int) + q * (a j : Int))
+    let b := Nat.log 2 (h - 1) + 1
+    let M := 2000000 * b
+    let key : Nat  ->  Fin 11  ->  Int := fun j i => floor((M : Rat) * x i j)
+    let R : Nat  ->  Finset Nat := Nat.rec (motive := fun _ => Finset Nat) {0}
+      (fun k A =>
+        let C := A <U+222A> A.image (fun j => (j + 2 ^ k) % h)
+        C.filter (fun j => forall  t  in  C, key t = key j  ->  j <= t))
+    sparse  -> 
+      h < 125000 * ((Finset.range h).filter (fun j =>
+        forall  i : Fin 11, (50001 : Rat) / 1000000 < x i j  /\ 
+          x i j < (949999 : Rat) / 1000000)).card  /\ 
+      (forall  k <= b, (R k).card <= M ^ 11  /\  R k  subset  Finset.range h)  /\ 
+      exists  j  in  R b, forall  i : Fin 11, (1 : Rat) / 20 < x i j  /\  x i j < (19 : Rat) / 20) := by
+-- ...
+\end{Verbatim}
+源码提交 \path{56842e875297e8b6e44c2aa80571ede424c251d7}。
+工作台核验记录
+\begin{itemize}
+\item \path{GOLDBACH_CONTROL.md} 的“G009 · 稀疏十一坐标二进制网格的归档”一节
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/LonelyRunner/SparseElevenBinaryGrid.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SparseElevenBinaryGrid/lean/Conjectures/LonelyRunner/SparseElevenBinaryGrid.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-sparse-eleven-binary-grid}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/55f50b18638231ac30751967727f703d6e03c08f}{来源}.
+\end{thebibliography}
+\end{document}

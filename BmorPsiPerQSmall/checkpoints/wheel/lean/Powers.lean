@@ -1,0 +1,360 @@
+import Advance
+namespace G018Wheel
+noncomputable section
+open Finset G018AP ArithmeticFunction
+variable {p n q a i m : Nat}
+
+def limitOdd (i : Nat) : Nat :=
+  [2154,100,26,12,8,5,4,3,3,2,2,2,2,2,2,2].getD i 0
+
+theorem limitOdd_cut {p i : Nat} (hi : i < 16) (h : p^(2*i+3) ≤ last) :
+    p ≤ limitOdd i := by
+  have hc : ∀ k < 16, last < (limitOdd k + 1)^(2*k+3) := by decide
+  by_contra! hp
+  exact (not_lt.mpr ((Nat.pow_le_pow_left hp (2*i+3)).trans h)) (hc i hi)
+
+def octaves := (range 16).sigma (fun i => (Icc 0 (limitOdd i)).filter Nat.Prime)
+def oddNumber (w : Σ _i : Nat, Nat) := w.2^(2*w.1+3)
+def oddPowers : Finset Nat := octaves.image oddNumber
+
+theorem oddPowers_mass : (∑ n ∈ oddPowers, vonMangoldt n) ≤ 3300 := by
+  have hn : (∑ i ∈ range 16, (limitOdd i:ℝ)) = 2329 := by
+    norm_num [sum_range_succ,limitOdd,List.getD]
+  have h4 : Real.log 4 ≤ (139:ℝ)/100 := by
+    rw [show (4:ℝ) = 2*2 by norm_num,Real.log_mul (by norm_num) (by norm_num)]
+    linarith [Real.log_two_lt_d9]
+  rw [oddPowers]
+  refine (sum_image_le_of_nonneg (fun i _ => vonMangoldt_nonneg)).trans ?_
+  rw [octaves,sum_sigma]
+  calc
+    _ = ∑ i ∈ range 16, Chebyshev.theta (limitOdd i) := by
+      refine sum_congr rfl fun i _ => ?_
+      rw [Chebyshev.theta_eq_sum_Icc,Nat.floor_natCast]
+      refine sum_congr rfl fun j hj => ?_
+      exact (vonMangoldt_apply_pow (k:=2*i+3) (by omega)).trans
+        (vonMangoldt_apply_prime (mem_filter.mp hj).2)
+    _ ≤ ∑ i ∈ range 16, Real.log 4 * (limitOdd i:ℝ) :=
+      sum_le_sum fun i _ => Chebyshev.theta_le_log4_mul_x (Nat.cast_nonneg _)
+    _ ≤ 3300 := by rw [← Finset.mul_sum,hn]; linarith
+
+theorem oddPowers_mem {n : Nat} (hn : n ≤ last) (hl : vonMangoldt n ≠ 0)
+    (hp : ¬n.Prime) (hs : ∀ k : Nat, n ≠ k^2) : n ∈ oddPowers := by
+  obtain ⟨p,k,hp',hk,rfl⟩ := (isPrimePow_nat_iff _).mp (vonMangoldt_ne_zero_iff.mp hl)
+  have h₂ := hp'.two_le
+  have hne : k ≠ 1 := by intro h;rw [h,pow_one] at hp;exact hp hp'
+  have he : k%2 ≠ 0 := by
+    intro hm
+    exact hs (p^(k/2)) (by rw [← pow_mul,show k/2*2 = k by omega])
+  have hu : k < 34 := by
+    by_contra! hv
+    have h0 : 2^34 ≤ p^k :=
+      (Nat.pow_le_pow_left h₂ 34).trans (Nat.pow_le_pow_right hp'.pos hv)
+    exact (not_lt.mpr (h0.trans hn)) (by decide)
+  let i := (k-3)/2
+  have hi : i < 16 := by unfold i;omega
+  have hi' : 2*i+3 = k := by unfold i;omega
+  have hb := limitOdd_cut (p:=p) hi (by rwa [hi'])
+  exact mem_image.mpr ⟨⟨i,p⟩,mem_sigma.mpr ⟨mem_range.mpr hi, mem_filter.mpr
+    ⟨mem_Icc.mpr ⟨Nat.zero_le _,hb⟩,hp'⟩⟩, by simp [oddNumber,hi']⟩
+
+def APInts (q a b n : Nat) := (Ioc b n).filter fun i => i%q = a%q
+def sqInputs (q a n : Nat) :=
+  (Ioc first.sqrt n.sqrt).filter fun i => i^2%q = a%q
+def squares (q a n : Nat) := (sqInputs q a n).image (fun i => i^2)
+def rest (q a n : Nat) := APInts q a first n \ (primeSlice q a n ∪ squares q a n)
+
+theorem mass_difference {b : Nat} (hb : b ≤ n) :
+    mass q a n - mass q a b = ∑ k ∈ APInts q a b n, vonMangoldt k := by
+  have h : Ico (b+1) (n+1) = Ioc b n := by ext; simp
+  rw [APInts,sum_filter,← h, sum_Ico_eq_sub _ (by omega)]
+  rfl
+
+theorem rest_parts (q a n : Nat) :
+    primeSlice q a n ∪ squares q a n ⊆ APInts q a first n := by
+  intro i hi
+  rcases mem_union.mp hi with h|h
+  · obtain ⟨hl,_,hr⟩ := mem_filter.mp h
+    exact mem_filter.mpr ⟨hl,hr⟩
+  · obtain ⟨m,hm,rfl⟩ := mem_image.mp h
+    obtain ⟨h,ha⟩ := mem_filter.mp hm
+    obtain ⟨h₁,h₂⟩ := mem_Ioc.mp h
+    exact mem_filter.mpr ⟨mem_Ioc.mpr ⟨Nat.sqrt_lt'.mp h₁,Nat.le_sqrt'.mp h₂⟩,ha⟩
+
+theorem rest_disjoint (q a n : Nat) : Disjoint (primeSlice q a n) (squares q a n) := by
+  rw [disjoint_left]
+  intro i hi hm
+  obtain ⟨m,_,rfl⟩ := mem_image.mp hm
+  exact Nat.Prime.not_prime_pow (by decide : 2 ≤ 2) (mem_filter.mp hi).2.1
+
+theorem rest_subset (hn : n ≤ last) :
+    ((rest q a n).filter fun i => vonMangoldt i ≠ 0) ⊆ oddPowers := by
+  intro m hm
+  obtain ⟨hr,hl⟩ := mem_filter.mp hm
+  obtain ⟨hAP,hnot⟩ := mem_sdiff.mp hr
+  obtain ⟨hi,hrm⟩ := mem_filter.mp hAP
+  obtain ⟨h₁,h₂⟩ := mem_Ioc.mp hi
+  apply oddPowers_mem (h₂.trans hn) hl
+  · exact fun hp => hnot (mem_union_left _ (mem_filter.mpr ⟨hi,hp,hrm⟩))
+  · rintro k rfl
+    exact hnot (mem_union_right _ (mem_image.mpr
+      ⟨k,mem_filter.mpr ⟨mem_Ioc.mpr ⟨Nat.sqrt_lt'.mpr h₁,Nat.le_sqrt'.mpr h₂⟩,hrm⟩,rfl⟩))
+
+def oddMass (q a n : Nat) := ∑ i ∈ rest q a n, vonMangoldt i
+
+theorem oddMass_bound (hn : n ≤ last) : 0 ≤ oddMass q a n ∧ oddMass q a n ≤ 3300 := by
+  constructor
+  · exact sum_nonneg (fun _ _ => vonMangoldt_nonneg)
+  · have he : oddMass q a n = ∑ i ∈ rest q a n with vonMangoldt i ≠ 0, vonMangoldt i := by
+      rw [oddMass,sum_filter]
+      apply sum_congr rfl
+      intro x _
+      by_cases h : vonMangoldt x = 0 <;> simp [h]
+    rw [he]
+    exact (sum_le_sum_of_subset_of_nonneg (rest_subset hn) (fun _ _ _ => vonMangoldt_nonneg)).trans
+      oddPowers_mass
+
+theorem sum_squares (q a n : Nat) :
+    (∑ i ∈ squares q a n, vonMangoldt i) = ∑ i ∈ sqInputs q a n, vonMangoldt i := by
+  rw [squares,sum_image]
+  · exact sum_congr rfl fun _ _ => vonMangoldt_apply_pow (by decide)
+  · intro i _ j _ h
+    exact (Nat.pow_left_injective (by decide : 2 ≠ 0)) h
+
+theorem mass_partition (hn : first ≤ n) :
+    mass q a n = mass q a first + logSum (primeSlice q a n) +
+      (∑ i ∈ sqInputs q a n, vonMangoldt i) + oddMass q a n := by
+  have he := sum_sdiff (f:=fun i => vonMangoldt i) (rest_parts q a n)
+  rw [sum_union (rest_disjoint q a n),sum_squares,← mass_difference hn] at he
+  have hp : (∑ i ∈ primeSlice q a n, vonMangoldt i) = logSum (primeSlice q a n) :=
+    sum_congr rfl fun i hi => vonMangoldt_apply_prime (mem_filter.mp hi).2.1
+  rw [hp] at he
+  unfold oddMass rest
+  linarith
+
+def roots (q a : Nat) := (range q).filter fun b => b^2%q = a%q
+
+theorem roots_card (q a : Nat) :
+    rootsFor q a q = (roots q a).card := by
+  suffices h : ∀ n, rootsFor q a n = ∑ b ∈ range n, if b^2%q = a%q then 1 else 0 by
+    rw [roots,card_filter,h]
+  intro n
+  induction n with
+  | zero => simp [rootsFor]
+  | succ n ih =>
+    change (if n*n%q = a%q then rootsFor q a n + 1 else rootsFor q a n) = _
+    rw [sum_range_succ,ih,pow_two]
+    split <;> simp
+
+theorem root_unit (ha : a.Coprime q) (hi : i ∈ roots q a) : i.Coprime q := by
+  have he : i^2 ≡ a [MOD q] := (mem_filter.mp hi).2
+  exact (Nat.coprime_pow_left_iff (by decide : 0 < 2) _ _).mp
+    (Nat.coprime_iff_gcd_eq_one.mpr (he.gcd_eq.trans ha.gcd_eq_one))
+
+theorem sqInputs_sum (hq : 0 < q) (hn : first ≤ n) :
+    (∑ i ∈ sqInputs q a n, vonMangoldt i) =
+      ∑ b ∈ roots q a, (mass q b n.sqrt - mass q b first.sqrt) := by
+  have hmap : ∀ i ∈ sqInputs q a n, i%q ∈ roots q a := by
+    intro i hi
+    have hh : (i%q)^2 ≡ i^2 [MOD q] := (Nat.mod_modEq i q).pow _
+    exact mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt i hq),
+      (show (i%q)^2 % q = i^2%q from hh).trans (mem_filter.mp hi).2⟩
+  rw [← sum_fiberwise_of_maps_to (g:=fun i => i%q) hmap]
+  refine sum_congr rfl fun b hb => ?_
+  rw [mass_difference (Nat.sqrt_le_sqrt hn)]
+  obtain ⟨hbr,hba⟩ := mem_filter.mp hb
+  apply sum_congr _ (fun _ _ => rfl)
+  ext i
+  simp only [sqInputs,APInts,mem_filter,Nat.mod_eq_of_lt (mem_range.mp hbr)]
+  constructor
+  · exact fun ⟨⟨hi,_⟩,he⟩ => ⟨hi,he⟩
+  · rintro ⟨hi,he⟩
+    have hm : i ≡ b [MOD q] := by rw [Nat.ModEq,Nat.mod_eq_of_lt (mem_range.mp hbr)]; exact he
+    exact ⟨⟨hi, (show i^2%q = b^2%q from hm.pow 2).trans hba⟩,he⟩
+
+abbrev Early := APRange first (Real.sqrt 7/2)
+
+theorem early_estimate (h : Early) (hq : 3 ≤ q) (hu : q ≤ 105) (ha : a.Coprime q)
+    (hn : 1 ≤ n) (hb : n ≤ first) :
+    |mass q a n - (n:ℝ)/q.totient| ≤ (Real.sqrt 7/2) * Real.sqrt n := by
+  have hh := h q a hq hu ha n (by exact_mod_cast hn) (by exact_mod_cast hb)
+  rwa [Nat.floor_natCast] at hh
+
+theorem early_bound (h : Early) (hq : 3 ≤ q) (hu : q ≤ 105) (ha : a.Coprime q)
+    (hn : 1 ≤ n) (hb : n ≤ first) :
+    |mass q a n - (n:ℝ)/q.totient| ≤ 450 := by
+  have he := early_estimate h hq hu ha hn hb
+  have h7 : Real.sqrt 7/2 ≤ 4/3 := by
+    nlinarith only [Real.sqrt_nonneg 7,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 7)]
+  have hm : Real.sqrt n ≤ 325 := by
+    rw [Real.sqrt_le_iff]
+    constructor
+    · norm_num
+    · exact_mod_cast (hb.trans (by decide : first ≤ 325^2))
+  exact he.trans ((mul_le_mul h7 hm (by positivity) (by norm_num)).trans (by norm_num))
+
+theorem start_root : Nat.sqrt first = 324 := by
+  exact le_antisymm (Nat.le_of_lt_succ (Nat.sqrt_lt'.mpr (by decide)))
+    (Nat.le_sqrt'.mpr (by decide))
+
+theorem start_bound (h : Early) (hq : 3 ≤ q) (hu : q ≤ 105) (ha : a.Coprime q) :
+    |mass q a first.sqrt - (first.sqrt:ℝ)/q.totient| ≤ 25 := by
+  rw [start_root]
+  have he := early_estimate (n:=324) h hq hu ha (by decide) (by decide)
+  have h7 : Real.sqrt 7/2 ≤ 4/3 := by
+    nlinarith only [Real.sqrt_nonneg 7,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 7)]
+  have hm : Real.sqrt ((324:ℕ):ℝ) ≤ 18 := by rw [Real.sqrt_le_iff];norm_num
+  exact he.trans ((mul_le_mul h7 hm (by positivity) (by norm_num)).trans (by norm_num))
+
+theorem close_sqrts (hm : 1900000000 ≤ m) (hn : n ≤ m+7864320) :
+    n.sqrt ≤ m.sqrt + 100 := by
+  have h₁ : 43000 ≤ m.sqrt := Nat.le_sqrt'.mpr ((by decide : 43000^2 ≤ 1900000000).trans hm)
+  have h₂ : m < (m.sqrt+1)^2 := Nat.sqrt_lt'.mp (Nat.lt_succ_self _)
+  apply Nat.le_of_lt_succ
+  apply Nat.sqrt_lt'.mpr
+  nlinarith
+
+def rootBase (q m : Nat) := m.sqrt*1000000/q.totient
+
+theorem rootBase_close (hq : 0 < q) (hm : m ≤ n)
+    (hclose : n.sqrt ≤ m.sqrt + 100) :
+    |1000000*((n.sqrt:ℝ)/q.totient - (first.sqrt:ℝ)/q.totient) - rootBase q m| ≤
+      425000000 := by
+  have ht := Nat.totient_pos.mpr hq
+  have ht' : (0:ℝ) < q.totient := by exact_mod_cast ht
+  have hl : (rootBase q m:ℝ)*q.totient ≤ (m.sqrt:ℝ)*1000000 := by
+    exact_mod_cast Nat.div_mul_le_self (m.sqrt*1000000) q.totient
+  have hu : (m.sqrt:ℝ)*1000000 < ((rootBase q m:ℝ)+1)*q.totient := by
+    have hh : m.sqrt*1000000 < (rootBase q m+1)*q.totient :=
+      (Nat.div_lt_iff_lt_mul ht).mp (Nat.lt_succ_self _)
+    exact_mod_cast hh
+  have ha : (1:ℝ) ≤ q.totient := by exact_mod_cast (show 1 ≤ q.totient from ht)
+  have hn' : (n.sqrt:ℝ) ≤ (m.sqrt:ℝ)+100 := by exact_mod_cast hclose
+  have hm' : (m.sqrt:ℝ) ≤ (n.sqrt:ℝ) := by exact_mod_cast Nat.sqrt_le_sqrt hm
+  rw [start_root,abs_le]
+  norm_num
+  constructor <;> field_simp <;> linarith
+
+theorem one_root (h : Early) (hq : 3 ≤ q) (hu : q ≤ 105) (ha : a.Coprime q)
+    (hm : 1900000000 ≤ m) (hl : m ≤ n) (hr : n ≤ m+7864320) (hn : n ≤ last) :
+    |1000000*(mass q a n.sqrt-mass q a first.sqrt) - rootBase q m| ≤ 900000000 := by
+  have h₁ : 1 ≤ n.sqrt := Nat.le_sqrt'.mpr (by norm_num;omega)
+  have h₂ : n.sqrt ≤ first := Nat.le_of_lt_succ (Nat.sqrt_lt'.mpr
+    (hn.trans_lt (by decide : last < (first+1)^2)))
+  have hx := abs_le.mp (early_bound h hq hu ha h₁ h₂)
+  have hy := abs_le.mp (start_bound h hq hu ha)
+  have hz := abs_le.mp (rootBase_close (q:=q) (by omega) hl (close_sqrts hm hr))
+  rw [abs_le]
+  constructor <;> linarith only [hx.1,hx.2,hy.1,hy.2,hz.1,hz.2]
+
+theorem all_roots (h : Early) (hq : 3 ≤ q) (hu : q ≤ 105) (ha : a.Coprime q)
+    (hm : 1900000000 ≤ m) (hl : m ≤ n) (hr : n ≤ m+7864320) (hn : n ≤ last)
+    (hsmall : rootsFor q a q ≤ 8) :
+    |1000000*(∑ i ∈ sqInputs q a n, vonMangoldt i) -
+      ↑(rootsFor q a q * rootBase q m)| ≤ 7200000000 := by
+  have h₀ : first ≤ n := by unfold first;omega
+  rw [sqInputs_sum (by omega) h₀,roots_card,Nat.cast_mul,
+    ← nsmul_eq_mul, ← sum_const,Finset.mul_sum,← sum_sub_distrib]
+  refine (abs_sum_le_sum_abs _ _).trans ?_
+  calc
+    _ ≤ ∑ _i ∈ roots q a, (900000000:ℝ) := by
+      apply sum_le_sum
+      intro i hi
+      exact one_root h hq hu (root_unit ha hi) hm hl hr hn
+    _ ≤ 7200000000 := by
+      rw [sum_const,nsmul_eq_mul,← roots_card]
+      have hh : (rootsFor q a q:ℝ) ≤ 8 := by exact_mod_cast hsmall
+      linarith only [hh]
+
+theorem analytic_shift (h : Early) (hq : 3 ≤ q) (hu : q ≤ 105) (ha : a.Coprime q)
+    (hm : 1900000000 ≤ m) (hl : m ≤ n) (hr : n ≤ m+7864320) (hn : n ≤ last)
+    (hsmall : rootsFor q a q ≤ 8) :
+    |1000000*mass q a n - (1000000*(first:ℝ)/q.totient +
+      1000000*logSum (primeSlice q a n) + ↑(rootsFor q a q * rootBase q m))| ≤
+       12000000000 := by
+  have he := abs_le.mp (all_roots h hq hu ha hm hl hr hn hsmall)
+  have hf := abs_le.mp (early_bound h hq hu ha (n:=first) (by decide) le_rfl)
+  have ho := oddMass_bound (q:=q) (a:=a) hn
+  rw [mass_partition (by unfold first;omega),mul_div_assoc,abs_le]
+  constructor <;> linarith only [he.1,he.2,hf.1,hf.2,ho.1,ho.2]
+
+def guardRoots (q : Nat) : Nat → Bool :=
+  Nat.rec true (fun i h => h && if i.gcd q = 1 then decide (rootsFor q i q ≤ 8) else true)
+
+def guardAll : Nat → Bool :=
+  Nat.rec true (fun i h => h && guardRoots i i)
+
+theorem guard_ok {b : Nat} (h : guardRoots q b = true) (ha : a.Coprime q) (hb : a < b) :
+    rootsFor q a q ≤ 8 := by
+  induction b with
+  | zero => omega
+  | succ b ih =>
+    change (guardRoots q b && if b.gcd q = 1 then decide (rootsFor q b q ≤ 8) else true) = true at h
+    rw [Bool.and_eq_true] at h
+    rcases (show a < b ∨ a = b by omega) with h₁|rfl
+    · exact ih h.1 h₁
+    · simpa [ha.gcd_eq_one] using h.2
+
+theorem guardAll_ok {b : Nat} (h : guardAll b = true) (hq : q < b) :
+    guardRoots q q = true := by
+  induction b with
+  | zero => omega
+  | succ b ih =>
+    change (guardAll b && guardRoots b b) = true at h
+    rw [Bool.and_eq_true] at h
+    rcases (show q < b ∨ q = b by omega) with h₁|rfl
+    · exact ih h.1 h₁
+    · exact h.2
+
+theorem roots_bounded_of_check (h : guardAll 106 = true) (hq : 3 ≤ q) (hu : q ≤ 105)
+    (ha : a.Coprime q) : rootsFor q a q ≤ 8 := by
+  have hg := guardAll_ok (q:=q) h (by omega)
+  have ha' : (a%q).Coprime q := Nat.coprime_iff_gcd_eq_one.mpr
+    ((Nat.mod_modEq a q).gcd_eq.trans ha.gcd_eq_one)
+  have hr := guard_ok hg ha' (Nat.mod_lt _ (by omega))
+  rwa [roots_card,roots, Nat.mod_mod,← show
+    rootsFor q a q = ((range q).filter fun b => b^2%q = a%q).card from roots_card q a] at hr
+set_option maxHeartbeats 90000000 in
+set_option maxRecDepth 65536 in
+theorem all_guard : guardAll 106 = true := by decide +kernel
+
+theorem correctOfEarly (h : Early) {c : Cfg} (hc : Sound c) : Correction c := by
+  intro k hk j hj ha x hx hlow hhigh
+  let u := offset k
+  let m := 30*u
+  let n := ⌊x⌋₊
+  have ha' : (m:ℝ) ≤ x := hlow
+  have hl : m ≤ n := Nat.le_floor ha'
+  have hr : n < 30*(u+Width) :=
+    (Nat.floor_lt (by linarith : 0 ≤ x)).mpr hhigh
+  have he : 2000000000 ≤ n := Nat.le_floor (by norm_num; exact hx)
+  have hr' : n ≤ m+7864320 := by unfold m;unfold Width at hr;omega
+  have hm : 1900000000 ≤ m := by omega
+  have hn : n ≤ last := hr.le.trans (high_ceiling hk)
+  have hsmall := roots_bounded_of_check all_guard hc.qlo hc.qhi ha
+  unfold sample primePart bias rootCount
+  rw [hc.phi]
+  exact analytic_shift h hc.qlo hc.qhi ha hm hl hr' hn hsmall
+
+def Listed (c : Cfg) : Prop :=
+  ∀ j < c.d, (c.atR j).Coprime c.q → ∀ x : ℝ, 2000000000 ≤ x → x ≤ 10000000000 →
+    |mass c.q (c.atR j) ⌊x⌋₊ - x/c.q.totient| ≤ x/24000
+
+lemma listed_of_valid {c : Cfg} (hc : Sound c) {st : State} (hs : st.ok = true)
+    (hv : Valid c 1272 0 st) : Listed c := by
+  have hh := (hv hs).2
+  intro j hj ha x hl hu
+  have he : x < (10003520040:ℝ) := by linarith
+  have hu' := hh.upper j hj ha x hl (by
+    rw [show c.low (offset 1272) 0 = 10003520040 by simp [Cfg.low,offset,Width]]
+    exact_mod_cast he)
+  have hl' := hh.lower j hj ha x hl (by
+    rw [show c.high (offset 1272) 0 = 10003520040 by simp [Cfg.high,offset,Width]]
+    exact_mod_cast he)
+  rw [hc.phi] at hu' hl'
+  unfold sample at hu' hl'
+  rw [abs_le]
+  constructor <;> linarith only [hu',hl']
+end
+end G018Wheel
+#print axioms G018Wheel.correctOfEarly
+#print axioms G018Wheel.listed_of_valid

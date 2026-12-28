@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{BKLNW 表 8 的零点圆盘证书与后四十九行}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={BKLNW 表 8 的零点圆盘证书与后四十九行},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+在 RH 输入下，640 个零点圆盘证书和表 8 后 49 行已核验。第一行剩余 $e^{40}\le x<3156000000^2$，在此区间给出 $|\psi(x)-x|\le 9\sqrt x$ 即足够。 \cite{source}
+\section{证明推导}
+每个候选中心为 $1/2+\mathrm{i}u/10^{24}$，圆盘半径 $10^{-14}$。两次 Schwarz 引理控制除差变化，用圆心及一边界点的 $\zeta$ 模下上界推出整个边界的正下界。若圆盘无零点，对 $1/\zeta$ 应用最大模原理矛盾。再使用 RH 把零点固定在临界线，验证 $\xi(1/2+it)/(t-g)$ 的连续实值非零延拓，便得到符号切换。
+
+两个 $\zeta$ 值以 $2^{192}$ 定点运算核查。采用 512 项和 20 阶 Euler--Maclaurin，逐项核对因子、对数、平方根和余项。把有符号零点对纳入显式公式后，用分段三角包络控制相位和，得到后 49 行。第一行通过较弱的平方根界即可接合。 \cite{source,provenance}
+\section{适用范围与核验状态}
+640 个圆盘的数值及后 49 行由已记录的 Lean 复编支持，RH 仍是显式输入。第一段的文献界已有纸面衔接，对应整段的 Lean 形式化尚待完成。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1,ref2}。
+\clearpage
+\section{Lean 声明与核验线索}
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean#L19}{\path{all_signs}}
+\begin{Verbatim}
+theorem all_signs (hRH : RiemannHypothesis) : EndSigns := by
+  intro i
+  have h := certify_list hRH checkedOps countOps recorded heights all_marks _ (ticks.get_mem i)
+  change G018Phase.xi (<U+2191>(ticks.get i) / (G018Mesh.base:Real)) *
+    G018Phase.xi (((ticks.get i:Real)+1) / (G018Mesh.base:Real)) < 0
+  rw [show (G018Mesh.base:Real)=2^32 from r_val]
+  exact h
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean#L27}{\path{after_first}}
+\begin{Verbatim}
+theorem after_first (hRH : RiemannHypothesis) :
+    forall  r  in  Rows.tail, satisfied r :=
+  rows_2_to_50 hRH (all_signs hRH)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean#L31}{\path{only_first}}
+\begin{Verbatim}
+theorem only_first (hRH : RiemannHypothesis) : Target  <->  G018Phase.StartOnly 3170000000 :=
+  reduction_640 hRH (all_signs hRH)
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Tables/Disks/README.md}
+\item \path{local-results/G018/verified/Tables/Phases/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Delivery.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bklnw-table8-row-bounds}{来源}.
+\bibitem{ref1} BKLNW, Table 8. \href{https://arxiv.org/abs/2002.11068}{来源}.
+\bibitem{ref2} Büthe, Theorem 2. \href{https://arxiv.org/abs/1511.02032}{来源}.
+\end{thebibliography}
+\end{document}

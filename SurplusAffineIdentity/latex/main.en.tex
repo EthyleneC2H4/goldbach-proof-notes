@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Six-Term Affine Surplus Identity}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Six-Term Affine Surplus Identity},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The local identity expands the surplus into a main term, an explicit correlation $R$, and controlled errors. It retains the sign and normalization of the correlation. \cite{source}
+\section{Proof reconstruction}
+Take a common $\varepsilon$ window for the left and right mixed estimates. Expand the exact identity for the same even $N$, keeping the endpoints when exchanging finite sums. The resulting discrepancy consists of six terms. Apply each estimate at tolerance $\eta/6$, take the maximum threshold, and sum their absolute values in the same units.
+
+The submitted imports introduced two declarations named \path{ZThin.twin}. The signatures could be checked in isolation, while the joint import failed. The local repair chooses three compatible modules used by the published identity and compares their types term by term. Both source versions are kept with the proof. \cite{source,provenance}
+\section{Scope and verification}
+The platform's final verdict on the submitted version was rejection. The repair was signature-checked locally. Its full dependency replay and a numerical lower bound for $R$ remain outstanding. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.SurplusAffineIdentity}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineIdentity/lean/Conjectures/Goldbach/SurplusAffineIdentity.lean#L103}{\path{Conjectures.Goldbach.SurplusAffineIdentity}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SurplusAffineIdentity : (by
+  classical
+  exact
+    forall  delta : Real, 0 < delta  ->  delta < 1/20  ->  forall  eta : Real, 0 < eta  -> 
+    exists  e<U+2080> : Real, 0 < e<U+2080>  /\  forall  epsilon : Real, 0 < epsilon  ->  epsilon < 1/1000  ->  epsilon < e<U+2080>  -> 
+    exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+    let L := Real.log (N : Real)
+    let c : Real := 1/2 - delta
+    let Z := (N : Real) ^ ((1:Real)/2 + epsilon)
+    let b := Real.log (2*c/(1-c))
+    let sigma := 2 * ( prod ' p : Nat, if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1)^2 else 1) *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real)-1)/((p : Real)-2)
+    let M := sigma * (N : Real) / L^2
+    let lo := (N : Real)/L^300
+    let X := (Finset.Icc (2:Nat) (N-2)).filter fun (x : Nat) => x.Coprime N  /\  lo <= (x:Real)  /\  lo <= ((N-x:Nat):Real)
+    let br : (Nat  ->  Real)  ->  (Nat  ->  Real)  ->  Real := fun f g => ( sum  x  in  X, f x * g (N-x)) / M
+    let mu : Nat  ->  Real := fun d => (ArithmeticFunction.moebius d : Real)
+    let A : Nat  ->  Finset Nat := fun n => n.primeFactors.filter fun r => N < r^3  /\  (r:Real) <= (N:Real)^c
+    let h : Nat  ->  Real := fun r => 1/(1-Real.log r/L)
+    let C : Nat  ->  Real := fun n => 1 +  sum  r  in  A n, h r
+    let U : Nat  ->  Real := fun _ => 1
+    let P : Nat  ->  Real := fun n => if n.Prime then 1 else 0
+    let omega : Nat  ->  Nat := fun n =>  sum  r  in  n.primeFactors, n.factorization r
+    let J : Nat  ->  Real := fun n => if omega n = 2  /\  (forall  r  in  n.primeFactors, N < r^3)  /\  A n = <U+2205> then 1 else 0
+-- ...
+\end{Verbatim}
+Originating commit \path{b71ac581cc90ce05dac6a8db71010f620498bb09}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/SurplusAffineIdentity/record.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/SurplusAffineIdentity.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineIdentity/lean/Conjectures/Goldbach/SurplusAffineIdentity.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-identity}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d705401d90b3ad0222a507a2c4e34b684b2034f3}{Source}.
+\bibitem{ref1} Two-Möbius affine route. \href{https://github.com/OurGoldbachProofs/goldbach-rough-surplus/blob/1b92fb7c811d1141ecef1132cb299a707424bf77/JoinedAffine.md}{Source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{李氏 S2 原筛集下界与高模数缺口}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={李氏 S2 原筛集下界与高模数缺口},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+在冻结筛集上，直接路线已经证明无条件系数 $5.89731252$，并且任何 $0<c<8\log(209/100)$ 都可最终取作下界系数。正式目标系数为 $6.533916$，本地另外给出到达该目标的单侧余项充分条件。 \cite{source}
+\section{证明推导}
+取分布指数 $d$、筛水平 $D=\lceil N^d\rceil$，以奇素数 $q<N^{50/309}$ 且 $(q,N)=1$ 构造筛积。Rosser 下权首先在点上支配指标，再按除数交换求和。对 $2<6.18d\le4$，用 Suzuki 下筛密度与完整欧拉乘积将下筛主项归一化为 $4\log(6.18d-1)/d$。当 $d<1/2$，加权 Bombieri--Vinogradov 估计覆盖所有余项。让 $d$ 从左趋于 $1/2$ 得极限系数，再以严格数值余量得到显式常数。
+
+在 $d=.58$ 的版本，低段剔除到 $N^{.4999}$，高段仍使用同一实际 Rosser 权 $\lambda^-$。若高段中心化和
+\[
+ \sum_{N^{.4999}<m<N^{.58}}\lambda^-(m)
+       \bigl(\pi(N;m,N)-\pi(N)/\varphi(m)\bigr)
+\]
+至少为 $-.014\,\theta(N)$，其中只求和筛积除数，则 \path{from_tail58} 完成冻结系数。备用三层展开依次减双标记、加三标记、再减后带双标记，并另有归一化和指数盒引理。外部定向取整得到的 $5.932946169652$ 是模型积分预算。 \cite{source,provenance}
+\section{适用范围与核验状态}
+本地 11 个模块和 55 项公理打印的记录支持已证下界和条件接口。题目在平台由另一贡献者完成。本地高段条件和三层路径中的有限主项误差仍是显式输入。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+数学来源及复用记录见 \cite{ref1,ref2}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{LiS2.s2_explicit}, \path{LiS2.Direct.from_tail58}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean#L198}{\path{main_lower}}
+\begin{Verbatim}
+theorem main_lower {d c : Real} (h<U+2082> : 2 < ratio*d) (h<U+2084> : ratio*d <= 4)
+    (hc : 0 < c) (hmargin : c < direct eulerMascheroniConstant d) :
+    forall <U+1DA0> N : Nat in atTop, Even N  -> 
+      c * theta N <= ((primes N).card:Real) * raw N (stop N) (cutoff N d) false := by
+  rw [<- product_profile h<U+2082> h<U+2084>] at hmargin
+  obtain <e,he,hek,hc'> := choose_margin hc hmargin
+  have hd : 0 < d := by linarith [d_positive h<U+2082>]
+  have ht := (cut_pos hd).eventually (lower_density h<U+2082>.le he)
+  filter_upwards [moving_density e he,ht,eventually_ge_atTop 2] with N h h' hN
+  intro hE
+  have hn : 1 < (N:Real) := by exact_mod_cast hN
+  have hlim := (abs_le.mp (h hE (stop N) (stop_range hn).1 (stop_range hn).2)).1
+  rw [scale_stop hn] at hlim
+  have hh : (1-e)*seed*theta N <= ((primes N).card:Real) * density N (stop N) := by
+    linarith only [hlim]
+  have hD := h' N (stop N) (cut_root hd N)
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean#L310}{\path{explicit_lower}}
+\begin{Verbatim}
+theorem explicit_lower :
+    forall <U+1DA0> N : Nat in atTop, Even N  -> 
+      (589731252/100000000:Real) * theta N <= ((sifted N (stop N)).card:Real) := by
+  apply half_limit (by norm_num)
+  have hh := (half 0).1
+  rw [cancel 0 (by norm_num [ratio])] at hh
+  norm_num [ratio] at hh |-
+  linarith only [hh]
+
+-- The remaining one-sided estimate uses the genuine moving residue N.
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G010/verify.log}
+\item \path{local-results/G010/manifest.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/LiS2Direct.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-weak-chen-li2026-s2-sieve-lower}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/c932d6433d35d09441b31cff61dcb953a4fe1dc5}{来源}.
+\bibitem{ref1} Runbo Li, equation (14). \href{https://imar.ro/journals/Mathematical_Reports/Pdfs/2026/1_2/3.pdf#page=11}{来源}.
+\bibitem{ref2} Lichtman, section 6. \href{https://arxiv.org/abs/2309.08522}{来源}.
+\end{thebibliography}
+\end{document}

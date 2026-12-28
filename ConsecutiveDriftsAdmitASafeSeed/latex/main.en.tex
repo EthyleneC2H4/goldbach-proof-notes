@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Common Safe Seed for Two Consecutive Drifts}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Common Safe Seed for Two Consecutive Drifts},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Under the frozen speed, prime modulus and ratio-two forest hypotheses, a seed $1/N<s\le7/(6N)$ meets the safety requirements for both $D$ and $D+1$. \cite{source}
+\section{Proof reconstruction}
+Set $c=\lfloor2N/5\rfloor$ and $m=N-1-c$. The edge relations $v_i=2v_j+pD$ or $2v_j+p(D+1)$ express a child speed in terms of its parent and one of the drifts. The ordering $j<i$ gives the forest, and the required number of edges provides its coverage budget.
+
+Choose an even numerator on the grid of denominator $2D+1$ to put $s$ into the prescribed short interval. The symmetry of $Ds$ and $(D+1)s$ bounds the circular distance of both by $1/N$. Apply the accepted weighted ratio-forest result for each drift with the same $s$ and the same residue constraints. This gives a common seed. \cite{source,provenance}
+\section{Scope and verification}
+The formal reduction uses the accepted weighted-forest input. The independent version was checked against that input's exact type. The platform adopted another version. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.LonelyRunner.ConsecutiveDriftsAdmitASafeSeed}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ConsecutiveDriftsAdmitASafeSeed/lean/Conjectures/LonelyRunner/ConsecutiveDriftsAdmitASafeSeed.lean#L72}{\path{Conjectures.LonelyRunner.ConsecutiveDriftsAdmitASafeSeed}}
+\begin{Verbatim}
+theorem Conjectures.LonelyRunner.ConsecutiveDriftsAdmitASafeSeed : (by
+  classical
+  exact
+    let rho : Real  ->  Real := fun x => min (Int.fract x) (1 - Int.fract x)
+    forall  N p : Nat, 20 <= N  ->  p.Prime  ->  N ^ 2 < p  -> 
+    let c := 2 * N / 5
+    let m := N - 1 - c
+    forall  (D : Nat) (u : Fin c  ->  Nat) (v : Fin m  ->  Nat), 6 * N <= D  -> 
+    (forall  i, 0 < u i  /\  5 * u i <= 4 * N)  ->  (forall  i, not  p  dvd  v i)  -> 
+    (exists  E : Finset (Fin m), m <= c + E.card  /\ 
+      forall  i  in  E, exists  j : Fin m, j < i  /\ 
+        (v i = 2 * v j + p * D  \/  v i = 2 * v j + p * (D + 1)))  -> 
+    exists  s : Real, 1 / (N : Real) < s  /\  s <= 7 / (6 * (N : Real))  /\ 
+      rho ((D : Real) * s) <= 1 / (N : Real)  /\  rho (((D : Real) + 1) * s) <= 1 / (N : Real)  /\ 
+      exists  x : Fin p, let t := ((x.val : Real) + s) / p
+                   0 < t  /\  (forall  i, 1 / (N : Real) < rho ((p : Real) * u i * t))  /\ 
+                   forall  i, 1 / (N : Real) < rho ((v i : Real) * t)) := by
+  intro rho N p hn hp hpn c m D u v hD hu hv hE
+  obtain <E,he,hedges> := hE
+  have hN : (20:Real) <= N := by exact_mod_cast hn
+  have hN0 : (0:Real) < N := by linarith
+  have hp2 : 2 < p := by nlinarith
+  obtain <s,h1,h2,h3,h4,h5,h6,h7> := grid N D hN (by exact_mod_cast hD)
+-- ...
+\end{Verbatim}
+Originating commit \path{d4c31995660647133a50692b9e948e7392a52e22}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G013/FD.log}
+\item \path{local-results/G013/other-proofs.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/LonelyRunner/ConsecutiveDriftsAdmitASafeSeed.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ConsecutiveDriftsAdmitASafeSeed/lean/Conjectures/LonelyRunner/ConsecutiveDriftsAdmitASafeSeed.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-consecutive-drifts-admit-a-safe-seed}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/be5228433eb5deab531f09f164711524ce2903de}{Source}.
+\end{thebibliography}
+\end{document}

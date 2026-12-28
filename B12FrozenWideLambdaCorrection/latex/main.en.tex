@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Discrete Matrix Estimates for the B12 Wide-Arc Correction}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Discrete Matrix Estimates for the B12 Wide-Arc Correction},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The wide-arc von Mangoldt correction splits into congruence-block matrix bounds, endpoint costs, and a continuous arc integral. The archived Lean modules check the finite matrix and energy part of this route. \cite{source}
+\section{Proof reconstruction}
+Fix the four cutoffs at the target $N$ and group by modulus and fixed block length. Linear congruences count collisions by rows and columns. The Ramanujan estimate then controls the corresponding squared energy. Treat the block endpoints separately to retain the positions of the floors in the frozen expression.
+
+\path{Matrix.lean} keeps the geometric data as \path{Frame} and the Ramanujan estimate as \path{RamBound}. \path{Energy.lean} assembles these finite outputs into a mass bound. The paper route uses Dirichlet GRH and the discrete estimates for a bound of order $N^{63/64+\varepsilon}$. The remaining interfaces concern the first factor's squared integral and matching the discrete sum to the arc union. \cite{source,provenance}
+\section{Scope and verification}
+A different contribution closed the official task. These files retain the local finite derivation and the inputs of the paper argument. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12FrozenWideLambdaCorrection/lean/Energy.lean#L887}{\path{frame_result}}
+\begin{Verbatim}
+theorem frame_result (hc : Frame n R) (hb : RamBound) : <U+2016>original n<U+2016> * R <= n := by
+  rw [split_arcs hc,hc.size]
+  have he := (norm_add_le _ _).trans (add_le_add (all_models hc hb) (total_cost hc))
+  have hw : R^18916+R^18488 <= R^18917 := pair_le (i:=18916) hc le_rfl
+    (rising hc.one (by decide))
+  refine (mul_le_mul_of_nonneg_right (he.trans hw) hc.pos.le).trans ?_
+  rw [<- pow_succ]
+  exact rising hc.one (by decide)
+end G018Arc
+end
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/B12/proof.md}
+\item \path{local-results/G018/verified/B12/execution.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Energy.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/B12FrozenWideLambdaCorrection/lean/Energy.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-b12-frozen-wide-lambda-correction}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/13de6120b06aefde56db14db14403cce263c4a52}{Source}.
+\bibitem{ref1} B12 research discussion. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/15081}{Source}.
+\end{thebibliography}
+\end{document}

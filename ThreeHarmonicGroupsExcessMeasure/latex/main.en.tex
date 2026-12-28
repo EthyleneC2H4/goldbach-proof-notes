@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Excess Measure for Three Harmonic Groups}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Excess Measure for Three Harmonic Groups},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Let $A,B,E$ be closed subsets of the circle with each measure below $1$ and total measure $W\in(1,3/2)$. The shifts $y$ for which $A\cup(B-y)\cup(E-2y)$ covers the circle have measure at most $W-1$. The frozen harmonic groups instantiate this general statement. \cite{source}
+\section{Proof reconstruction}
+Over $\mathbb F_p$, encode coverage as polynomial vanishing in two independent coordinates. Apply Lagrange weights in both coordinates to extract top-degree coefficients. A derivative identity rules out two adjacent zeros in the leading form. Changing the coverage direction when necessary makes the two selected cardinalities sum to less than $p$. This yields a grid inequality bounding $p$ plus the number of covering shifts by the total of the three sample counts plus $2$.
+
+On the circle, average first over the origin of the shift grid to obtain at least the average number of covering shifts. Average over the origin of the position grid to bound the sum of the three sample counts. Each closed set of measure less than one leaves an open gap, so every sufficiently fine translate of the grid meets it. Apply the finite-field bound for arbitrarily large auxiliary primes and let $2/p$ tend to zero. \cite{source,provenance}
+\section{Scope and verification}
+The main continuous interface is \path{HarmonicGrid.circle}. The frozen entry verifies the hypotheses for its three bad sets and invokes that theorem. The local source matches the published bytes. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.LonelyRunner.ThreeHarmonicGroupsExcessMeasure}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ThreeHarmonicGroupsExcessMeasure/lean/Conjectures/LonelyRunner/ThreeHarmonicGroupsExcessMeasure.lean#L400}{\path{circle}}
+\begin{Verbatim}
+theorem circle (A B E : Set Real) (ha : repeats A) (hb : repeats B) (he : repeats E)
+    (hA : IsClosed A) (hB : IsClosed B) (hE : IsClosed E)
+    (a1 : size A < 1) (b1 : size B < 1) (e1 : size E < 1)
+    (hlo : 1 < size A + size B + size E) (hhi : size A + size B + size E < 3/2) :
+    size (overSet A B E) <= size A + size B + size E - 1 := by
+  let W := size A + size B + size E
+  let D := overSet A B E
+  by_contra! bad
+  have hdelta : 0 < size D - (W-1) := sub_pos.mpr bad
+  obtain <a,hu> := gap ha hA a1
+  obtain <b,hv> := gap hb hB b1
+  obtain <c,hw> := gap he hE e1
+  obtain <m,hm> := exists_nat_gt (2/(size D-(W-1)))
+  obtain <p,hp,hpr> := Nat.exists_infinite_primes (m+a+b+c+3)
+  let _ : Fact p.Prime := <hpr>
+  have hp0 : (0:Real) < p := by exact_mod_cast hpr.pos
+  have hbig := (div_lt_iff<U+2080> hdelta).mp (hm.trans_le (show (m:Real) <= (p:Real) by exact_mod_cast (show m <= p by omega)))
+  obtain <y,hy> := sample_hi p (over_repeats A B E hb he) (over_closed A B E hB hE)
+  obtain <x,hx> := sample_lo p ha hb he hA hB hE y
+  let U := sample p A x
+  let V := sample p B (x+y)
+  let Z := sample p E (x+2*y)
+  let T := sample p D y
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ThreeHarmonicGroupsExcessMeasure/lean/Conjectures/LonelyRunner/ThreeHarmonicGroupsExcessMeasure.lean#L489}{\path{Conjectures.LonelyRunner.ThreeHarmonicGroupsExcessMeasure}}
+\begin{Verbatim}
+theorem Conjectures.LonelyRunner.ThreeHarmonicGroupsExcessMeasure : (by
+  classical
+  exact
+    let rho : Real  ->  Real := fun x => min (Int.fract x) (1 - Int.fract x)
+    forall  N p : Nat, 20 <= N  ->  p.Prime  ->  N ^ 2 < p  -> 
+    let c := 2 * N / 5
+    forall  G : Fin 3  ->  Finset Nat, (forall  j, (G j).Nonempty)  -> 
+    (forall  j, forall  r  in  G j, 0 < r  /\  r < p)  ->  ( sum  j, (G j).card) = N - 1 - c  -> 
+    let I := Set.Ico (0 : Real) 1
+    let bad := fun (j : Fin 3) (x : Real) =>
+      exists  r  in  G j, rho ((r : Real) * x) <= 1 / (N : Real) + r / (2 * (p : Real))
+    let vol := fun S : Set Real => (MeasureTheory.volume S).toReal
+    let w := fun j => vol {x  in  I | bad j x}
+    let W :=  sum  j, w j
+    (forall  j, w j < 1)  ->  1 < W  ->  W - 1 < 1 - 2 * (c : Real) / N  -> 
+    vol {y  in  I | forall  x  in  I, exists  j : Fin 3, bad j (x + (j.val : Real) * y)} <= W - 1) := by
+-- ...
+\end{Verbatim}
+Originating commit \path{46ea23a607ea13fed0aa6a34046740bbe5cc5d48}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G013/lonely-runner-4-check.log}
+\item \path{local-results/G013/final.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/LonelyRunner/ThreeHarmonicGroupsExcessMeasure.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ThreeHarmonicGroupsExcessMeasure/lean/Conjectures/LonelyRunner/ThreeHarmonicGroupsExcessMeasure.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-three-harmonic-groups-excess-measure}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ad67c684023d28c5cbad458cf72634bf70b8348c}{Source}.
+\end{thebibliography}
+\end{document}

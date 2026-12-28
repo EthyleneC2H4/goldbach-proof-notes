@@ -1,0 +1,64 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Singular-Series Product in a GN45 Window}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Singular-Series Product in a GN45 Window},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Set $S_5(m)=\prod_{p\mid m,\ p\ge5}(1+1/(p-2))$ and $k=\lfloor\log_2n\rfloor+1$. For $n\ge65536$, the Lean proof gives
+$\prod_{1\le j\le k}S_5(n+6j)S_5(n-6j)\le(3/2)^k$. \cite{source}
+\section{Proof reconstruction}
+Exchange the products over offsets and primes. Since any $p\ge5$ is coprime to six, its multiplicity across the two sides is controlled by a residue count modulo $p$. Bound the contributions of primes up to $192$ by the finite parameter checks.
+
+For larger primes the number of possible factors of each neighbor is bounded by its size. A reciprocal-square estimate controls the extra multiplicity cost. Combine this tail with the verified small-prime budget and compare the resulting rational powers with $(3/2)^k$. \cite{source,provenance}
+\section{Scope and verification}
+The local theorem controls the singularity-factor product at every eligible center. It is used in the recurrence and real-rootedness models. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.Gn45LadderSingularProduct}.
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderSingularProduct/lean/Gn45LadderSingularProduct.lean#L304}{\path{Conjectures.Goldbach.Gn45LadderSingularProduct}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderSingularProduct :
+    (by
+  classical
+  exact
+    forall  n : Nat, 65536 <= n  ->  Even n  -> 
+      let k := Nat.log 2 n + 1
+      let S := fun m : Nat =>
+         prod  p  in  m.primeFactors.filter (fun p => 5 <= p), (1 + 1 / ((p:Real)-2))
+      ( prod  j  in  Finset.Icc 1 k, S (n+6*j) * S (n-6*j)) <= (3/2:Real)^k) := by
+  intro n hn he
+  obtain <h1,h2,h3> := G018Window.bit_window hn
+  exact G018Window.window h1 h2 h3
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Gn45LadderSingularProduct.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderSingularProduct/lean/Gn45LadderSingularProduct.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-singular-product}{Source}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{Source}.
+\end{thebibliography}
+\end{document}

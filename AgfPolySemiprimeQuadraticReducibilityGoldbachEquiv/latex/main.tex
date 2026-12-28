@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{半素数二次式可约与双素数表示等价}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={半素数二次式可约与双素数表示等价},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对每个 $m\ge3$，$2m$ 可表成两个素数之和，当且仅当存在素数 $p,q$，满足 $pq+1\ne2m$，并且整数系数多项式 $X^2-2mX+pq$ 可约。 \cite{source}
+\section{证明推导}
+正向用 $2m=p+q$ 将多项式写成 $(X-p)(X-q)$，两个因子均为非单位。若 $pq+1=p+q$，则 $(p-1)(q-1)=0$，和素数下界矛盾。
+
+反向以 Mathlib 的首一、次数不超过三的根判据把可约性换成整数根 $r$。代入给出 $r(2m-r)=pq$。两因子同号且和为正，故都正。条件 $pq+1\ne2m$ 排除 $(1,pq)$ 及换序，素数整除乘积迫使因子对为 $(p,q)$ 或换序。等素数情形也包含在因子对分类中。
+
+归档实例分别核对 $6$ 的重根、$16$ 与常数项 $15$ 的排除，以及常数项 $39$ 对应 $3+13$。这些例子逐条体现类型中的排除条件。 \cite{source,provenance}
+\section{适用范围与核验状态}
+原 Lean 入口由平台采用。等价关系把逐点双素数表示转为二次多项式见证问题，见证的全称存在性仍是后续目标。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/lean/Conjectures/Goldbach/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv.lean#L4}{\path{Conjectures.Goldbach.AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv : (by
+  classical
+  exact forall  m : Nat, 3 <= m  -> 
+    ((exists  p q : Nat, p.Prime  /\  q.Prime  /\  p + q = 2 * m)  <-> 
+      (exists  p q : Nat, p.Prime  /\  q.Prime  /\  p * q + 1 != 2 * m  /\ 
+        not  Irreducible (Polynomial.X ^ 2 - Polynomial.C (2 * (m : Int)) * Polynomial.X + Polynomial.C ((p * q : Nat) : Int))))) := by
+  classical
+  intro m hm
+  -- For this monic quadratic, reducibility is equivalent to an integral root.
+  have test (p q : Nat) :
+      not  Irreducible (X ^ 2 - C (2 * (m : Int)) * X + C ((p * q : Nat) : Int))  <-> 
+        exists  r : Int, r * (2 * (m : Int) - r) = (p:Int)*q := by
+    let f : Int[X] := X ^ 2 - C (2 * (m : Int)) * X + C ((p * q : Nat) : Int)
+    have hle : f.natDegree <= 2 := by
+      unfold f
+      compute_degree!
+    have hc : f.coeff 2 = 1 := by simp [f, coeff_X_pow]
+    have hd := natDegree_eq_of_le_of_coeff_ne_zero hle (by rw [hc];decide)
+    have hmon := monic_of_natDegree_le_of_coeff_eq_one 2 hle hc
+    change not  Irreducible f  <->  _
+    rw [hmon.irreducible_iff_roots_eq_zero_of_degree_le_three (by omega) (by omega),
+      roots_eq_zero_iff_not_isRoot hmon.ne_zero, not_forall]
+    apply exists_congr
+-- ...
+\end{Verbatim}
+源码提交 \path{95ef8a10b388d56e309e333df19a0c3e2ae76cd4}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G017/verify.log}
+\item \path{local-results/G017/final.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv/lean/Conjectures/Goldbach/AgfPolySemiprimeQuadraticReducibilityGoldbachEquiv.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-agf-poly-semiprime-quadratic-reducibility-goldbach-equiv}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/cedfa86efc157e8822a849d9c644c49088dcf535}{来源}.
+\end{thebibliography}
+\end{document}

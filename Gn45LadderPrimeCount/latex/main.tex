@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{由素数个数控制 GN45 成功中心数}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={由素数个数控制 GN45 成功中心数},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+令 $Q$ 为 $[3,X/2)$ 内素数个数，$G$ 为 $[65536,X)$ 内成功偶数个数。对偶数 $X$，已证明
+\[
+ Q\le8\bigl(G+65536+12(\lfloor\log_2 X\rfloor+1)^2\bigr).
+\] \cite{source}
+\section{证明推导}
+先在中心二进长度固定的区间工作，使窗口半径和每个模 6 分支的邻位数不随中心变化。若中心失败，将其表示数与所有相邻中心的总量比较。把失败区间的估计加起来时，每个邻位可出现的次数由相同窗口大小控制。
+
+在每个长度块中，用普通素数与一组固定素数配对，把所得中心放进同一个总表示数账本。长度块两端无法使用的中心用显式端点预算处理，按二进长度求和后得到二次项。最后把成功中心和有限初段 $65536$ 分开计数。 \cite{source,provenance}
+\section{适用范围与核验状态}
+该有限不等式是已本地核验的提案结果。接入一条素数计数下界可给成功中心显式下界，详见梯形板主条目。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.Gn45LadderPrimeCount}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderPrimeCount/lean/Gn45LadderPrimeCount.lean#L618}{\path{Conjectures.Goldbach.Gn45LadderPrimeCount}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderPrimeCount :
+    (by
+  classical
+  exact
+    forall  X : Nat, Even X  -> 
+      ((Finset.Ico 3 (X/2)).filter Nat.Prime).card <=
+      8 * (((Finset.range X).filter (fun n => 65536 <= n  /\  Even n  /\  (
+        let P := (Finset.Ico 3 n).filter Nat.Prime
+        let k := Nat.log 2 n + 1
+        let R := fun m : Nat => (P.filter (fun p => m-p  in  P)).card
+        let H := fun j : Nat => R (n+6*j) * R (n-6*j)
+        forall  Z : Nat  ->  Nat, Z 0 = 1  ->  Z 1 = R n  -> 
+          (forall  i : Nat, Z (i+2) = R n * Z (i+1) + H ((i+2)/2) * Z i)  -> 
+          2^k * ( prod  j  in  Finset.Icc 1 k, H j) < Z (2*k)))).card +
+        65536 + 12 * (Nat.log 2 X + 1)^2)) := by
+  intro X h
+  exact G018Count.global_count X h
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Gn45LadderPrimeCount.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderPrimeCount/lean/Gn45LadderPrimeCount.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-prime-count}{来源}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{来源}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{仿射恒等式到剩余界的单侧传递}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={仿射恒等式到剩余界的单侧传递},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+传递步骤将带误差的恒等式、尾项上界和主量上界组合成最终单侧估计。相关项 $R$ 保留为显式项。 \cite{source}
+\section{证明推导}
+对容差 $\eta>0$，先以 $\eta/2$ 调用尾项定理，再以 $\eta/2$ 调用仿射恒等式，取所有证据的公共门槛和窗口。若 $j\le\eta/2$、$|d-(1-b+r-j)|\le\eta/2$ 且 $b\le s$，则
+\[
+ d\ge 1-b+r-j-\eta/2\ge 1-s+r-\eta .
+\]
+\path{tail_step} 给出这个实数推理。入口只需把具体量逐项代入，因此误差符号可以直接复核。
+
+送验稿包含自证左混合项与恒等式。真实导入中的同名冲突随恒等式传递到此稿，修订沿用上游相容的三个辅助模块，重查了每个替换声明的类型。 \cite{source,provenance}
+\section{适用范围与核验状态}
+原送验终局拒绝。修订稿属于本地签名核验成果。传递并没有为 $R$ 指定数值, 后续需直接控制该相关项。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.SurplusAffineTransfer}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineTransfer/lean/Conjectures/Goldbach/SurplusAffineTransfer.lean#L152}{\path{tail_step}}
+\begin{Verbatim}
+private theorem tail_step {s b d j r eta : Real} (ht : j <= eta / 2)
+    (hi : |d - (1 - b + r - j)| <= eta / 2) (hb : b <= s) :
+    1 - s + r - eta <= d := by
+  linarith [(abs_le.mp hi).1]
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineTransfer/lean/Conjectures/Goldbach/SurplusAffineTransfer.lean#L157}{\path{Conjectures.Goldbach.SurplusAffineTransfer}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SurplusAffineTransfer : (by
+  classical
+  exact
+    forall  eta : Real, 0 < eta  ->  exists  d<U+2080> : Real, 0 < d<U+2080>  /\  forall  delta : Real, 0 < delta  ->  delta < 1/20  ->  delta < d<U+2080>  -> 
+    exists  e<U+2080> : Real, 0 < e<U+2080>  /\  forall  epsilon : Real, 0 < epsilon  ->  epsilon < 1/1000  ->  epsilon < e<U+2080>  -> 
+    exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+    let L := Real.log (N : Real)
+    let c : Real := 1/2 - delta
+    let Z := (N : Real) ^ ((1:Real)/2 + epsilon)
+    let sigma := 2 * ( prod ' p : Nat, if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1)^2 else 1) *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real)-1)/((p : Real)-2)
+    let M := sigma * (N : Real) / L^2
+    let lo := (N : Real)/L^300
+    let X := (Finset.Icc (2:Nat) (N-2)).filter fun (x : Nat) => x.Coprime N  /\  lo <= (x:Real)  /\  lo <= ((N-x:Nat):Real)
+    let br : (Nat  ->  Real)  ->  (Nat  ->  Real)  ->  Real := fun f g => ( sum  x  in  X, f x * g (N-x)) / M
+    let mu : Nat  ->  Real := fun d => (ArithmeticFunction.moebius d : Real)
+    let A : Nat  ->  Finset Nat := fun n => n.primeFactors.filter fun r => N < r^3  /\  (r:Real) <= (N:Real)^c
+-- ...
+\end{Verbatim}
+源码提交 \path{e23e3562dd289920e3dae330eaf690395cdabff1}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/SurplusAffineTransfer/record.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/Goldbach/SurplusAffineTransfer.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineTransfer/lean/Conjectures/Goldbach/SurplusAffineTransfer.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-transfer}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/5da8a7f86e1342bdd968bee3596dfc6c68481de6}{来源}.
+\bibitem{ref1} Two-Möbius affine route. \href{https://github.com/OurGoldbachProofs/goldbach-rough-surplus/blob/1b92fb7c811d1141ecef1132cb299a707424bf77/JoinedAffine.md}{来源}.
+\end{thebibliography}
+\end{document}

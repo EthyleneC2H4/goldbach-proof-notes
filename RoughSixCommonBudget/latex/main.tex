@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{粗因子层共同例外项与六输入净下界}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={粗因子层共同例外项与六输入净下界},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对按重数分层的粗因子计数，本地共同界控制 2 至 7 因子层的例外权。进一步，六条显式分布与主项输入可推出有序双素数表示数至少为 $(.0006-\varepsilon)Y_N$。 \cite{source}
+\section{证明推导}
+平方正部函数的二阶差分至多为 $8xy$，其余差分每步使界至多翻倍。对至多七个步长可用 $256xy$。用验收的均匀例外估计除去非平方自由、非互素和短端。对剩余小首因子，按第二个因子选择最小 $j$ 使 $4^j\log p_2/\log N\ge1$。点权上界含 $8192z8^{-j}$，调用频率零的筛界时损失 $4^j$，余下可求和的 $2^{-j}$。
+
+三因子常数 $1.2831$ 来自 $0.852+0.254889+0.176211$，七因子常数为 $0.0397$。四、六因子由反射消失，五因子正部差分非正。与 $3.57$ 联合净量和 $2.2466$ 半素数损失拼合，算术差恰为 $0.0006$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+共同例外预算已对真实依赖复编。联合净量、长余项、七因子两段与三因子两段在条件下界中均保持显式。 \cite{provenance}
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Net.six_to_even}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSixCommonBudget/lean/RoughSix.lean#L1054}{\path{improved}}
+\begin{Verbatim}
+theorem improved (k : Known) (b : SmallMass) (h<U+2080> : Long) (h<U+2081> : SevenFirst)
+    (h<U+2082> : SevenThree) (h<U+2083> : TripLong) (h<U+2084> : TripTri) (h<U+2085> : Joint) : StrongConclusion := by
+  have hz := six_inputs k b h<U+2080> h<U+2081> h<U+2082> h<U+2083> h<U+2084> h<U+2085>
+  unfold Output at hz
+  rw [show (3.57:Real)-2.2466-1.2831-0.0397 = 0.0006 by norm_num] at hz
+  exact hz
+
+end G018Net
+
+#print axioms G018Net.improved
+
+namespace G018Net
+open G018Rough
+
+-- Counting ordered summands in [2,N) gives a direct eventual representation.
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSixCommonBudget/lean/RoughSix.lean#L1093}{\path{six_to_even}}
+\begin{Verbatim}
+theorem six_to_even (k : Known) (h<U+2080> : Long) (h<U+2081> : SevenFirst) (h<U+2082> : SevenThree)
+    (h<U+2083> : TripLong) (h<U+2084> : TripTri) (h<U+2085> : Joint) : positive :=
+  representation MV.tailConstant_pos
+    (improved k Conjectures.Goldbach.RoughThreeSevenSharedBadMass h<U+2080> h<U+2081> h<U+2082> h<U+2083> h<U+2084> h<U+2085>)
+
+end G018Net
+
+#print axioms G018Net.six_to_even
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Rough/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/RoughSix.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughSixCommonBudget/lean/RoughSix.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\end{thebibliography}
+\end{document}

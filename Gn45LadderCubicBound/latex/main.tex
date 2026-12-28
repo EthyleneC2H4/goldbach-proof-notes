@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{GN45 梯形板递推的三次下界}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={GN45 梯形板递推的三次下界},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对冻结的非负权重递推，令 $B_k=\prod_{1\le j\le k}H(j)$。已证
+\[
+ Z(2k)^3\ge\frac{2139}{10000}16^ka^{2k}B_k^2,
+\]
+从而推出提案所需 $27/128$ 系数。 \cite{source}
+\section{证明推导}
+将两个相邻递推步组合成齐次不等式。把三次下界乘开并重新组织为十二次齐次式，使递推中初始值、中心权和相邻权的幂次平衡。证明使用非负因子的乘法单调性，覆盖可能为零的权重。
+
+先独立验证开头的基例并调节指数，再按两步长度对归一化乘积进行归纳。末端的支撑和初值对应冻结的 $Z(2k)$。Lean 将加强常数与 $27/128$ 的比较作为有理算术一步完成。 \cite{source,provenance}
+\section{适用范围与核验状态}
+这条递推定理的提案全文已接入单文件 Lean 证明。它只假设非负递推数据，具体素数窗口需要另行实例化。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.Gn45LadderCubicBound}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderCubicBound/lean/Gn45LadderCubicBound.lean#L257}{\path{strengthened}}
+\begin{Verbatim}
+theorem strengthened (h : recRule a H Z) {k : Nat} (hk : 1 <= k) :
+    2139 * 16^k * a^(2*k) * ( prod  j  in  Icc 1 k, H j)^2 <= 10000 * Z (2*k)^3 := by
+  match k with
+  | 0 => omega
+  | 1 => exact lift (jump8_12 h (base h 8)) (by decide) (by decide +kernel)
+  | 2 => exact lift (jump8_12 h (jump6_8 h (base h 6))) (by decide) (by decide +kernel)
+  | 3 => exact lift (jump8_12 h (jump6_8 h (jump6_6 h (base h 6)))) (by decide) (by decide +kernel)
+  | 4 => exact lift (jump8_12 h (jump6_8 h (jump5_6 h (jump5_5 h (base h 5)))))
+               (by decide) (by decide +kernel)
+  | n+5 => exact lift (jump8_12 h (jump6_8 h (jump5_6 h (jump4_5 h (middle h n)))))
+               (by decide) (by decide +kernel)
+end G018Ladder
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderCubicBound/lean/Gn45LadderCubicBound.lean#L270}{\path{Conjectures.Goldbach.Gn45LadderCubicBound}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderCubicBound :
+    (forall  (a : Nat) (H Z : Nat  ->  Nat), Z 0 = 1  ->  Z 1 = a  ->  (forall  i : Nat, Z (i+2) = a * Z (i+1) + H ((i+2)/2) * Z i)  ->  forall  k : Nat, 1 <= k  ->  27 * 16^k * a^(2*k) * ( prod  j  in  Finset.Icc 1 k, H j)^2 <= 128 * Z (2*k)^3) := by
+  intro a H Z hz hu h k hk
+  have hh := G018Ladder.strengthened (a:=a) (H:=H) (Z:=Z) <hz,hu,h> hk
+  simp only [mul_assoc] at hh |-
+  omega
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Gn45LadderCubicBound.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderCubicBound/lean/Gn45LadderCubicBound.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-cubic-bound}{来源}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{来源}.
+\end{thebibliography}
+\end{document}

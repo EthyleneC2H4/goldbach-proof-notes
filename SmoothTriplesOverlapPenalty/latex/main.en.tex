@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Finite Overlap Penalty for Consecutive Triples}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Finite Overlap Penalty for Consecutive Triples},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Under $|z_i|\le1/2$, $x_i\ge0$, and $z_i\ge1/2-2x_i$, set $U_i=z_{i+1}z_{i+2}$, $V_i=z_i+z_{i+3}$ and $a_i=(3/28-x_{i+1}-x_{i+2})_+$. The frozen inequality bounds $4|\sum_{i<H}z_iU_i|/7$ by $\sum_{i<H}(U_i^2+V_i^2/49-a_i^2)+1/14$. \cite{source}
+\section{Proof reconstruction}
+If $a_i>0$, the lower bounds of the two middle factors are nonnegative. Multiplying them and dropping the nonnegative cross product gives $U_i\ge a_i+1/7$. Since $|V_i|\le1$, both squares $(U_i\pm V_i/7)^2$ are at least $a_i^2$. When $a_i=0$, ordinary nonnegativity suffices. Expansion bounds the two signs of $2U_iV_i/7$.
+
+For $T_i=z_iU_i$, the identity $U_iV_i=T_i+T_{i+1}$ supplies two copies of each interior term after summation. Each endpoint has absolute value at most $1/8$, yielding the additional $1/14$. Use the appropriate sign for the absolute value and handle the empty sum separately. \cite{source,provenance}
+\section{Scope and verification}
+This is the frozen statement checked locally in Lean. The platform adopted a different proof before the local proof could be uploaded. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Erdos.SmoothTriplesOverlapPenalty}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SmoothTriplesOverlapPenalty/lean/Conjectures/Erdos/SmoothTriplesOverlapPenalty.lean#L11}{\path{Conjectures.Erdos.SmoothTriplesOverlapPenalty}}
+\begin{Verbatim}
+theorem Conjectures.Erdos.SmoothTriplesOverlapPenalty : (by
+  classical
+  exact
+    forall  (H : Nat) (z x : Nat  ->  Real),
+    (forall  i, |z i| <= 1/2)  ->  (forall  i, 0 <= x i)  ->  (forall  i, 1/2 - 2*x i <= z i)  -> 
+    let I := Finset.range H
+    let U := fun i => z (i+1) * z (i+2)
+    let V := fun i => z i + z (i+3)
+    let a := fun i => max 0 (3/28 - x (i+1) - x (i+2))
+    (4:Real)/7 * | sum  i  in  I, z i * U i| <=
+      ( sum  i  in  I, ((U i)^2 + (V i)^2/49 - (a i)^2)) + 1/14) := by
+  classical
+  intro H z x hz hx hl I U V a
+  let T := fun i => z i * U i
+  let F := fun i => (U i)^2 + (V i)^2/49 - (a i)^2
+  have ht (i : Nat) : |T i| <= 1/8 := by
+    unfold T U
+    rw [abs_mul,abs_mul]
+    calc
+      _ <= (1/2) * ((1/2) * (1/2)) :=
+        mul_le_mul (hz i) (mul_le_mul (hz _) (hz _) (abs_nonneg _) (by norm_num))
+          (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (by norm_num)
+      _ = _ := by norm_num
+-- ...
+\end{Verbatim}
+Originating commit \path{da381f6345b2e59bfe94a4a628b9d78d587c8930}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G011/check.log}
+\item \path{local-results/G011/closure.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Erdos/SmoothTriplesOverlapPenalty.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SmoothTriplesOverlapPenalty/lean/Conjectures/Erdos/SmoothTriplesOverlapPenalty.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-overlap-penalty}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/9e6c312e04fa71a3c3f5d574261da58a3de08b42}{Source}.
+\end{thebibliography}
+\end{document}

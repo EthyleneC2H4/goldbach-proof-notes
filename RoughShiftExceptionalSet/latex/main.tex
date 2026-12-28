@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{粗合数平移的两段构造与例外集条件}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={粗合数平移的两段构造与例外集条件},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+取 $m=\lfloor N/100000\rfloor$，平移集合 $A=[0,m)\cup[999m,1000m)$。若长为 $m$ 的局部粗合数计数由 $c\,mY/N$ 控制，则代价归一化系数至多为 $.995016c^2$。 \cite{source}
+\section{证明推导}
+每个块单独诱导的表示数至多为 $U=c\,mY/N$，两个支撑分别被长度 $N+m$ 的区间覆盖，平移差为 $999m$。在交叠段允许 $2U$，在其他段只计 $U$，故平方和至多 $(4N+4m-1998m)U^2$。利用欧拉积基本下界验证 $|A|Y\ge10N$ 的规模条件。
+
+将任意长度 $m$ 的区间纳入固定的 $100001/10^{10}$ 相对网格窗，窗口数有限。若每个固定窗口的超标偶数有 $O_\varepsilon(X^{1/3+\varepsilon})$ 个，取有限并保持原指数。后续改进把两个短边界单独按较大的局部计数收费。局部系数 $2.526667$ 加取整误差可推出代价 $6.352284$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+归档证明的是从精确局部密度输入到代价以及例外集的传递。局部密度的解析证明由相应版本单独提供。 \cite{provenance}
+冻结题面见 \cite{task1,task2}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Shift.explicit_cost}, \path{G018Shift.explicit_better}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughShiftExceptionalSet/lean/ExplicitBands.lean#L187}{\path{explicit_cost}}
+\begin{Verbatim}
+theorem explicit_cost {N : Nat} (hN : 2^30 <= N) (h : Ordinary N) :
+    Works (13497057/1000000) N :=
+  apply_paid hN (c:=368301/100000) (v:=4007651/1000000) (by norm_num) (by norm_num)
+    (control_window hN h.2 (by norm_num) (by norm_num))
+    (control_window hN h.1 (by norm_num) (by norm_num)) (by norm_num)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughShiftExceptionalSet/lean/ExplicitBands.lean#L193}{\path{explicit_better}}
+\begin{Verbatim}
+theorem explicit_better {N : Nat} (hN : 2^30 <= N) (h : Regular N) :
+    Works (6352284/1000000) N := by
+  let m := N/100000
+  have hp : (0:Real) < N := by exact_mod_cast (show 0<N by omega)
+  have hm : (N:Real) <= 100010*m := by exact_mod_cast (show N <= 100010*m by unfold m;omega)
+  have hw := control_window hN (show Control _ _ _ _ from h)
+    (c:=2526678/1000000) (by norm_num) (by norm_num)
+  have he : m <= 999*m := by omega
+  have hc := end_energy pool_lt hw he (by unfold m;omega)
+  unfold Regular at h
+  obtain <h<U+2081>,h<U+2082>> := size_bound hN
+  refine <h<U+2081>,h<U+2082>,?_>
+  apply (mul_le_mul_of_nonneg_left hc hp.le).trans
+  change _ <= (6352284/1000000:Real)*(((ends m (999*m)).card:Real)*scale N)^2
+  rw [ends_card he]
+  push_cast
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Rough/TwoBlocks/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/ExplicitBands.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/RoughShiftExceptionalSet/lean/ExplicitBands.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-rough-shift-exceptional-set}{来源}.
+\bibitem{task2} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-rough-shift-search}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/0fd0ff43d196dd206383b047a65c724150fe468d}{来源}.
+\end{thebibliography}
+\end{document}

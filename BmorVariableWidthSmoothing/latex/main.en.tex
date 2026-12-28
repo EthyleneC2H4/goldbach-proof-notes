@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Progression Error Bound with Variable Smoothing Width}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Progression Error Bound with Variable Smoothing Width},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Under Dirichlet half-plane nonvanishing, variable-width unsmoothing gives $D(x;d,a)\le.0685\sqrt x\log^2x<x/(840\log x)$ for $3\le d\le10^4$, $(a,d)=1$, and $x\ge1.7\cdot10^{12}$. \cite{source}
+\section{Proof reconstruction}
+Extract the steps of the accepted explicit formula that only need $c\ge2$ and $\delta=c/\sqrt x\le1/18$. Recheck unsmoothing on both sides, including primitive and imprimitive characters and the principal contribution. Set $c=d$. With $L=\log x$, $t=\log(2/\delta)$ and $u=\log d_{\max}$, one gets $t+u\le L/2+\log2$. Bound the quadratic kernel in terms of that sum to obtain $.0615L^2$ for the main zero contribution.
+
+At most five distinct primes divide $d\le10000$, so $d/\varphi(d)\le77/16$. Adding the principal, truncation and unsmoothing errors gives $.0685$. Finally $L^3/\sqrt x\le .0173$ implies the strict comparison with $x/(840\log x)$. \cite{source,provenance}
+\section{Scope and verification}
+The half-plane condition remains a hypothesis. The two stronger small-modulus consequences also use a specified finite square-root estimate. \cite{provenance}
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{G018Fine.combine_verified}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorVariableWidthSmoothing/lean/TwoResults.lean#L11}{\path{combine_verified}}
+\begin{Verbatim}
+theorem combine_verified (hg : HalfPlane) (h : Remaining) :
+    IsLeast {c : Real | APRange (10^13) c} (Real.sqrt 7/2)  /\ 
+    BMOR  /\  Stronger  /\  Earlier  /\  SmallQ  /\  (Blanket  <->  Medium) :=
+  conclusions hg G018Packed.checked_million h
+
+end G018Fine
+#print axioms G018Fine.combine_verified
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorVariableWidthSmoothing/lean/FineApplied.lean#L9}{\path{applied}}
+\begin{Verbatim}
+theorem applied (hgrh : HalfPlane) : Tail := by
+  intro d a x hl hu ha hx
+  have hy := (log_control hx).2.1
+  have hd : (d:Real) < Real.sqrt x :=
+    lt_of_le_of_lt (show (d:Real) <= 10000 by exact_mod_cast hu) (by linarith)
+  have hw : 2 <= (d:Real) := by exact_mod_cast (show 2 <= d by omega)
+  have hbig : 340000 <= x := by unfold threshold at hx;linarith
+  have hdelta : (d:Real)/Real.sqrt x <= 1/18 := (delta_bound hu hx).trans (by norm_num)
+  have hz : 1 <= qmaxNat d  /\  qmaxNat d <= d := by
+    unfold qmaxNat
+    split <;> omega
+  rw [ap_eq]
+  apply normalized_bound hl hu hz.1 hz.2 hx
+  exact flex_part2_norm_error_bound hgrh hl ha hbig hd hw hdelta
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/BMOR/Lean/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/TwoResults.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorVariableWidthSmoothing/lean/TwoResults.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{Source}.
+\end{thebibliography}
+\end{document}

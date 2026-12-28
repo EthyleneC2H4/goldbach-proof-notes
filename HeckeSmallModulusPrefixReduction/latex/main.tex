@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Hecke 小模数符号前缀到三条结论的归约}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={Hecke 小模数符号前缀到三条结论的归约},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+从冻结的 TH-8009 小模数符号前缀估计出发，Lean 同时推出 TH-8008 长位移、TH-8005 符号纤维方差与 TH-8003 带符号残项。 \cite{source}
+\section{证明推导}
+固定模数范围、四组符号及题设的 $H$，把原前缀估计逐个代入纤维权的定义。对位移的长区间先将平方和拆成前缀和间的差，按在输入中选定的阈值控制分母。再从每格方差上界取得两侧签名相关的误差，保留真实的归一化因子。
+
+\path{residual_of_variance} 把方差接口传到原残项。\path{three_conclusions} 保留三份冻结声明的顺序和符号，合并其充分大的阈值。短位移题 TH-8007 不出现在该链的前提中。 \cite{source,provenance}
+\section{适用范围与核验状态}
+正式化的是蕴含关系及三条输出类型。TH-8009 的统一小模数估计仍由后续证明提供。 \cite{provenance}
+冻结题面见 \cite{task1,task2,task3,task4}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Fiber.three_conclusions}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/HeckeSignedResidual}{\nolinkurl{HeckeSignedResidual}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSmallModulusPrefixReduction/lean/FiberChain.lean#L14}{\path{residual_of_variance}}
+\begin{Verbatim}
+theorem residual_of_variance (hv : (by
+  classical
+  exact
+    let tau : Nat  ->  Int := fun j => ((Polynomial.X : Polynomial Int) *
+      ( prod  k  in  Finset.Icc 1 j, (1 - (Polynomial.X : Polynomial Int)^k)^24)).coeff j
+    let w := fun p : Nat =>
+      if Nat.Prime p then (if 0 <= tau p then Real.log p else -Real.log p) else 0
+    let F := fun (n q r : Nat) => (Finset.range (n+1)).filter (fun k => k%q=r)
+    exists  C : Real, 0 < C  /\  exists  N<U+2080> : Nat, 4 <= N<U+2080>  /\  forall  n >= N<U+2080>, Even n  -> 
+      let Q := n/(Nat.log 2 n)^8
+      ( sum  q  in  Finset.Ioc Q (2*Q),  sum  r  in  Finset.range q,
+        ( sum  p  in  F n q r, w p)^2/((F n q r).card:Real))
+          <= C*(n:Real)*(Q:Real)/(Real.log n)^4)) :
+    (by
+  classical
+  exact
+    let tau : Nat  ->  Int := fun n => ((Polynomial.X : Polynomial Int) *
+      ( prod  j  in  Finset.Icc 1 n, (1 - (Polynomial.X : Polynomial Int)^j)^24)).coeff n
+    let w := fun (s : Bool) (p : Nat) =>
+      if p.Prime  /\  decide (0 <= tau p) = s then Real.log p else 0
+    let F := fun n q r : Nat => (Finset.range (n+1)).filter (fun k => k%q=r)
+    let avg := fun (s : Bool) (n q k : Nat) =>
+      let D := F n q (k%q)
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSmallModulusPrefixReduction/lean/FiberChain.lean#L53}{\path{three_conclusions}}
+\begin{Verbatim}
+theorem three_conclusions (hp : (by
+  classical
+  exact
+    let tau : Nat  ->  Int := fun j => ((Polynomial.X : Polynomial Int) *
+      ( prod  k  in  Finset.Icc 1 j, (1 - (Polynomial.X : Polynomial Int)^k)^24)).coeff j
+    let w := fun p : Nat =>
+      if Nat.Prime p then (if 0 <= tau p then Real.log p else -Real.log p) else 0
+    exists  C : Real, 0 < C  /\  exists  N<U+2080> : Nat, 4 <= N<U+2080>  /\  forall  N >= N<U+2080>,
+      let J := Finset.Icc 1 ((Nat.log 2 N)^8)
+      exists  B : Nat  ->  Real,
+        (forall  h  in  J, 0 <= B h)  /\ 
+        (forall  h  in  J, forall  a < h, Nat.Coprime a h  ->  forall  y <= N,
+          | sum  p  in  (Finset.Icc 1 y).filter (fun p => p % h = a), w p| <= B h)  /\ 
+        ( sum  h  in  J, B h) <= C*(N : Real)/(Real.log N)^4)) :
+    (by
+  classical
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/Fiber/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/FiberChain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/HeckeSmallModulusPrefixReduction/lean/FiberChain.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-blue-hecke-small-modulus-sign-prefixes}{来源}.
+\bibitem{task2} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-blue-hecke-fiber-long-displacements}{来源}.
+\bibitem{task3} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-b-hecke-sign-fiber-variance}{来源}.
+\bibitem{task4} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-team-b-hecke-signed-residual}{来源}.
+\end{thebibliography}
+\end{document}

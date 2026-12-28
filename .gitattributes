@@ -1,0 +1,2 @@
+# Keep archived numerical tables byte-for-byte compatible with their recorded hashes.
+*.csv -text

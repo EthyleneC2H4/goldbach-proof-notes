@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{DSW 短频率乘积核的边界归约}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={DSW 短频率乘积核的边界归约},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+冻结短频率算子估计等价于一个更窄的非零乘积核问题。设域大小为奇数 $q$，$r=\deg Q$，核为对 $Q\mid c$、$\deg c=d$ 的首一模数求和 $\mathrm{Kl}_c(Hm\ell,1)$。 \cite{source}
+\section{证明推导}
+零列用多项式 Ramanujan 和，对 $Qb$ 与 $Hm$ 的公因子分别分配到固定因子 $Q$ 和可变余因子 $b$。由于 $(Q,H)=1$，分配到 $Q$ 的因子整除 $m$。交换求和后，因子范数与整倍数数目抵消。一般列通过两次有限 Fourier 变换得到近层估计，并以复合模数 Weil 界得到低频估计。
+
+用 Selberg 恒等式及 Möbius 反演把原式换为乘积核。除去一个公因子时同时跟踪 $d-r$ 与 $d+i+j-2r$，保证已经解出的近层和低频零件仍可应用。最后用补零、转置和把 $H$ 的因子移入一侧，使频率区域达到边界 $i=j=r$ 或 $i+j+\deg H=2d$。余下还满足 $d-r>\varepsilon d$ 与 $d+i+j>2r+\varepsilon d$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+本地证明获得双向等价和上述已解区域，最终剩余是乘积核边界的算子界。平台已有独立的原题证明。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Transfer.full_equivalence}, \path{G018Transfer.punctured}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/DswStepCuspShortBlock/lean/ProductBoundary.lean#L564}{\path{punctured}}
+\begin{Verbatim}
+theorem punctured {A : Kernel K} :
+    admissible A  <-> 
+    forall  epsilon : Real, 0 < epsilon  ->  exists  C : Real, 0 < C  /\ 
+      forall  (Q H : K[X]) (r i j d : Nat), Q.Monic  ->  Q.natDegree = r  -> 
+      H != 0  ->  IsCoprime Q H  ->  1 <= i  ->  i <= r  ->  j <= r  ->  r <= d  ->  i+j+H.natDegree <= 2*d  -> 
+      forall  f : K[X]  ->  Complex, f 0 = 0  -> 
+        ( sum  m  in  nz K i, <U+2016> sum  l  in  Mi.V K j,
+          f l *  sum  c  in  level Q d, A c (H*m) l<U+2016>^2) <=
+          C * (Fintype.card K:Real)^(2*(1+epsilon)*d:Real) *  sum  l  in  Mi.V K j, <U+2016>f l<U+2016>^2 := by
+  constructor
+  <U+00B7> intro ha epsilon he
+    obtain <C,hC,h> := ha epsilon he
+    refine <C,hC,?_>
+    rintro Q H r i j d hQ rfl hH hh _ hi hj hr hz f hf
+    have h0 : (0 : K[X])  in  Mi.V K j := Mi.memV.mpr (by simp)
+    have hrw (m : K[X]) :
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/DswStepCuspShortBlock/lean/ProductBoundary.lean#L1082}{\path{full_equivalence}}
+\begin{Verbatim}
+theorem full_equivalence :
+    (by
+  classical
+  exact forall  (K : Type) [Field K] [Fintype K],
+    let q := Fintype.card K
+    let V := fun n : Nat => (Finset.univ : Finset (Fin n  ->  K)).image
+      (fun x =>  sum  i : Fin n, Polynomial.C (x i) * (Polynomial.X : Polynomial K) ^ i.val)
+    let M := fun n : Nat => (V n).image (fun x => Polynomial.X ^ n + x)
+    forall  psi : K  ->  Complex, (forall  x y, psi (x+y) = psi x * psi y)  ->  (forall  x, <U+2016>psi x<U+2016> = 1)  ->  (exists  x, psi x != 1)  -> 
+    let E := fun c x : Polynomial K => psi ((x % c).coeff (c.natDegree - 1))
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/DSW/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/ProductBoundary.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/DswStepCuspShortBlock/lean/ProductBoundary.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-dsw-step-cusp-short-block}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e5bf4bd78b824f3233f7a38684cce56a3e9006b5}{来源}.
+\end{thebibliography}
+\end{document}

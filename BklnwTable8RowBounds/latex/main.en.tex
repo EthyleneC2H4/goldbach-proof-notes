@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{BKLNW Table 8: Zero Disks and the Last Forty-Nine Rows}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={BKLNW Table 8: Zero Disks and the Last Forty-Nine Rows},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Under RH, 640 zero-disk certificates and the last 49 rows of Table 8 have been checked. The remaining part of the first row is $e^{40}\le x<3156000000^2$, where $|\psi(x)-x|\le9\sqrt x$ would suffice. \cite{source}
+\section{Proof reconstruction}
+Each candidate center is $1/2+\mathrm{i}u/10^{24}$ and the disk radius is $10^{-14}$. Two Schwarz-lemma estimates control variation of a divided difference. Values of $\zeta$ at the center and one boundary point give a positive lower bound on the whole circle. If the disk were zero-free, the maximum-modulus principle for $1/\zeta$ would contradict the center estimate. RH places the zero on the critical line. A continuous real nonzero extension of $\xi(1/2+it)/(t-g)$ then gives the sign change.
+
+The two function evaluations use $2^{192}$ fixed-point arithmetic, 512 terms and twenty Euler--Maclaurin corrections. The certificate checks factorization, logarithm and square-root values, and remainder propagation. Signed zero pairs and piecewise trigonometric enclosures control the explicit formula in the last 49 rows. The first row needs only the weaker square-root input stated above. \cite{source,provenance}
+\section{Scope and verification}
+The recorded Lean replay covers the 640 disks and the last 49 rows, with RH explicit. The literature supplies a paper route for the first interval. Its corresponding Lean input is still pending. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
+\clearpage
+\section{Lean declarations and replay}
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean#L19}{\path{all_signs}}
+\begin{Verbatim}
+theorem all_signs (hRH : RiemannHypothesis) : EndSigns := by
+  intro i
+  have h := certify_list hRH checkedOps countOps recorded heights all_marks _ (ticks.get_mem i)
+  change G018Phase.xi (<U+2191>(ticks.get i) / (G018Mesh.base:Real)) *
+    G018Phase.xi (((ticks.get i:Real)+1) / (G018Mesh.base:Real)) < 0
+  rw [show (G018Mesh.base:Real)=2^32 from r_val]
+  exact h
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean#L27}{\path{after_first}}
+\begin{Verbatim}
+theorem after_first (hRH : RiemannHypothesis) :
+    forall  r  in  Rows.tail, satisfied r :=
+  rows_2_to_50 hRH (all_signs hRH)
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean#L31}{\path{only_first}}
+\begin{Verbatim}
+theorem only_first (hRH : RiemannHypothesis) : Target  <->  G018Phase.StartOnly 3170000000 :=
+  reduction_640 hRH (all_signs hRH)
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/Tables/Disks/README.md}
+\item \path{local-results/G018/verified/Tables/Phases/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Delivery.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bklnw-table8-row-bounds}{Source}.
+\bibitem{ref1} BKLNW, Table 8. \href{https://arxiv.org/abs/2002.11068}{Source}.
+\bibitem{ref2} Büthe, Theorem 2. \href{https://arxiv.org/abs/1511.02032}{Source}.
+\end{thebibliography}
+\end{document}

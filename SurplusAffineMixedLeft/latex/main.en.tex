@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Cutoff Replacement in the Left Affine Mixed Term}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Cutoff Replacement in the Left Affine Mixed Term},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+The frozen left mixed term uses a specific shifted window and affine truncation. The local reduction replaces it with the corresponding affine mean on a common window and controls the change by any prescribed positive tolerance. \cite{source}
+\section{Proof reconstruction}
+For tolerance $\eta>0$, invoke the two cutoff-replacement estimates and the two mean approximations with tolerance $\eta/4$. Each estimate supplies a threshold. Their maximum makes all four available on the same range with the original window and parity hypotheses.
+
+Replace the left cutoff and the corresponding approximations one at a time. Express the net change as the signed sum of the four differences, and bound its absolute value by their sum of norms. The four budgets add exactly to $\eta$. Lean tracks the interval and evenness side conditions at every call. \cite{source,provenance}
+\section{Scope and verification}
+The frozen type and local calls were checked before the desk returned that the task was closed. The signature check covers the local derivation. A full rebuild also needs the actual upstream imports. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.SurplusAffineMixedLeft}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineMixedLeft/lean/Conjectures/Goldbach/SurplusAffineMixedLeft.lean#L38}{\path{Conjectures.Goldbach.SurplusAffineMixedLeft}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SurplusAffineMixedLeft : (by
+  classical
+  exact
+    forall  delta : Real, 0 < delta  ->  delta < 1/20  ->  forall  eta : Real, 0 < eta  -> 
+    exists  e<U+2080> : Real, 0 < e<U+2080>  /\  forall  epsilon : Real, 0 < epsilon  ->  epsilon < 1/1000  ->  epsilon < e<U+2080>  -> 
+    exists  N<U+2080> : Nat, forall  N : Nat, N<U+2080> <= N  ->  Even N  -> 
+    let L := Real.log (N : Real)
+    let c : Real := 1/2 - delta
+    let Z := (N : Real) ^ ((1:Real)/2 + epsilon)
+    let b := Real.log (2*c/(1-c))
+    let sigma := 2 * ( prod ' p : Nat, if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1)^2 else 1) *  prod  p  in  N.primeFactors.filter (2 < <U+00B7>), ((p : Real)-1)/((p : Real)-2)
+    let M := sigma * (N : Real) / L^2
+    let lo := (N : Real)/L^300
+    let X := (Finset.Icc (2:Nat) (N-2)).filter fun (x : Nat) => x.Coprime N  /\  lo <= (x:Real)  /\  lo <= ((N-x:Nat):Real)
+    let br : (Nat  ->  Real)  ->  (Nat  ->  Real)  ->  Real := fun f g => ( sum  x  in  X, f x * g (N-x)) / M
+    let mu : Nat  ->  Real := fun d => (ArithmeticFunction.moebius d : Real)
+    let A : Nat  ->  Finset Nat := fun n => n.primeFactors.filter fun r => N < r^3  /\  (r:Real) <= (N:Real)^c
+    let h : Nat  ->  Real := fun r => 1/(1-Real.log r/L)
+    let C : Nat  ->  Real := fun n => 1 +  sum  r  in  A n, h r
+    let U : Nat  ->  Real := fun _ => 1
+    let t : Real  ->  Nat  ->  Real := fun V d => Real.log (V/(d:Real))/L
+    let S : Real  ->  (Nat  ->  Real)  ->  Nat  ->  Real := fun V f n =>  sum  d  in  n.divisors, mu d * f d * max (t V d) 0
+    let T : (Nat  ->  Real)  ->  Nat  ->  Real := fun f n =>  sum  d  in  n.divisors, mu d * f d * t Z d
+-- ...
+\end{Verbatim}
+Originating commit \path{886db2721eec532b200a3e2dcc86c900738c8109}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/SurplusAffineMixedLeft/record.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/SurplusAffineMixedLeft.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SurplusAffineMixedLeft/lean/Conjectures/Goldbach/SurplusAffineMixedLeft.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-surplus-affine-mixed-left}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b0a930c2d93536305cfa1b40c4a899ac57e4dc81}{Source}.
+\bibitem{ref1} Two-Möbius affine route. \href{https://github.com/OurGoldbachProofs/goldbach-rough-surplus/blob/1b92fb7c811d1141ecef1132cb299a707424bf77/JoinedAffine.md}{Source}.
+\end{thebibliography}
+\end{document}

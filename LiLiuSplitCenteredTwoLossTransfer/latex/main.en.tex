@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Transfer of Two Centered Twist Losses}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Transfer of Two Centered Twist Losses},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Suppose the main mass satisfies $A/N\ge .51\Sigma$ with $\Sigma\ge1$. Two one-sided losses of size $-C_\varepsilon N^{63/64+\varepsilon}$ for the prescribed centered twists suffice to bound the normalized split mass below by $\Sigma/12$. \cite{source}
+\section{Proof reconstruction}
+Use the accepted exact split budget with the original three-root prime weight, exclusion of $229$, and discriminant centering. Before normalization it reads $6B=A+2C+D-zA/227$, where the Jacobi symbol $z$ is at most one.
+
+In both loss bounds set $\varepsilon=1/128$. The exponent is $127/128$, so a common large threshold gives $C,D\ge-N/1000$. Substitute these bounds and $z\le1$, $A\ge.51\Sigma N$, $\Sigma\ge1$. What remains is a rational inequality verified by \path{centered_arith}. \cite{source,provenance}
+\section{Scope and verification}
+The main mass threshold and both twisted estimates are explicit hypotheses. This file proves their transfer through the exact budget. \cite{provenance}
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.LiLiuSplitCenteredTwoLossTransfer}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSplitCenteredTwoLossTransfer/lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean#L7}{\path{centered_loss}}
+\begin{Verbatim}
+private lemma centered_loss (Z : Nat  ->  Real) (hz : forall  epsilon : Real, 0 < epsilon  ->  exists  C : Real, 0 < C  /\ 
+    forall  N : Nat, 4 <= N  ->  Even N  ->  -C * (N : Real) ^ (63/64 + epsilon) <= Z N) :
+    exists  M : Nat, forall  n : Nat, M <= n  ->  4 <= n  ->  Even n  ->  -(n:Real) / 1000 <= Z n := by
+  obtain <C,_,hC> := hz (1/128) (by norm_num)
+  have ht : Tendsto (fun n : Nat => (n:Real) ^ (1/128:Real)) atTop atTop :=
+    (tendsto_rpow_atTop (by norm_num : (0:Real) < 1/128)).comp tendsto_natCast_atTop_atTop
+  obtain <M,hM> := eventually_atTop.1 (ht.eventually (eventually_ge_atTop (1000*C)))
+  refine <M, fun n hn h4 ev => le_trans ?_ (hC n h4 ev)>
+  have hn0 : (0:Real) < n := by exact_mod_cast (show 0 < n by omega)
+  have h := mul_le_mul_of_nonneg_right (hM n hn)
+    (Real.rpow_nonneg hn0.le ((63:Real)/64+1/128))
+  rw [<- Real.rpow_add hn0, show (1/128:Real)+(63/64+1/128) = 1 by norm_num,
+    Real.rpow_one] at h
+  linarith
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSplitCenteredTwoLossTransfer/lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean#L32}{\path{Conjectures.Goldbach.LiLiuSplitCenteredTwoLossTransfer}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.LiLiuSplitCenteredTwoLossTransfer : (by
+  classical
+  exact
+    let twin : Nat  ->  Real := fun p =>
+      if p.Prime  /\  2 < p then 1 - 1 / ((p : Real) - 1) ^ 2 else 1
+    let sigma : Nat  ->  Real := fun N => 2 * ( prod ' p : Nat, twin p) *
+       prod  p  in  N.primeFactors.filter (2 < <U+00B7>), (((p : Real) - 1) / ((p : Real) - 2))
+    let rho : Real  ->  Real := fun u =>
+      if 0 < u  /\  u < 1 then Real.exp (-1 / (u * (1 - u))) else 0
+    let theta : Nat  ->  Real := fun p => if p.Prime then Real.log p else 0
+    let mass : Real := <U+222B> u : Real, rho u ^ 2
+    let rootCount : Nat  ->  Nat := fun p =>
+      ((Finset.range p).filter (fun a => (a ^ 3 + 1) % p = (4 * a) % p)).card
+    let f : Real  ->  Real := fun u => rho (4 * u - 3 / 2) / Real.sqrt (mass / 4)
+    let P := fun N : Nat => (Finset.Ico 1 N).filter (fun p =>
+      p.Prime  /\  Nat.Coprime p N  /\  p != 229)
+-- ...
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/replay.log}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuSplitCenteredTwoLossTransfer/lean/Conjectures/Goldbach/LiLiuSplitCenteredTwoLossTransfer.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{ref1} Li--Liu task proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14754}{Source}.
+\end{thebibliography}
+\end{document}

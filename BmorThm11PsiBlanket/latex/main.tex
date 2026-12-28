@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{BMOR 覆盖界的解析尾段与中模数拼接}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={BMOR 覆盖界的解析尾段与中模数拼接},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对 $3\le q\le10000$ 的一致覆盖任务，Lean 在狄利克雷半平面非零条件下给出 $x\ge6.4\cdot10^{11}$ 时的 $x/(840\log x)$ 尾界。较强拼接给出从 $1.7\cdot10^{12}$ 起的 $x/(1240\log x)$，并明确列出更早范围的有限输入。 \cite{source}
+\section{证明推导}
+比较完备 $L$ 函数在 $2$ 与 $-1$ 的对数导数，消去 Hadamard 分解的常量。对低零点得到权 $3/(2(|\rho|^2+2))$ 的有限和估计，并从导子上界扣除 $2,3,5$ 的对应贡献。对 $|\Im\rho|\le16$，以 $1/r\le1/16+2.91(3/2)/(r^2+2)$ 转换到显式公式所需的权。常数项与高零点分部求和的边界抵消。
+
+选择平滑宽度 $\min(4\varphi(q)/\sqrt x,1/128)$，对纯实不等式保留舍入和严格余量。\path{CombinedEstimate} 将尾界与三条有限输入合并。中模数外部计算从 $10^9$ 至 $8\cdot10^9$ 覆盖 9895 个模数，再对 $8\cdot10^9$ 至 $1.7\cdot10^{12}$ 检查全部 30,394,112 个互素类。 \cite{source,provenance}
+\section{适用范围与核验状态}
+解析推导、有限区间蕴含关系和外部数值核验分别有证据。统一 $1/1240$ 的全过程同时依赖非零性及有限检查接口。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{G018Strong.joined}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm11PsiBlanket/lean/CombinedEstimate.lean#L45}{\path{broader_tail}}
+\begin{Verbatim}
+theorem broader_tail (h : Nonvanishing)
+    (d a : Nat) (x : Real) (hd : 3 <= d) (hu : d <= 10000) (ha : a.Coprime d)
+    (hx : 1700000000000 <= x) :
+    |G018AP.mass d a floor(x)<U+208A> - x/d.totient| < x/(1240*Real.log x) := by
+  let Y := Real.sqrt x
+  let m : Real := d.totient
+  let c := width d Y
+  let delta := c/Y
+  have hy : 800000 <= Y := Real.le_sqrt_of_sq_le (by linarith)
+  have hy' : 0 < Y := by linarith
+  have hm : 1 <= m := by unfold m;exact_mod_cast (show 1 <= d.totient from Nat.totient_pos.mpr (by omega))
+  obtain <hw,hdelta',hw'> := width_size hd hy
+  have hcp : 0 < c := lt_of_lt_of_le (by norm_num) hw
+  have hdelta : 0 < delta := by unfold delta; positivity
+  have hY : (d:Real)<Real.sqrt x :=
+    lt_of_le_of_lt (show (d:Real) <= 10000 by exact_mod_cast hu) (by linarith)
+  have hp := priced hd hu (by linarith : 0 < x) (large_log (show 640000000000 <= x by linarith only [hx])) hy
+  have hv := (log_u_small hd hu).2
+  have hu' : Real.log (qmaxNat d:Real) <= 9.22 :=
+    (Real.log_le_log (by unfold qmaxNat;split <;> norm_cast <;> omega)
+      (show (qmaxNat d:Real) <= d by unfold qmaxNat;split <;> norm_cast <;> omega)).trans hv
+  have hb := bounds_uniform hw hw' hp (large_log (show 640000000000 <= x by linarith only [hx])) hdelta.le hdelta' hu' hv hm hy
+  have he' := g018_price_part2_norm_error_bound h hd ha (by linarith) hY hw
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm11PsiBlanket/lean/CombinedEstimate.lean#L142}{\path{joined}}
+\begin{Verbatim}
+theorem joined (h : Nonvanishing) (v : FiniteInputs) : Strong := by
+  intro q a x hq hu ha hx
+  by_cases hT : 1700000000000 <= x
+  <U+00B7> exact broader_tail h q a x hq hu ha hT
+  by_cases hl : q <= 105
+  <U+00B7> by_cases hx' : x <= 1300000000
+    <U+00B7> exact (v.early q a x hq hl ha hx hx').trans_lt (low_sqrt hx)
+    <U+00B7> exact (v.small q a x hq hl ha (by linarith) (by linarith)).trans_lt (high_sqrt (by linarith))
+  refine (v.large q a x (by omega) hu ha hx (by linarith)).trans_lt ?_
+  have hp : 0 < Real.log x := Real.log_pos (by linarith)
+  field_simp
+  linarith
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/BMOR/Joint/README.md}
+\item \path{local-results/G018/verified/BMOR/Poisson/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/CombinedEstimate.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm11PsiBlanket/lean/CombinedEstimate.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-1-psi-blanket}{来源}.
+\bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{来源}.
+\end{thebibliography}
+\end{document}

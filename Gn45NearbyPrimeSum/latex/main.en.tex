@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Successful GN45 Center Near a Prime Sum}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Successful GN45 Center Near a Prime Sum},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+If an even $m\ge131072$ is a sum of two odd primes, some successful even center $n\ge65536$ in the same residue class modulo six satisfies $(n-m)^2<36(\lfloor\log_2m\rfloor+2)^3$. This improves the proposed coefficient $90$. \cite{source}
+\section{Proof reconstruction}
+On a finite part of the residue class containing $m$, maximize a power of the representation count minus a quadratic distance penalty. The positive count at $m$ gives a baseline. At the maximizer, the penalty must fit within the representation-count budget. Integer power bounds convert this into the stated distance bound.
+
+If the maximizer failed the ladder condition, its window would contain an offset $\pm6j$ with a larger corrected value. The selected penalty constant controls its change under such a move and contradicts maximality. The endpoint calculations keep the move inside the finite search set and preserve parity and the residue class. \cite{source,provenance}
+\section{Scope and verification}
+The local file contains the proposal and the sharper bound. The hypothesis supplies an existing odd-prime sum at the starting center. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.Gn45NearbyPrimeSum}.
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45NearbyPrimeSum/lean/Gn45NearbyPrimeSum.lean#L510}{\path{Conjectures.Goldbach.Gn45NearbyPrimeSum}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45NearbyPrimeSum :
+    (forall  m : Nat, 131072 <= m  ->  Even m  -> 
+      (let P := (Finset.Ico 3 m).filter Nat.Prime
+       0 < (P.filter (fun p => m-p  in  P)).card)  -> 
+    exists  n : Nat, 65536 <= n  /\  Even n  /\  n % 6 = m % 6  /\ 
+      ((n - m) + (m - n))^2 < 90 * (Nat.log 2 m + 2)^3  /\ 
+      (let P := (Finset.Ico 3 n).filter Nat.Prime
+       let k := Nat.log 2 n + 1
+       let R := fun m : Nat => (P.filter (fun p => m-p  in  P)).card
+       let H := fun j : Nat => R (n+6*j) * R (n-6*j)
+       forall  Z : Nat  ->  Nat, Z 0 = 1  ->  Z 1 = R n  -> 
+         (forall  i : Nat, Z (i+2) = R n * Z (i+1) + H ((i+2)/2) * Z i)  -> 
+         2^k * ( prod  j  in  Finset.Icc 1 k, H j) < Z (2*k))) := by
+  intro m hm he ha
+  obtain <n,hn,h<U+2082>,h<U+2083>,h<U+2084>,h<U+2085>> := G018Nearby.nearby hm he ha
+  refine <n,hn,h<U+2082>,h<U+2083>,?_,h<U+2085>>
+  unfold G018Nearby.dist G018Nearby.radius at h<U+2084>
+  omega
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Gn45NearbyPrimeSum.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45NearbyPrimeSum/lean/Gn45NearbyPrimeSum.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-nearby-prime-sum}{Source}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{Source}.
+\end{thebibliography}
+\end{document}

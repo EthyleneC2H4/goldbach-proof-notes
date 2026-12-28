@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{A Common-Divisor Bound for Squarefree Kloosterman Sums}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={A Common-Divisor Bound for Squarefree Kloosterman Sums},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For squarefree $n>1$ and natural $h,k$, put $d=\gcd(n,\gcd(h,k))$. The complete Kloosterman sum $K$ satisfies $|K|^4\le16^{\omega(n)}n^3d$. In the frozen formula the inverse is expressed as the least nonnegative residue of an extended Euclidean coefficient. \cite{source}
+\section{Proof reconstruction}
+Identify reduced residues in $[0,n)$ with the units of $\mathbb Z/n\mathbb Z$. Positivity of the modulus and coprimality show that the integer coefficient from extended Euclid represents the inverse. Equality of the additive characters term by term identifies the frozen sum with the one in the accepted general Weil estimate.
+
+Raise that estimate to the fourth power. Squarefreeness gives $\tau(n)=2^{\omega(n)}$, hence $\tau(n)^4=16^{\omega(n)}$. The bound $d\le n$ implies $d^2\le nd$, giving $n^3d$ after combining the powers. This also covers zero frequencies. \cite{source,provenance}
+\section{Scope and verification}
+The platform accepted the independent script in its kernel and adopted an earlier version for publication. The archive records the replay of the actual upstream Weil dependency. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.SquarefreeKloostermanCommonDivisor}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SquarefreeKloostermanCommonDivisor/lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean#L3}{\path{Conjectures.Goldbach.SquarefreeKloostermanCommonDivisor}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.SquarefreeKloostermanCommonDivisor : (by
+  classical
+  exact
+    let e := fun t : Real => Complex.exp (((2*Real.pi*t:Real):Complex)*Complex.I)
+    forall  n : Nat, 1 < n  ->  Squarefree n  ->  forall  h k : Nat,
+      let U := (Finset.range n).filter fun x => Nat.Coprime x n
+      let K :=  sum  x  in  U, e (((h*x+k*((Nat.gcdA x n) % (n:Int)).toNat : Nat) : Real)/n)
+      <U+2016>K<U+2016>^4 <= (16:Real)^n.primeFactors.card * (n:Real)^3 * Nat.gcd n (Nat.gcd h k)) := by
+  classical
+  intro e n hn hs h k U K
+  have hpos : 0 < n := by omega
+  let : NeZero n := <hpos.ne'>
+  let d := Nat.gcd n (Nat.gcd h k)
+  have hWeil := Conjectures.SieveParity.KloostermanGeneralWeilBound n h k (by omega)
+  dsimp only at hWeil
+  simp only [dite_eq_right hpos.ne', Nat.gcd_comm (Nat.gcd h k) n] at hWeil
+  have hi (u : (ZMod n)<U+02E3>) :
+      ((Nat.gcdA (u : ZMod n).val n) % (n : Int)).toNat = ((u<U+207B><U+00B9> : (ZMod n)<U+02E3>) : ZMod n).val := by
+    rw [<- ZMod.inv_coe_unit, <- ZMod.val_intCast, Int.toNat_natCast]
+    have aux (m : Nat) [NeZero m] (z : ZMod m) :
+        ((Nat.gcdA z.val m : Int) : ZMod m) = z<U+207B><U+00B9> := by
+      cases m with
+      | zero => exact (NeZero.ne 0 rfl).elim
+-- ...
+\end{Verbatim}
+Originating commit \path{ec5b40ead2bd5f91ae4637c20ef78057442573fa}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G015/KReal.out}
+\item \path{local-results/G015/g015b-final.json}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/SquarefreeKloostermanCommonDivisor/lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-squarefree-kloosterman-common-divisor}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/59a5eb447b8d79e8ee46e54b35d171a7cc349209}{Source}.
+\end{thebibliography}
+\end{document}

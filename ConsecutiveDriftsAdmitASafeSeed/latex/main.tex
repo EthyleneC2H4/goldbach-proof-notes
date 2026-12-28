@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{两个相邻漂移的共同安全种子}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={两个相邻漂移的共同安全种子},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+在冻结的速度、素模数及比例二森林条件下，存在 $1/N<s\le7/(6N)$，可以同时满足漂移 $D$ 和 $D+1$ 的安全要求。 \cite{source}
+\section{证明推导}
+令 $c=\lfloor2N/5\rfloor$、$m=N-1-c$。题中的边关系 $v_i=2v_j+pD$ 或 $2v_j+p(D+1)$ 使子结点的速度等于父结点速度的二倍加一个漂移项。按照 $j<i$ 排序获得森林图，把冻结计数约束变成该图的覆盖预算。
+
+在分母 $2D+1$ 的网格上选择偶分子，使候选 $s$ 落入题设短区间。将 $Ds$ 与 $(D+1)s$ 对称配对后，两者到最近整数的距离都至多 $1/N$。对每个漂移分别代入已验收的加权比例森林定理，使用相同的 $s$ 与余类约束，得到共同种子。 \cite{source,provenance}
+\section{适用范围与核验状态}
+证明复用加权森林的正式输入。独立版本以该输入的精确声明本地检查，平台已发布另一版本。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.LonelyRunner.ConsecutiveDriftsAdmitASafeSeed}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ConsecutiveDriftsAdmitASafeSeed/lean/Conjectures/LonelyRunner/ConsecutiveDriftsAdmitASafeSeed.lean#L72}{\path{Conjectures.LonelyRunner.ConsecutiveDriftsAdmitASafeSeed}}
+\begin{Verbatim}
+theorem Conjectures.LonelyRunner.ConsecutiveDriftsAdmitASafeSeed : (by
+  classical
+  exact
+    let rho : Real  ->  Real := fun x => min (Int.fract x) (1 - Int.fract x)
+    forall  N p : Nat, 20 <= N  ->  p.Prime  ->  N ^ 2 < p  -> 
+    let c := 2 * N / 5
+    let m := N - 1 - c
+    forall  (D : Nat) (u : Fin c  ->  Nat) (v : Fin m  ->  Nat), 6 * N <= D  -> 
+    (forall  i, 0 < u i  /\  5 * u i <= 4 * N)  ->  (forall  i, not  p  dvd  v i)  -> 
+    (exists  E : Finset (Fin m), m <= c + E.card  /\ 
+      forall  i  in  E, exists  j : Fin m, j < i  /\ 
+        (v i = 2 * v j + p * D  \/  v i = 2 * v j + p * (D + 1)))  -> 
+    exists  s : Real, 1 / (N : Real) < s  /\  s <= 7 / (6 * (N : Real))  /\ 
+      rho ((D : Real) * s) <= 1 / (N : Real)  /\  rho (((D : Real) + 1) * s) <= 1 / (N : Real)  /\ 
+      exists  x : Fin p, let t := ((x.val : Real) + s) / p
+                   0 < t  /\  (forall  i, 1 / (N : Real) < rho ((p : Real) * u i * t))  /\ 
+                   forall  i, 1 / (N : Real) < rho ((v i : Real) * t)) := by
+  intro rho N p hn hp hpn c m D u v hD hu hv hE
+  obtain <E,he,hedges> := hE
+  have hN : (20:Real) <= N := by exact_mod_cast hn
+  have hN0 : (0:Real) < N := by linarith
+  have hp2 : 2 < p := by nlinarith
+  obtain <s,h1,h2,h3,h4,h5,h6,h7> := grid N D hN (by exact_mod_cast hD)
+-- ...
+\end{Verbatim}
+源码提交 \path{d4c31995660647133a50692b9e948e7392a52e22}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G013/FD.log}
+\item \path{local-results/G013/other-proofs.json}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/LonelyRunner/ConsecutiveDriftsAdmitASafeSeed.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ConsecutiveDriftsAdmitASafeSeed/lean/Conjectures/LonelyRunner/ConsecutiveDriftsAdmitASafeSeed.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-consecutive-drifts-admit-a-safe-seed}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/be5228433eb5deab531f09f164711524ce2903de}{来源}.
+\end{thebibliography}
+\end{document}

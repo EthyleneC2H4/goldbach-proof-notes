@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{模 443 的五行前缀覆盖上界}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={模 443 的五行前缀覆盖上界},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+对冻结的十二个方向，任意前五行覆盖的格数加上后七行各自最多新增的格数至多为 $442$。该界给定这组方向并量化前五行的起点。 \cite{source}
+\section{证明推导}
+把第一行平移到原点，再利用反射把第二行的候选起点归约为 $326+j\pmod{443}$，其中 $0\le j\le221$。后面每层以相邻的起点组成一段，取两端未覆盖集合的并。长度为 $h$ 的段额外预留 $h-1$ 个格点，覆盖中间起点对端点的偏移。
+
+把剩余覆盖向量编码为基数 $512$ 的整数。幂与块拼接用 repunit 恒等式，非进位界保证卷积数位确实等于循环覆盖数。每段经 Lean 决策检查七项最坏的新增覆盖，和严格小于剩余空位。生成的证书共有 $1460$ 段，覆盖 $222\cdot443^3$ 个归一化组合。组合树逐层拼接这些有索引的结论。 \cite{source,provenance}
+\section{适用范围与核验状态}
+本地 85 个证书模块、检查器、汇总模块和入口共 88 个模块逐个内核重放通过。修订在排队期间题目由他人关闭。范围限于题设十二个方向和固定前缀长度五。 \cite{provenance}
+冻结题面见 \cite{task1}。
+平台发布记录见 \cite{publication}。
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.LonelyRunner.FivePrefixBoundForDistinctUndoubledStrips}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FivePrefixBoundForDistinctUndoubledStrips/lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean#L17}{\path{rs_identity}}
+\begin{Verbatim}
+theorem rs_identity (n : Nat) : rs n * 511 + 1 = 512 ^ n := by
+  simpa [rs] using geom_sum_mul_add (511 : Nat) n
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FivePrefixBoundForDistinctUndoubledStrips/lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean#L761}{\path{Conjectures.LonelyRunner.FivePrefixBoundForDistinctUndoubledStrips}}
+\begin{Verbatim}
+theorem Conjectures.LonelyRunner.FivePrefixBoundForDistinctUndoubledStrips : (by
+  classical
+  exact
+    let r := fun i : Fin 12 => [11,13,17,7,16,15,9,5,4,12,3,1].getD i.val 0
+    let strip := fun (i : Fin 12) (s : Fin 443) =>
+      Finset.univ.filter (fun x : Fin 443 => (r i * x.val + 443 - s.val) % 443 < 43)
+    forall  b : Fin 12  ->  Fin 443, exists  k : Nat, k <= 5  /\ 
+      let U := (Finset.univ.filter (fun i : Fin 12 => i.val < k)).biUnion (fun i => strip i (b i))
+      let T := Finset.univ.filter (fun i : Fin 12 => k <= i.val)
+      exists  cap : Fin 12  ->  Nat, (forall  i  in  T, forall  t : Fin 443, (strip i t \ U).card <= cap i)  /\ 
+        U.card +  sum  i  in  T, cap i < 443) := by
+  classical
+  intro r strip b
+  exact <5,le_rfl, FiveGrid.remaining b (FiveGrid.full FiveGrid.rows b)>
+\end{Verbatim}
+源码提交 \path{c0e2a24e70b4da80af29a4a318a6118b0640e223}。
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G014/replay-summary.json}
+\item \path{local-results/G014/replayed.txt}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FivePrefixBoundForDistinctUndoubledStrips/lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-five-prefix-bound-for-distinct-undoubled-strips}{来源}.
+\bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a8a8db0d87de2f782c08e732ac3fbfd6c42e85d8}{来源}.
+\end{thebibliography}
+\end{document}

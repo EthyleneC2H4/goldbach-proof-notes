@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Counting Successful GN45 Centers from Prime Counts}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Counting Successful GN45 Centers from Prime Counts},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+Let $Q$ count primes in $[3,X/2)$ and $G$ count successful even centers in $[65536,X)$. For even $X$ the formal result is
+\[
+ Q\le8\bigl(G+65536+12(\lfloor\log_2 X\rfloor+1)^2\bigr).
+\] \cite{source}
+\section{Proof reconstruction}
+Work first in a block of constant binary length so the window radius and residue-six neighbor counts stay fixed. At a failed center compare the number of its prime representations with the total at neighboring centers. Summation across the block bounds how often any neighbor can be charged, using the same fixed window size.
+
+Pair the ordinary primes with the fixed primes in the construction to place those counts in the center budget. Deduct the endpoints where the full window is unavailable. Summing the endpoint costs over binary lengths gives the quadratic term. The successful centers and the initial range below $65536$ supply the other contributions. \cite{source,provenance}
+\section{Scope and verification}
+This finite inequality is the locally checked proposal statement. Combining it with a prime-count lower bound yields an explicit lower count of successes in the ladder entry. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+Related mathematical sources and upstream inputs are listed in \cite{ref1}.
+\clearpage
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.Goldbach.Gn45LadderPrimeCount}.
+\par Related certificates and inputs are archived in \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderPrimeCount/lean/Gn45LadderPrimeCount.lean#L618}{\path{Conjectures.Goldbach.Gn45LadderPrimeCount}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderPrimeCount :
+    (by
+  classical
+  exact
+    forall  X : Nat, Even X  -> 
+      ((Finset.Ico 3 (X/2)).filter Nat.Prime).card <=
+      8 * (((Finset.range X).filter (fun n => 65536 <= n  /\  Even n  /\  (
+        let P := (Finset.Ico 3 n).filter Nat.Prime
+        let k := Nat.log 2 n + 1
+        let R := fun m : Nat => (P.filter (fun p => m-p  in  P)).card
+        let H := fun j : Nat => R (n+6*j) * R (n-6*j)
+        forall  Z : Nat  ->  Nat, Z 0 = 1  ->  Z 1 = R n  -> 
+          (forall  i : Nat, Z (i+2) = R n * Z (i+1) + H ((i+2)/2) * Z i)  -> 
+          2^k * ( prod  j  in  Finset.Icc 1 k, H j) < Z (2*k)))).card +
+        65536 + 12 * (Nat.log 2 X + 1)^2)) := by
+  intro X h
+  exact G018Count.global_count X h
+\end{Verbatim}
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Gn45LadderPrimeCount.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderPrimeCount/lean/Gn45LadderPrimeCount.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-prime-count}{Source}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{Source}.
+\end{thebibliography}
+\end{document}

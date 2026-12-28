@@ -1,0 +1,3115 @@
+import Atoms
+namespace G018Wheel
+noncomputable section
+
+def e12923 : Template := by
+  have h := Eq.refl (stripe 12923)
+  conv at h => rhs; whnf
+  exact basePrime 12923 5600 _ h
+def e12941 : Template := by
+  have h := Eq.refl (stripe 12941)
+  conv at h => rhs; whnf
+  exact basePrime 12941 8196 _ h
+def e12953 : Template := by
+  have h := Eq.refl (stripe 12953)
+  conv at h => rhs; whnf
+  exact basePrime 12953 5613 _ h
+def e12959 : Template := by
+  have h := Eq.refl (stripe 12959)
+  conv at h => rhs; whnf
+  exact basePrime 12959 432 _ h
+def e12967 : Template := by
+  have h := Eq.refl (stripe 12967)
+  conv at h => rhs; whnf
+  exact basePrime 12967 7348 _ h
+def e12973 : Template := by
+  have h := Eq.refl (stripe 12973)
+  conv at h => rhs; whnf
+  exact basePrime 12973 9946 _ h
+def e12979 : Template := by
+  have h := Eq.refl (stripe 12979)
+  conv at h => rhs; whnf
+  exact basePrime 12979 4759 _ h
+def e12983 : Template := by
+  have h := Eq.refl (stripe 12983)
+  conv at h => rhs; whnf
+  exact basePrime 12983 5626 _ h
+def e13001 : Template := by
+  have h := Eq.refl (stripe 13001)
+  conv at h => rhs; whnf
+  exact basePrime 13001 8234 _ h
+def e13003 : Template := by
+  have h := Eq.refl (stripe 13003)
+  conv at h => rhs; whnf
+  exact basePrime 13003 9969 _ h
+def e13007 : Template := by
+  have h := Eq.refl (stripe 13007)
+  conv at h => rhs; whnf
+  exact basePrime 13007 3035 _ h
+def e13009 : Template := by
+  have h := Eq.refl (stripe 13009)
+  conv at h => rhs; whnf
+  exact basePrime 13009 4770 _ h
+def e13033 : Template := by
+  have h := Eq.refl (stripe 13033)
+  conv at h => rhs; whnf
+  exact basePrime 13033 9992 _ h
+def e13037 : Template := by
+  have h := Eq.refl (stripe 13037)
+  conv at h => rhs; whnf
+  exact basePrime 13037 3042 _ h
+def e13043 : Template := by
+  have h := Eq.refl (stripe 13043)
+  conv at h => rhs; whnf
+  exact basePrime 13043 5652 _ h
+def e13049 : Template := by
+  have h := Eq.refl (stripe 13049)
+  conv at h => rhs; whnf
+  exact basePrime 13049 435 _ h
+def e13063 : Template := by
+  have h := Eq.refl (stripe 13063)
+  conv at h => rhs; whnf
+  exact basePrime 13063 10015 _ h
+def e13093 : Template := by
+  have h := Eq.refl (stripe 13093)
+  conv at h => rhs; whnf
+  exact basePrime 13093 10038 _ h
+def e13099 : Template := by
+  have h := Eq.refl (stripe 13099)
+  conv at h => rhs; whnf
+  exact basePrime 13099 4803 _ h
+def e13103 : Template := by
+  have h := Eq.refl (stripe 13103)
+  conv at h => rhs; whnf
+  exact basePrime 13103 5678 _ h
+def e13109 : Template := by
+  have h := Eq.refl (stripe 13109)
+  conv at h => rhs; whnf
+  exact basePrime 13109 437 _ h
+def e13121 : Template := by
+  have h := Eq.refl (stripe 13121)
+  conv at h => rhs; whnf
+  exact basePrime 13121 8310 _ h
+def e13127 : Template := by
+  have h := Eq.refl (stripe 13127)
+  conv at h => rhs; whnf
+  exact basePrime 13127 3063 _ h
+def e13147 : Template := by
+  have h := Eq.refl (stripe 13147)
+  conv at h => rhs; whnf
+  exact basePrime 13147 7450 _ h
+def e13151 : Template := by
+  have h := Eq.refl (stripe 13151)
+  conv at h => rhs; whnf
+  exact basePrime 13151 8329 _ h
+def e13159 : Template := by
+  have h := Eq.refl (stripe 13159)
+  conv at h => rhs; whnf
+  exact basePrime 13159 4825 _ h
+def e13163 : Template := by
+  have h := Eq.refl (stripe 13163)
+  conv at h => rhs; whnf
+  exact basePrime 13163 5704 _ h
+def e13171 : Template := by
+  have h := Eq.refl (stripe 13171)
+  conv at h => rhs; whnf
+  exact basePrime 13171 12732 _ h
+def e13177 : Template := by
+  have h := Eq.refl (stripe 13177)
+  conv at h => rhs; whnf
+  exact basePrime 13177 7467 _ h
+def e13183 : Template := by
+  have h := Eq.refl (stripe 13183)
+  conv at h => rhs; whnf
+  exact basePrime 13183 10107 _ h
+def e13187 : Template := by
+  have h := Eq.refl (stripe 13187)
+  conv at h => rhs; whnf
+  exact basePrime 13187 3077 _ h
+def e13217 : Template := by
+  have h := Eq.refl (stripe 13217)
+  conv at h => rhs; whnf
+  exact basePrime 13217 3084 _ h
+def e13219 : Template := by
+  have h := Eq.refl (stripe 13219)
+  conv at h => rhs; whnf
+  exact basePrime 13219 4847 _ h
+def e13229 : Template := by
+  have h := Eq.refl (stripe 13229)
+  conv at h => rhs; whnf
+  exact basePrime 13229 441 _ h
+def e13241 : Template := by
+  have h := Eq.refl (stripe 13241)
+  conv at h => rhs; whnf
+  exact basePrime 13241 8386 _ h
+def e13249 : Template := by
+  have h := Eq.refl (stripe 13249)
+  conv at h => rhs; whnf
+  exact basePrime 13249 4858 _ h
+def e13259 : Template := by
+  have h := Eq.refl (stripe 13259)
+  conv at h => rhs; whnf
+  exact basePrime 13259 442 _ h
+def e13267 : Template := by
+  have h := Eq.refl (stripe 13267)
+  conv at h => rhs; whnf
+  exact basePrime 13267 7518 _ h
+def e13291 : Template := by
+  have h := Eq.refl (stripe 13291)
+  conv at h => rhs; whnf
+  exact basePrime 13291 12848 _ h
+def e13297 : Template := by
+  have h := Eq.refl (stripe 13297)
+  conv at h => rhs; whnf
+  exact basePrime 13297 7535 _ h
+def e13309 : Template := by
+  have h := Eq.refl (stripe 13309)
+  conv at h => rhs; whnf
+  exact basePrime 13309 4880 _ h
+def e13313 : Template := by
+  have h := Eq.refl (stripe 13313)
+  conv at h => rhs; whnf
+  exact basePrime 13313 5769 _ h
+def e13327 : Template := by
+  have h := Eq.refl (stripe 13327)
+  conv at h => rhs; whnf
+  exact basePrime 13327 7552 _ h
+def e13331 : Template := by
+  have h := Eq.refl (stripe 13331)
+  conv at h => rhs; whnf
+  exact basePrime 13331 8443 _ h
+def e13337 : Template := by
+  have h := Eq.refl (stripe 13337)
+  conv at h => rhs; whnf
+  exact basePrime 13337 3112 _ h
+def e13339 : Template := by
+  have h := Eq.refl (stripe 13339)
+  conv at h => rhs; whnf
+  exact basePrime 13339 4891 _ h
+def e13367 : Template := by
+  have h := Eq.refl (stripe 13367)
+  conv at h => rhs; whnf
+  exact basePrime 13367 3119 _ h
+def e13381 : Template := by
+  have h := Eq.refl (stripe 13381)
+  conv at h => rhs; whnf
+  exact basePrime 13381 12935 _ h
+def e13397 : Template := by
+  have h := Eq.refl (stripe 13397)
+  conv at h => rhs; whnf
+  exact basePrime 13397 3126 _ h
+def e13399 : Template := by
+  have h := Eq.refl (stripe 13399)
+  conv at h => rhs; whnf
+  exact basePrime 13399 4913 _ h
+def e13411 : Template := by
+  have h := Eq.refl (stripe 13411)
+  conv at h => rhs; whnf
+  exact basePrime 13411 12964 _ h
+def e13417 : Template := by
+  have h := Eq.refl (stripe 13417)
+  conv at h => rhs; whnf
+  exact basePrime 13417 7603 _ h
+def e13421 : Template := by
+  have h := Eq.refl (stripe 13421)
+  conv at h => rhs; whnf
+  exact basePrime 13421 8500 _ h
+def e13441 : Template := by
+  have h := Eq.refl (stripe 13441)
+  conv at h => rhs; whnf
+  exact basePrime 13441 12993 _ h
+def e13451 : Template := by
+  have h := Eq.refl (stripe 13451)
+  conv at h => rhs; whnf
+  exact basePrime 13451 8519 _ h
+def e13457 : Template := by
+  have h := Eq.refl (stripe 13457)
+  conv at h => rhs; whnf
+  exact basePrime 13457 3140 _ h
+def e13463 : Template := by
+  have h := Eq.refl (stripe 13463)
+  conv at h => rhs; whnf
+  exact basePrime 13463 5834 _ h
+def e13469 : Template := by
+  have h := Eq.refl (stripe 13469)
+  conv at h => rhs; whnf
+  exact basePrime 13469 449 _ h
+def e13477 : Template := by
+  have h := Eq.refl (stripe 13477)
+  conv at h => rhs; whnf
+  exact basePrime 13477 7637 _ h
+def e13487 : Template := by
+  have h := Eq.refl (stripe 13487)
+  conv at h => rhs; whnf
+  exact basePrime 13487 3147 _ h
+def e13499 : Template := by
+  have h := Eq.refl (stripe 13499)
+  conv at h => rhs; whnf
+  exact basePrime 13499 450 _ h
+def e13513 : Template := by
+  have h := Eq.refl (stripe 13513)
+  conv at h => rhs; whnf
+  exact basePrime 13513 10360 _ h
+def e13523 : Template := by
+  have h := Eq.refl (stripe 13523)
+  conv at h => rhs; whnf
+  exact basePrime 13523 5860 _ h
+def e13537 : Template := by
+  have h := Eq.refl (stripe 13537)
+  conv at h => rhs; whnf
+  exact basePrime 13537 7671 _ h
+def e13553 : Template := by
+  have h := Eq.refl (stripe 13553)
+  conv at h => rhs; whnf
+  exact basePrime 13553 5873 _ h
+def e13567 : Template := by
+  have h := Eq.refl (stripe 13567)
+  conv at h => rhs; whnf
+  exact basePrime 13567 7688 _ h
+def e13577 : Template := by
+  have h := Eq.refl (stripe 13577)
+  conv at h => rhs; whnf
+  exact basePrime 13577 3168 _ h
+def e13591 : Template := by
+  have h := Eq.refl (stripe 13591)
+  conv at h => rhs; whnf
+  exact basePrime 13591 13138 _ h
+def e13597 : Template := by
+  have h := Eq.refl (stripe 13597)
+  conv at h => rhs; whnf
+  exact basePrime 13597 7705 _ h
+def e13613 : Template := by
+  have h := Eq.refl (stripe 13613)
+  conv at h => rhs; whnf
+  exact basePrime 13613 5899 _ h
+def e13619 : Template := by
+  have h := Eq.refl (stripe 13619)
+  conv at h => rhs; whnf
+  exact basePrime 13619 454 _ h
+def e13627 : Template := by
+  have h := Eq.refl (stripe 13627)
+  conv at h => rhs; whnf
+  exact basePrime 13627 7722 _ h
+def e13633 : Template := by
+  have h := Eq.refl (stripe 13633)
+  conv at h => rhs; whnf
+  exact basePrime 13633 10452 _ h
+def e13649 : Template := by
+  have h := Eq.refl (stripe 13649)
+  conv at h => rhs; whnf
+  exact basePrime 13649 455 _ h
+def e13669 : Template := by
+  have h := Eq.refl (stripe 13669)
+  conv at h => rhs; whnf
+  exact basePrime 13669 5012 _ h
+def e13679 : Template := by
+  have h := Eq.refl (stripe 13679)
+  conv at h => rhs; whnf
+  exact basePrime 13679 456 _ h
+def e13681 : Template := by
+  have h := Eq.refl (stripe 13681)
+  conv at h => rhs; whnf
+  exact basePrime 13681 13225 _ h
+def e13687 : Template := by
+  have h := Eq.refl (stripe 13687)
+  conv at h => rhs; whnf
+  exact basePrime 13687 7756 _ h
+def e13691 : Template := by
+  have h := Eq.refl (stripe 13691)
+  conv at h => rhs; whnf
+  exact basePrime 13691 8671 _ h
+def e13693 : Template := by
+  have h := Eq.refl (stripe 13693)
+  conv at h => rhs; whnf
+  exact basePrime 13693 10498 _ h
+def e13697 : Template := by
+  have h := Eq.refl (stripe 13697)
+  conv at h => rhs; whnf
+  exact basePrime 13697 3196 _ h
+def e13709 : Template := by
+  have h := Eq.refl (stripe 13709)
+  conv at h => rhs; whnf
+  exact basePrime 13709 457 _ h
+def e13711 : Template := by
+  have h := Eq.refl (stripe 13711)
+  conv at h => rhs; whnf
+  exact basePrime 13711 13254 _ h
+def e13721 : Template := by
+  have h := Eq.refl (stripe 13721)
+  conv at h => rhs; whnf
+  exact basePrime 13721 8690 _ h
+def e13723 : Template := by
+  have h := Eq.refl (stripe 13723)
+  conv at h => rhs; whnf
+  exact basePrime 13723 10521 _ h
+def e13729 : Template := by
+  have h := Eq.refl (stripe 13729)
+  conv at h => rhs; whnf
+  exact basePrime 13729 5034 _ h
+def e13751 : Template := by
+  have h := Eq.refl (stripe 13751)
+  conv at h => rhs; whnf
+  exact basePrime 13751 8709 _ h
+def e13757 : Template := by
+  have h := Eq.refl (stripe 13757)
+  conv at h => rhs; whnf
+  exact basePrime 13757 3210 _ h
+def e13759 : Template := by
+  have h := Eq.refl (stripe 13759)
+  conv at h => rhs; whnf
+  exact basePrime 13759 5045 _ h
+def e13763 : Template := by
+  have h := Eq.refl (stripe 13763)
+  conv at h => rhs; whnf
+  exact basePrime 13763 5964 _ h
+def e13781 : Template := by
+  have h := Eq.refl (stripe 13781)
+  conv at h => rhs; whnf
+  exact basePrime 13781 8728 _ h
+def e13789 : Template := by
+  have h := Eq.refl (stripe 13789)
+  conv at h => rhs; whnf
+  exact basePrime 13789 5056 _ h
+def e13799 : Template := by
+  have h := Eq.refl (stripe 13799)
+  conv at h => rhs; whnf
+  exact basePrime 13799 460 _ h
+def e13807 : Template := by
+  have h := Eq.refl (stripe 13807)
+  conv at h => rhs; whnf
+  exact basePrime 13807 7824 _ h
+def e13829 : Template := by
+  have h := Eq.refl (stripe 13829)
+  conv at h => rhs; whnf
+  exact basePrime 13829 461 _ h
+def e13831 : Template := by
+  have h := Eq.refl (stripe 13831)
+  conv at h => rhs; whnf
+  exact basePrime 13831 13370 _ h
+def e13841 : Template := by
+  have h := Eq.refl (stripe 13841)
+  conv at h => rhs; whnf
+  exact basePrime 13841 8766 _ h
+def e13859 : Template := by
+  have h := Eq.refl (stripe 13859)
+  conv at h => rhs; whnf
+  exact basePrime 13859 462 _ h
+def e13873 : Template := by
+  have h := Eq.refl (stripe 13873)
+  conv at h => rhs; whnf
+  exact basePrime 13873 10636 _ h
+def e13877 : Template := by
+  have h := Eq.refl (stripe 13877)
+  conv at h => rhs; whnf
+  exact basePrime 13877 3238 _ h
+def e13879 : Template := by
+  have h := Eq.refl (stripe 13879)
+  conv at h => rhs; whnf
+  exact basePrime 13879 5089 _ h
+def e13883 : Template := by
+  have h := Eq.refl (stripe 13883)
+  conv at h => rhs; whnf
+  exact basePrime 13883 6016 _ h
+def e13901 : Template := by
+  have h := Eq.refl (stripe 13901)
+  conv at h => rhs; whnf
+  exact basePrime 13901 8804 _ h
+def e13903 : Template := by
+  have h := Eq.refl (stripe 13903)
+  conv at h => rhs; whnf
+  exact basePrime 13903 10659 _ h
+def e13907 : Template := by
+  have h := Eq.refl (stripe 13907)
+  conv at h => rhs; whnf
+  exact basePrime 13907 3245 _ h
+def e13913 : Template := by
+  have h := Eq.refl (stripe 13913)
+  conv at h => rhs; whnf
+  exact basePrime 13913 6029 _ h
+def e13921 : Template := by
+  have h := Eq.refl (stripe 13921)
+  conv at h => rhs; whnf
+  exact basePrime 13921 13457 _ h
+def e13931 : Template := by
+  have h := Eq.refl (stripe 13931)
+  conv at h => rhs; whnf
+  exact basePrime 13931 8823 _ h
+def e13933 : Template := by
+  have h := Eq.refl (stripe 13933)
+  conv at h => rhs; whnf
+  exact basePrime 13933 10682 _ h
+def e13963 : Template := by
+  have h := Eq.refl (stripe 13963)
+  conv at h => rhs; whnf
+  exact basePrime 13963 10705 _ h
+def e13967 : Template := by
+  have h := Eq.refl (stripe 13967)
+  conv at h => rhs; whnf
+  exact basePrime 13967 3259 _ h
+def e13997 : Template := by
+  have h := Eq.refl (stripe 13997)
+  conv at h => rhs; whnf
+  exact basePrime 13997 3266 _ h
+def e13999 : Template := by
+  have h := Eq.refl (stripe 13999)
+  conv at h => rhs; whnf
+  exact basePrime 13999 5133 _ h
+def e14009 : Template := by
+  have h := Eq.refl (stripe 14009)
+  conv at h => rhs; whnf
+  exact basePrime 14009 467 _ h
+def e14011 : Template := by
+  have h := Eq.refl (stripe 14011)
+  conv at h => rhs; whnf
+  exact basePrime 14011 13544 _ h
+def e14029 : Template := by
+  have h := Eq.refl (stripe 14029)
+  conv at h => rhs; whnf
+  exact basePrime 14029 5144 _ h
+def e14033 : Template := by
+  have h := Eq.refl (stripe 14033)
+  conv at h => rhs; whnf
+  exact basePrime 14033 6081 _ h
+def e14051 : Template := by
+  have h := Eq.refl (stripe 14051)
+  conv at h => rhs; whnf
+  exact basePrime 14051 8899 _ h
+def e14057 : Template := by
+  have h := Eq.refl (stripe 14057)
+  conv at h => rhs; whnf
+  exact basePrime 14057 3280 _ h
+def e14071 : Template := by
+  have h := Eq.refl (stripe 14071)
+  conv at h => rhs; whnf
+  exact basePrime 14071 13602 _ h
+def e14081 : Template := by
+  have h := Eq.refl (stripe 14081)
+  conv at h => rhs; whnf
+  exact basePrime 14081 8918 _ h
+def e14083 : Template := by
+  have h := Eq.refl (stripe 14083)
+  conv at h => rhs; whnf
+  exact basePrime 14083 10797 _ h
+def e14087 : Template := by
+  have h := Eq.refl (stripe 14087)
+  conv at h => rhs; whnf
+  exact basePrime 14087 3287 _ h
+def e14107 : Template := by
+  have h := Eq.refl (stripe 14107)
+  conv at h => rhs; whnf
+  exact basePrime 14107 7994 _ h
+def e14143 : Template := by
+  have h := Eq.refl (stripe 14143)
+  conv at h => rhs; whnf
+  exact basePrime 14143 10843 _ h
+def e14149 : Template := by
+  have h := Eq.refl (stripe 14149)
+  conv at h => rhs; whnf
+  exact basePrime 14149 5188 _ h
+def e14153 : Template := by
+  have h := Eq.refl (stripe 14153)
+  conv at h => rhs; whnf
+  exact basePrime 14153 6133 _ h
+def e14159 : Template := by
+  have h := Eq.refl (stripe 14159)
+  conv at h => rhs; whnf
+  exact basePrime 14159 472 _ h
+
+set_option maxHeartbeats 20000000 in
+set_option maxRecDepth 65536 in
+def batch12 : Batch 12920 14160 :=
+  ⟨[e12923,e12941,e12953,e12959,e12967,e12973,e12979,e12983,e13001,e13003,e13007,e13009,e13033,e13037,e13043,e13049,e13063,e13093,e13099,e13103,e13109,e13121,e13127,e13147,e13151,e13159,e13163,e13171,e13177,e13183,e13187,e13217,e13219,e13229,e13241,e13249,e13259,e13267,e13291,e13297,e13309,e13313,e13327,e13331,e13337,e13339,e13367,e13381,e13397,e13399,e13411,e13417,e13421,e13441,e13451,e13457,e13463,e13469,e13477,e13487,e13499,e13513,e13523,e13537,e13553,e13567,e13577,e13591,e13597,e13613,e13619,e13627,e13633,e13649,e13669,e13679,e13681,e13687,e13691,e13693,e13697,e13709,e13711,e13721,e13723,e13729,e13751,e13757,e13759,e13763,e13781,e13789,e13799,e13807,e13829,e13831,e13841,e13859,e13873,e13877,e13879,e13883,e13901,e13903,e13907,e13913,e13921,e13931,e13933,e13963,e13967,e13997,e13999,e14009,e14011,e14029,e14033,e14051,e14057,e14071,e14081,e14083,e14087,e14107,e14143,e14149,e14153,e14159], by decide +kernel⟩
+
+def e14173 : Template := by
+  have h := Eq.refl (stripe 14173)
+  conv at h => rhs; whnf
+  exact basePrime 14173 10866 _ h
+def e14177 : Template := by
+  have h := Eq.refl (stripe 14177)
+  conv at h => rhs; whnf
+  exact basePrime 14177 3308 _ h
+def e14197 : Template := by
+  have h := Eq.refl (stripe 14197)
+  conv at h => rhs; whnf
+  exact basePrime 14197 8045 _ h
+def e14207 : Template := by
+  have h := Eq.refl (stripe 14207)
+  conv at h => rhs; whnf
+  exact basePrime 14207 3315 _ h
+def e14221 : Template := by
+  have h := Eq.refl (stripe 14221)
+  conv at h => rhs; whnf
+  exact basePrime 14221 13747 _ h
+def e14243 : Template := by
+  have h := Eq.refl (stripe 14243)
+  conv at h => rhs; whnf
+  exact basePrime 14243 6172 _ h
+def e14249 : Template := by
+  have h := Eq.refl (stripe 14249)
+  conv at h => rhs; whnf
+  exact basePrime 14249 475 _ h
+def e14251 : Template := by
+  have h := Eq.refl (stripe 14251)
+  conv at h => rhs; whnf
+  exact basePrime 14251 13776 _ h
+def e14281 : Template := by
+  have h := Eq.refl (stripe 14281)
+  conv at h => rhs; whnf
+  exact basePrime 14281 13805 _ h
+def e14293 : Template := by
+  have h := Eq.refl (stripe 14293)
+  conv at h => rhs; whnf
+  exact basePrime 14293 10958 _ h
+def e14303 : Template := by
+  have h := Eq.refl (stripe 14303)
+  conv at h => rhs; whnf
+  exact basePrime 14303 6198 _ h
+def e14321 : Template := by
+  have h := Eq.refl (stripe 14321)
+  conv at h => rhs; whnf
+  exact basePrime 14321 9070 _ h
+def e14323 : Template := by
+  have h := Eq.refl (stripe 14323)
+  conv at h => rhs; whnf
+  exact basePrime 14323 10981 _ h
+def e14327 : Template := by
+  have h := Eq.refl (stripe 14327)
+  conv at h => rhs; whnf
+  exact basePrime 14327 3343 _ h
+def e14341 : Template := by
+  have h := Eq.refl (stripe 14341)
+  conv at h => rhs; whnf
+  exact basePrime 14341 13863 _ h
+def e14347 : Template := by
+  have h := Eq.refl (stripe 14347)
+  conv at h => rhs; whnf
+  exact basePrime 14347 8130 _ h
+def e14369 : Template := by
+  have h := Eq.refl (stripe 14369)
+  conv at h => rhs; whnf
+  exact basePrime 14369 479 _ h
+def e14387 : Template := by
+  have h := Eq.refl (stripe 14387)
+  conv at h => rhs; whnf
+  exact basePrime 14387 3357 _ h
+def e14389 : Template := by
+  have h := Eq.refl (stripe 14389)
+  conv at h => rhs; whnf
+  exact basePrime 14389 5276 _ h
+def e14401 : Template := by
+  have h := Eq.refl (stripe 14401)
+  conv at h => rhs; whnf
+  exact basePrime 14401 13921 _ h
+def e14407 : Template := by
+  have h := Eq.refl (stripe 14407)
+  conv at h => rhs; whnf
+  exact basePrime 14407 8164 _ h
+def e14411 : Template := by
+  have h := Eq.refl (stripe 14411)
+  conv at h => rhs; whnf
+  exact basePrime 14411 9127 _ h
+def e14419 : Template := by
+  have h := Eq.refl (stripe 14419)
+  conv at h => rhs; whnf
+  exact basePrime 14419 5287 _ h
+def e14423 : Template := by
+  have h := Eq.refl (stripe 14423)
+  conv at h => rhs; whnf
+  exact basePrime 14423 6250 _ h
+def e14431 : Template := by
+  have h := Eq.refl (stripe 14431)
+  conv at h => rhs; whnf
+  exact basePrime 14431 13950 _ h
+def e14437 : Template := by
+  have h := Eq.refl (stripe 14437)
+  conv at h => rhs; whnf
+  exact basePrime 14437 8181 _ h
+def e14447 : Template := by
+  have h := Eq.refl (stripe 14447)
+  conv at h => rhs; whnf
+  exact basePrime 14447 3371 _ h
+def e14449 : Template := by
+  have h := Eq.refl (stripe 14449)
+  conv at h => rhs; whnf
+  exact basePrime 14449 5298 _ h
+def e14461 : Template := by
+  have h := Eq.refl (stripe 14461)
+  conv at h => rhs; whnf
+  exact basePrime 14461 13979 _ h
+def e14479 : Template := by
+  have h := Eq.refl (stripe 14479)
+  conv at h => rhs; whnf
+  exact basePrime 14479 5309 _ h
+def e14489 : Template := by
+  have h := Eq.refl (stripe 14489)
+  conv at h => rhs; whnf
+  exact basePrime 14489 483 _ h
+def e14503 : Template := by
+  have h := Eq.refl (stripe 14503)
+  conv at h => rhs; whnf
+  exact basePrime 14503 11119 _ h
+def e14519 : Template := by
+  have h := Eq.refl (stripe 14519)
+  conv at h => rhs; whnf
+  exact basePrime 14519 484 _ h
+def e14533 : Template := by
+  have h := Eq.refl (stripe 14533)
+  conv at h => rhs; whnf
+  exact basePrime 14533 11142 _ h
+def e14537 : Template := by
+  have h := Eq.refl (stripe 14537)
+  conv at h => rhs; whnf
+  exact basePrime 14537 3392 _ h
+def e14543 : Template := by
+  have h := Eq.refl (stripe 14543)
+  conv at h => rhs; whnf
+  exact basePrime 14543 6302 _ h
+def e14549 : Template := by
+  have h := Eq.refl (stripe 14549)
+  conv at h => rhs; whnf
+  exact basePrime 14549 485 _ h
+def e14551 : Template := by
+  have h := Eq.refl (stripe 14551)
+  conv at h => rhs; whnf
+  exact basePrime 14551 14066 _ h
+def e14557 : Template := by
+  have h := Eq.refl (stripe 14557)
+  conv at h => rhs; whnf
+  exact basePrime 14557 8249 _ h
+def e14561 : Template := by
+  have h := Eq.refl (stripe 14561)
+  conv at h => rhs; whnf
+  exact basePrime 14561 9222 _ h
+def e14563 : Template := by
+  have h := Eq.refl (stripe 14563)
+  conv at h => rhs; whnf
+  exact basePrime 14563 11165 _ h
+def e14591 : Template := by
+  have h := Eq.refl (stripe 14591)
+  conv at h => rhs; whnf
+  exact basePrime 14591 9241 _ h
+def e14593 : Template := by
+  have h := Eq.refl (stripe 14593)
+  conv at h => rhs; whnf
+  exact basePrime 14593 11188 _ h
+def e14621 : Template := by
+  have h := Eq.refl (stripe 14621)
+  conv at h => rhs; whnf
+  exact basePrime 14621 9260 _ h
+def e14627 : Template := by
+  have h := Eq.refl (stripe 14627)
+  conv at h => rhs; whnf
+  exact basePrime 14627 3413 _ h
+def e14629 : Template := by
+  have h := Eq.refl (stripe 14629)
+  conv at h => rhs; whnf
+  exact basePrime 14629 5364 _ h
+def e14633 : Template := by
+  have h := Eq.refl (stripe 14633)
+  conv at h => rhs; whnf
+  exact basePrime 14633 6341 _ h
+def e14639 : Template := by
+  have h := Eq.refl (stripe 14639)
+  conv at h => rhs; whnf
+  exact basePrime 14639 488 _ h
+def e14653 : Template := by
+  have h := Eq.refl (stripe 14653)
+  conv at h => rhs; whnf
+  exact basePrime 14653 11234 _ h
+def e14657 : Template := by
+  have h := Eq.refl (stripe 14657)
+  conv at h => rhs; whnf
+  exact basePrime 14657 3420 _ h
+def e14669 : Template := by
+  have h := Eq.refl (stripe 14669)
+  conv at h => rhs; whnf
+  exact basePrime 14669 489 _ h
+def e14683 : Template := by
+  have h := Eq.refl (stripe 14683)
+  conv at h => rhs; whnf
+  exact basePrime 14683 11257 _ h
+def e14699 : Template := by
+  have h := Eq.refl (stripe 14699)
+  conv at h => rhs; whnf
+  exact basePrime 14699 490 _ h
+def e14713 : Template := by
+  have h := Eq.refl (stripe 14713)
+  conv at h => rhs; whnf
+  exact basePrime 14713 11280 _ h
+def e14717 : Template := by
+  have h := Eq.refl (stripe 14717)
+  conv at h => rhs; whnf
+  exact basePrime 14717 3434 _ h
+def e14723 : Template := by
+  have h := Eq.refl (stripe 14723)
+  conv at h => rhs; whnf
+  exact basePrime 14723 6380 _ h
+def e14731 : Template := by
+  have h := Eq.refl (stripe 14731)
+  conv at h => rhs; whnf
+  exact basePrime 14731 14240 _ h
+def e14737 : Template := by
+  have h := Eq.refl (stripe 14737)
+  conv at h => rhs; whnf
+  exact basePrime 14737 8351 _ h
+def e14741 : Template := by
+  have h := Eq.refl (stripe 14741)
+  conv at h => rhs; whnf
+  exact basePrime 14741 9336 _ h
+def e14747 : Template := by
+  have h := Eq.refl (stripe 14747)
+  conv at h => rhs; whnf
+  exact basePrime 14747 3441 _ h
+def e14753 : Template := by
+  have h := Eq.refl (stripe 14753)
+  conv at h => rhs; whnf
+  exact basePrime 14753 6393 _ h
+def e14759 : Template := by
+  have h := Eq.refl (stripe 14759)
+  conv at h => rhs; whnf
+  exact basePrime 14759 492 _ h
+def e14767 : Template := by
+  have h := Eq.refl (stripe 14767)
+  conv at h => rhs; whnf
+  exact basePrime 14767 8368 _ h
+def e14771 : Template := by
+  have h := Eq.refl (stripe 14771)
+  conv at h => rhs; whnf
+  exact basePrime 14771 9355 _ h
+def e14779 : Template := by
+  have h := Eq.refl (stripe 14779)
+  conv at h => rhs; whnf
+  exact basePrime 14779 5419 _ h
+def e14783 : Template := by
+  have h := Eq.refl (stripe 14783)
+  conv at h => rhs; whnf
+  exact basePrime 14783 6406 _ h
+def e14797 : Template := by
+  have h := Eq.refl (stripe 14797)
+  conv at h => rhs; whnf
+  exact basePrime 14797 8385 _ h
+def e14813 : Template := by
+  have h := Eq.refl (stripe 14813)
+  conv at h => rhs; whnf
+  exact basePrime 14813 6419 _ h
+def e14821 : Template := by
+  have h := Eq.refl (stripe 14821)
+  conv at h => rhs; whnf
+  exact basePrime 14821 14327 _ h
+def e14827 : Template := by
+  have h := Eq.refl (stripe 14827)
+  conv at h => rhs; whnf
+  exact basePrime 14827 8402 _ h
+def e14831 : Template := by
+  have h := Eq.refl (stripe 14831)
+  conv at h => rhs; whnf
+  exact basePrime 14831 9393 _ h
+def e14843 : Template := by
+  have h := Eq.refl (stripe 14843)
+  conv at h => rhs; whnf
+  exact basePrime 14843 6432 _ h
+def e14851 : Template := by
+  have h := Eq.refl (stripe 14851)
+  conv at h => rhs; whnf
+  exact basePrime 14851 14356 _ h
+def e14867 : Template := by
+  have h := Eq.refl (stripe 14867)
+  conv at h => rhs; whnf
+  exact basePrime 14867 3469 _ h
+def e14869 : Template := by
+  have h := Eq.refl (stripe 14869)
+  conv at h => rhs; whnf
+  exact basePrime 14869 5452 _ h
+def e14879 : Template := by
+  have h := Eq.refl (stripe 14879)
+  conv at h => rhs; whnf
+  exact basePrime 14879 496 _ h
+def e14887 : Template := by
+  have h := Eq.refl (stripe 14887)
+  conv at h => rhs; whnf
+  exact basePrime 14887 8436 _ h
+def e14891 : Template := by
+  have h := Eq.refl (stripe 14891)
+  conv at h => rhs; whnf
+  exact basePrime 14891 9431 _ h
+def e14897 : Template := by
+  have h := Eq.refl (stripe 14897)
+  conv at h => rhs; whnf
+  exact basePrime 14897 3476 _ h
+def e14923 : Template := by
+  have h := Eq.refl (stripe 14923)
+  conv at h => rhs; whnf
+  exact basePrime 14923 11441 _ h
+def e14929 : Template := by
+  have h := Eq.refl (stripe 14929)
+  conv at h => rhs; whnf
+  exact basePrime 14929 5474 _ h
+def e14939 : Template := by
+  have h := Eq.refl (stripe 14939)
+  conv at h => rhs; whnf
+  exact basePrime 14939 498 _ h
+def e14947 : Template := by
+  have h := Eq.refl (stripe 14947)
+  conv at h => rhs; whnf
+  exact basePrime 14947 8470 _ h
+def e14951 : Template := by
+  have h := Eq.refl (stripe 14951)
+  conv at h => rhs; whnf
+  exact basePrime 14951 9469 _ h
+def e14957 : Template := by
+  have h := Eq.refl (stripe 14957)
+  conv at h => rhs; whnf
+  exact basePrime 14957 3490 _ h
+def e14969 : Template := by
+  have h := Eq.refl (stripe 14969)
+  conv at h => rhs; whnf
+  exact basePrime 14969 499 _ h
+def e14983 : Template := by
+  have h := Eq.refl (stripe 14983)
+  conv at h => rhs; whnf
+  exact basePrime 14983 11487 _ h
+def e15013 : Template := by
+  have h := Eq.refl (stripe 15013)
+  conv at h => rhs; whnf
+  exact basePrime 15013 11510 _ h
+def e15017 : Template := by
+  have h := Eq.refl (stripe 15017)
+  conv at h => rhs; whnf
+  exact basePrime 15017 3504 _ h
+def e15031 : Template := by
+  have h := Eq.refl (stripe 15031)
+  conv at h => rhs; whnf
+  exact basePrime 15031 14530 _ h
+def e15053 : Template := by
+  have h := Eq.refl (stripe 15053)
+  conv at h => rhs; whnf
+  exact basePrime 15053 6523 _ h
+def e15061 : Template := by
+  have h := Eq.refl (stripe 15061)
+  conv at h => rhs; whnf
+  exact basePrime 15061 14559 _ h
+def e15073 : Template := by
+  have h := Eq.refl (stripe 15073)
+  conv at h => rhs; whnf
+  exact basePrime 15073 11556 _ h
+def e15077 : Template := by
+  have h := Eq.refl (stripe 15077)
+  conv at h => rhs; whnf
+  exact basePrime 15077 3518 _ h
+def e15083 : Template := by
+  have h := Eq.refl (stripe 15083)
+  conv at h => rhs; whnf
+  exact basePrime 15083 6536 _ h
+def e15091 : Template := by
+  have h := Eq.refl (stripe 15091)
+  conv at h => rhs; whnf
+  exact basePrime 15091 14588 _ h
+def e15101 : Template := by
+  have h := Eq.refl (stripe 15101)
+  conv at h => rhs; whnf
+  exact basePrime 15101 9564 _ h
+def e15107 : Template := by
+  have h := Eq.refl (stripe 15107)
+  conv at h => rhs; whnf
+  exact basePrime 15107 3525 _ h
+def e15121 : Template := by
+  have h := Eq.refl (stripe 15121)
+  conv at h => rhs; whnf
+  exact basePrime 15121 14617 _ h
+def e15131 : Template := by
+  have h := Eq.refl (stripe 15131)
+  conv at h => rhs; whnf
+  exact basePrime 15131 9583 _ h
+def e15137 : Template := by
+  have h := Eq.refl (stripe 15137)
+  conv at h => rhs; whnf
+  exact basePrime 15137 3532 _ h
+def e15139 : Template := by
+  have h := Eq.refl (stripe 15139)
+  conv at h => rhs; whnf
+  exact basePrime 15139 5551 _ h
+def e15149 : Template := by
+  have h := Eq.refl (stripe 15149)
+  conv at h => rhs; whnf
+  exact basePrime 15149 505 _ h
+def e15161 : Template := by
+  have h := Eq.refl (stripe 15161)
+  conv at h => rhs; whnf
+  exact basePrime 15161 9602 _ h
+def e15173 : Template := by
+  have h := Eq.refl (stripe 15173)
+  conv at h => rhs; whnf
+  exact basePrime 15173 6575 _ h
+def e15187 : Template := by
+  have h := Eq.refl (stripe 15187)
+  conv at h => rhs; whnf
+  exact basePrime 15187 8606 _ h
+def e15193 : Template := by
+  have h := Eq.refl (stripe 15193)
+  conv at h => rhs; whnf
+  exact basePrime 15193 11648 _ h
+def e15199 : Template := by
+  have h := Eq.refl (stripe 15199)
+  conv at h => rhs; whnf
+  exact basePrime 15199 5573 _ h
+def e15217 : Template := by
+  have h := Eq.refl (stripe 15217)
+  conv at h => rhs; whnf
+  exact basePrime 15217 8623 _ h
+def e15227 : Template := by
+  have h := Eq.refl (stripe 15227)
+  conv at h => rhs; whnf
+  exact basePrime 15227 3553 _ h
+def e15233 : Template := by
+  have h := Eq.refl (stripe 15233)
+  conv at h => rhs; whnf
+  exact basePrime 15233 6601 _ h
+def e15241 : Template := by
+  have h := Eq.refl (stripe 15241)
+  conv at h => rhs; whnf
+  exact basePrime 15241 14733 _ h
+def e15259 : Template := by
+  have h := Eq.refl (stripe 15259)
+  conv at h => rhs; whnf
+  exact basePrime 15259 5595 _ h
+def e15263 : Template := by
+  have h := Eq.refl (stripe 15263)
+  conv at h => rhs; whnf
+  exact basePrime 15263 6614 _ h
+def e15269 : Template := by
+  have h := Eq.refl (stripe 15269)
+  conv at h => rhs; whnf
+  exact basePrime 15269 509 _ h
+def e15271 : Template := by
+  have h := Eq.refl (stripe 15271)
+  conv at h => rhs; whnf
+  exact basePrime 15271 14762 _ h
+def e15277 : Template := by
+  have h := Eq.refl (stripe 15277)
+  conv at h => rhs; whnf
+  exact basePrime 15277 8657 _ h
+def e15287 : Template := by
+  have h := Eq.refl (stripe 15287)
+  conv at h => rhs; whnf
+  exact basePrime 15287 3567 _ h
+def e15289 : Template := by
+  have h := Eq.refl (stripe 15289)
+  conv at h => rhs; whnf
+  exact basePrime 15289 5606 _ h
+def e15299 : Template := by
+  have h := Eq.refl (stripe 15299)
+  conv at h => rhs; whnf
+  exact basePrime 15299 510 _ h
+def e15307 : Template := by
+  have h := Eq.refl (stripe 15307)
+  conv at h => rhs; whnf
+  exact basePrime 15307 8674 _ h
+def e15313 : Template := by
+  have h := Eq.refl (stripe 15313)
+  conv at h => rhs; whnf
+  exact basePrime 15313 11740 _ h
+def e15319 : Template := by
+  have h := Eq.refl (stripe 15319)
+  conv at h => rhs; whnf
+  exact basePrime 15319 5617 _ h
+def e15329 : Template := by
+  have h := Eq.refl (stripe 15329)
+  conv at h => rhs; whnf
+  exact basePrime 15329 511 _ h
+def e15331 : Template := by
+  have h := Eq.refl (stripe 15331)
+  conv at h => rhs; whnf
+  exact basePrime 15331 14820 _ h
+def e15349 : Template := by
+  have h := Eq.refl (stripe 15349)
+  conv at h => rhs; whnf
+  exact basePrime 15349 5628 _ h
+def e15359 : Template := by
+  have h := Eq.refl (stripe 15359)
+  conv at h => rhs; whnf
+  exact basePrime 15359 512 _ h
+def e15361 : Template := by
+  have h := Eq.refl (stripe 15361)
+  conv at h => rhs; whnf
+  exact basePrime 15361 14849 _ h
+
+set_option maxHeartbeats 20000000 in
+set_option maxRecDepth 65536 in
+def batch13 : Batch 14160 15362 :=
+  ⟨[e14173,e14177,e14197,e14207,e14221,e14243,e14249,e14251,e14281,e14293,e14303,e14321,e14323,e14327,e14341,e14347,e14369,e14387,e14389,e14401,e14407,e14411,e14419,e14423,e14431,e14437,e14447,e14449,e14461,e14479,e14489,e14503,e14519,e14533,e14537,e14543,e14549,e14551,e14557,e14561,e14563,e14591,e14593,e14621,e14627,e14629,e14633,e14639,e14653,e14657,e14669,e14683,e14699,e14713,e14717,e14723,e14731,e14737,e14741,e14747,e14753,e14759,e14767,e14771,e14779,e14783,e14797,e14813,e14821,e14827,e14831,e14843,e14851,e14867,e14869,e14879,e14887,e14891,e14897,e14923,e14929,e14939,e14947,e14951,e14957,e14969,e14983,e15013,e15017,e15031,e15053,e15061,e15073,e15077,e15083,e15091,e15101,e15107,e15121,e15131,e15137,e15139,e15149,e15161,e15173,e15187,e15193,e15199,e15217,e15227,e15233,e15241,e15259,e15263,e15269,e15271,e15277,e15287,e15289,e15299,e15307,e15313,e15319,e15329,e15331,e15349,e15359,e15361], by decide +kernel⟩
+
+def e15373 : Template := by
+  have h := Eq.refl (stripe 15373)
+  conv at h => rhs; whnf
+  exact basePrime 15373 11786 _ h
+def e15377 : Template := by
+  have h := Eq.refl (stripe 15377)
+  conv at h => rhs; whnf
+  exact basePrime 15377 3588 _ h
+def e15383 : Template := by
+  have h := Eq.refl (stripe 15383)
+  conv at h => rhs; whnf
+  exact basePrime 15383 6666 _ h
+def e15391 : Template := by
+  have h := Eq.refl (stripe 15391)
+  conv at h => rhs; whnf
+  exact basePrime 15391 14878 _ h
+def e15401 : Template := by
+  have h := Eq.refl (stripe 15401)
+  conv at h => rhs; whnf
+  exact basePrime 15401 9754 _ h
+def e15413 : Template := by
+  have h := Eq.refl (stripe 15413)
+  conv at h => rhs; whnf
+  exact basePrime 15413 6679 _ h
+def e15427 : Template := by
+  have h := Eq.refl (stripe 15427)
+  conv at h => rhs; whnf
+  exact basePrime 15427 8742 _ h
+def e15439 : Template := by
+  have h := Eq.refl (stripe 15439)
+  conv at h => rhs; whnf
+  exact basePrime 15439 5661 _ h
+def e15443 : Template := by
+  have h := Eq.refl (stripe 15443)
+  conv at h => rhs; whnf
+  exact basePrime 15443 6692 _ h
+def e15451 : Template := by
+  have h := Eq.refl (stripe 15451)
+  conv at h => rhs; whnf
+  exact basePrime 15451 14936 _ h
+def e15461 : Template := by
+  have h := Eq.refl (stripe 15461)
+  conv at h => rhs; whnf
+  exact basePrime 15461 9792 _ h
+def e15467 : Template := by
+  have h := Eq.refl (stripe 15467)
+  conv at h => rhs; whnf
+  exact basePrime 15467 3609 _ h
+def e15473 : Template := by
+  have h := Eq.refl (stripe 15473)
+  conv at h => rhs; whnf
+  exact basePrime 15473 6705 _ h
+def e15493 : Template := by
+  have h := Eq.refl (stripe 15493)
+  conv at h => rhs; whnf
+  exact basePrime 15493 11878 _ h
+def e15497 : Template := by
+  have h := Eq.refl (stripe 15497)
+  conv at h => rhs; whnf
+  exact basePrime 15497 3616 _ h
+def e15511 : Template := by
+  have h := Eq.refl (stripe 15511)
+  conv at h => rhs; whnf
+  exact basePrime 15511 14994 _ h
+def e15527 : Template := by
+  have h := Eq.refl (stripe 15527)
+  conv at h => rhs; whnf
+  exact basePrime 15527 3623 _ h
+def e15541 : Template := by
+  have h := Eq.refl (stripe 15541)
+  conv at h => rhs; whnf
+  exact basePrime 15541 15023 _ h
+def e15551 : Template := by
+  have h := Eq.refl (stripe 15551)
+  conv at h => rhs; whnf
+  exact basePrime 15551 9849 _ h
+def e15559 : Template := by
+  have h := Eq.refl (stripe 15559)
+  conv at h => rhs; whnf
+  exact basePrime 15559 5705 _ h
+def e15569 : Template := by
+  have h := Eq.refl (stripe 15569)
+  conv at h => rhs; whnf
+  exact basePrime 15569 519 _ h
+def e15581 : Template := by
+  have h := Eq.refl (stripe 15581)
+  conv at h => rhs; whnf
+  exact basePrime 15581 9868 _ h
+def e15583 : Template := by
+  have h := Eq.refl (stripe 15583)
+  conv at h => rhs; whnf
+  exact basePrime 15583 11947 _ h
+def e15601 : Template := by
+  have h := Eq.refl (stripe 15601)
+  conv at h => rhs; whnf
+  exact basePrime 15601 15081 _ h
+def e15607 : Template := by
+  have h := Eq.refl (stripe 15607)
+  conv at h => rhs; whnf
+  exact basePrime 15607 8844 _ h
+def e15619 : Template := by
+  have h := Eq.refl (stripe 15619)
+  conv at h => rhs; whnf
+  exact basePrime 15619 5727 _ h
+def e15629 : Template := by
+  have h := Eq.refl (stripe 15629)
+  conv at h => rhs; whnf
+  exact basePrime 15629 521 _ h
+def e15641 : Template := by
+  have h := Eq.refl (stripe 15641)
+  conv at h => rhs; whnf
+  exact basePrime 15641 9906 _ h
+def e15643 : Template := by
+  have h := Eq.refl (stripe 15643)
+  conv at h => rhs; whnf
+  exact basePrime 15643 11993 _ h
+def e15647 : Template := by
+  have h := Eq.refl (stripe 15647)
+  conv at h => rhs; whnf
+  exact basePrime 15647 3651 _ h
+def e15649 : Template := by
+  have h := Eq.refl (stripe 15649)
+  conv at h => rhs; whnf
+  exact basePrime 15649 5738 _ h
+def e15661 : Template := by
+  have h := Eq.refl (stripe 15661)
+  conv at h => rhs; whnf
+  exact basePrime 15661 15139 _ h
+def e15667 : Template := by
+  have h := Eq.refl (stripe 15667)
+  conv at h => rhs; whnf
+  exact basePrime 15667 8878 _ h
+def e15671 : Template := by
+  have h := Eq.refl (stripe 15671)
+  conv at h => rhs; whnf
+  exact basePrime 15671 9925 _ h
+def e15679 : Template := by
+  have h := Eq.refl (stripe 15679)
+  conv at h => rhs; whnf
+  exact basePrime 15679 5749 _ h
+def e15683 : Template := by
+  have h := Eq.refl (stripe 15683)
+  conv at h => rhs; whnf
+  exact basePrime 15683 6796 _ h
+def e15727 : Template := by
+  have h := Eq.refl (stripe 15727)
+  conv at h => rhs; whnf
+  exact basePrime 15727 8912 _ h
+def e15731 : Template := by
+  have h := Eq.refl (stripe 15731)
+  conv at h => rhs; whnf
+  exact basePrime 15731 9963 _ h
+def e15733 : Template := by
+  have h := Eq.refl (stripe 15733)
+  conv at h => rhs; whnf
+  exact basePrime 15733 12062 _ h
+def e15737 : Template := by
+  have h := Eq.refl (stripe 15737)
+  conv at h => rhs; whnf
+  exact basePrime 15737 3672 _ h
+def e15739 : Template := by
+  have h := Eq.refl (stripe 15739)
+  conv at h => rhs; whnf
+  exact basePrime 15739 5771 _ h
+def e15749 : Template := by
+  have h := Eq.refl (stripe 15749)
+  conv at h => rhs; whnf
+  exact basePrime 15749 525 _ h
+def e15761 : Template := by
+  have h := Eq.refl (stripe 15761)
+  conv at h => rhs; whnf
+  exact basePrime 15761 9982 _ h
+def e15767 : Template := by
+  have h := Eq.refl (stripe 15767)
+  conv at h => rhs; whnf
+  exact basePrime 15767 3679 _ h
+def e15773 : Template := by
+  have h := Eq.refl (stripe 15773)
+  conv at h => rhs; whnf
+  exact basePrime 15773 6835 _ h
+def e15787 : Template := by
+  have h := Eq.refl (stripe 15787)
+  conv at h => rhs; whnf
+  exact basePrime 15787 8946 _ h
+def e15791 : Template := by
+  have h := Eq.refl (stripe 15791)
+  conv at h => rhs; whnf
+  exact basePrime 15791 10001 _ h
+def e15797 : Template := by
+  have h := Eq.refl (stripe 15797)
+  conv at h => rhs; whnf
+  exact basePrime 15797 3686 _ h
+def e15803 : Template := by
+  have h := Eq.refl (stripe 15803)
+  conv at h => rhs; whnf
+  exact basePrime 15803 6848 _ h
+def e15809 : Template := by
+  have h := Eq.refl (stripe 15809)
+  conv at h => rhs; whnf
+  exact basePrime 15809 527 _ h
+def e15817 : Template := by
+  have h := Eq.refl (stripe 15817)
+  conv at h => rhs; whnf
+  exact basePrime 15817 8963 _ h
+def e15823 : Template := by
+  have h := Eq.refl (stripe 15823)
+  conv at h => rhs; whnf
+  exact basePrime 15823 12131 _ h
+def e15859 : Template := by
+  have h := Eq.refl (stripe 15859)
+  conv at h => rhs; whnf
+  exact basePrime 15859 5815 _ h
+def e15877 : Template := by
+  have h := Eq.refl (stripe 15877)
+  conv at h => rhs; whnf
+  exact basePrime 15877 8997 _ h
+def e15881 : Template := by
+  have h := Eq.refl (stripe 15881)
+  conv at h => rhs; whnf
+  exact basePrime 15881 10058 _ h
+def e15887 : Template := by
+  have h := Eq.refl (stripe 15887)
+  conv at h => rhs; whnf
+  exact basePrime 15887 3707 _ h
+def e15889 : Template := by
+  have h := Eq.refl (stripe 15889)
+  conv at h => rhs; whnf
+  exact basePrime 15889 5826 _ h
+def e15901 : Template := by
+  have h := Eq.refl (stripe 15901)
+  conv at h => rhs; whnf
+  exact basePrime 15901 15371 _ h
+def e15907 : Template := by
+  have h := Eq.refl (stripe 15907)
+  conv at h => rhs; whnf
+  exact basePrime 15907 9014 _ h
+def e15913 : Template := by
+  have h := Eq.refl (stripe 15913)
+  conv at h => rhs; whnf
+  exact basePrime 15913 12200 _ h
+def e15919 : Template := by
+  have h := Eq.refl (stripe 15919)
+  conv at h => rhs; whnf
+  exact basePrime 15919 5837 _ h
+def e15923 : Template := by
+  have h := Eq.refl (stripe 15923)
+  conv at h => rhs; whnf
+  exact basePrime 15923 6900 _ h
+def e15937 : Template := by
+  have h := Eq.refl (stripe 15937)
+  conv at h => rhs; whnf
+  exact basePrime 15937 9031 _ h
+def e15959 : Template := by
+  have h := Eq.refl (stripe 15959)
+  conv at h => rhs; whnf
+  exact basePrime 15959 532 _ h
+def e15971 : Template := by
+  have h := Eq.refl (stripe 15971)
+  conv at h => rhs; whnf
+  exact basePrime 15971 10115 _ h
+def e15973 : Template := by
+  have h := Eq.refl (stripe 15973)
+  conv at h => rhs; whnf
+  exact basePrime 15973 12246 _ h
+def e15991 : Template := by
+  have h := Eq.refl (stripe 15991)
+  conv at h => rhs; whnf
+  exact basePrime 15991 15458 _ h
+def e16001 : Template := by
+  have h := Eq.refl (stripe 16001)
+  conv at h => rhs; whnf
+  exact basePrime 16001 10134 _ h
+def e16007 : Template := by
+  have h := Eq.refl (stripe 16007)
+  conv at h => rhs; whnf
+  exact basePrime 16007 3735 _ h
+def e16033 : Template := by
+  have h := Eq.refl (stripe 16033)
+  conv at h => rhs; whnf
+  exact basePrime 16033 12292 _ h
+def e16057 : Template := by
+  have h := Eq.refl (stripe 16057)
+  conv at h => rhs; whnf
+  exact basePrime 16057 9099 _ h
+def e16061 : Template := by
+  have h := Eq.refl (stripe 16061)
+  conv at h => rhs; whnf
+  exact basePrime 16061 10172 _ h
+def e16063 : Template := by
+  have h := Eq.refl (stripe 16063)
+  conv at h => rhs; whnf
+  exact basePrime 16063 12315 _ h
+def e16067 : Template := by
+  have h := Eq.refl (stripe 16067)
+  conv at h => rhs; whnf
+  exact basePrime 16067 3749 _ h
+def e16069 : Template := by
+  have h := Eq.refl (stripe 16069)
+  conv at h => rhs; whnf
+  exact basePrime 16069 5892 _ h
+def e16073 : Template := by
+  have h := Eq.refl (stripe 16073)
+  conv at h => rhs; whnf
+  exact basePrime 16073 6965 _ h
+def e16087 : Template := by
+  have h := Eq.refl (stripe 16087)
+  conv at h => rhs; whnf
+  exact basePrime 16087 9116 _ h
+def e16091 : Template := by
+  have h := Eq.refl (stripe 16091)
+  conv at h => rhs; whnf
+  exact basePrime 16091 10191 _ h
+def e16097 : Template := by
+  have h := Eq.refl (stripe 16097)
+  conv at h => rhs; whnf
+  exact basePrime 16097 3756 _ h
+def e16103 : Template := by
+  have h := Eq.refl (stripe 16103)
+  conv at h => rhs; whnf
+  exact basePrime 16103 6978 _ h
+def e16111 : Template := by
+  have h := Eq.refl (stripe 16111)
+  conv at h => rhs; whnf
+  exact basePrime 16111 15574 _ h
+def e16127 : Template := by
+  have h := Eq.refl (stripe 16127)
+  conv at h => rhs; whnf
+  exact basePrime 16127 3763 _ h
+def e16139 : Template := by
+  have h := Eq.refl (stripe 16139)
+  conv at h => rhs; whnf
+  exact basePrime 16139 538 _ h
+def e16141 : Template := by
+  have h := Eq.refl (stripe 16141)
+  conv at h => rhs; whnf
+  exact basePrime 16141 15603 _ h
+def e16183 : Template := by
+  have h := Eq.refl (stripe 16183)
+  conv at h => rhs; whnf
+  exact basePrime 16183 12407 _ h
+def e16187 : Template := by
+  have h := Eq.refl (stripe 16187)
+  conv at h => rhs; whnf
+  exact basePrime 16187 3777 _ h
+def e16189 : Template := by
+  have h := Eq.refl (stripe 16189)
+  conv at h => rhs; whnf
+  exact basePrime 16189 5936 _ h
+def e16193 : Template := by
+  have h := Eq.refl (stripe 16193)
+  conv at h => rhs; whnf
+  exact basePrime 16193 7017 _ h
+def e16217 : Template := by
+  have h := Eq.refl (stripe 16217)
+  conv at h => rhs; whnf
+  exact basePrime 16217 3784 _ h
+def e16223 : Template := by
+  have h := Eq.refl (stripe 16223)
+  conv at h => rhs; whnf
+  exact basePrime 16223 7030 _ h
+def e16229 : Template := by
+  have h := Eq.refl (stripe 16229)
+  conv at h => rhs; whnf
+  exact basePrime 16229 541 _ h
+def e16231 : Template := by
+  have h := Eq.refl (stripe 16231)
+  conv at h => rhs; whnf
+  exact basePrime 16231 15690 _ h
+def e16249 : Template := by
+  have h := Eq.refl (stripe 16249)
+  conv at h => rhs; whnf
+  exact basePrime 16249 5958 _ h
+def e16253 : Template := by
+  have h := Eq.refl (stripe 16253)
+  conv at h => rhs; whnf
+  exact basePrime 16253 7043 _ h
+def e16267 : Template := by
+  have h := Eq.refl (stripe 16267)
+  conv at h => rhs; whnf
+  exact basePrime 16267 9218 _ h
+def e16273 : Template := by
+  have h := Eq.refl (stripe 16273)
+  conv at h => rhs; whnf
+  exact basePrime 16273 12476 _ h
+def e16301 : Template := by
+  have h := Eq.refl (stripe 16301)
+  conv at h => rhs; whnf
+  exact basePrime 16301 10324 _ h
+def e16319 : Template := by
+  have h := Eq.refl (stripe 16319)
+  conv at h => rhs; whnf
+  exact basePrime 16319 544 _ h
+def e16333 : Template := by
+  have h := Eq.refl (stripe 16333)
+  conv at h => rhs; whnf
+  exact basePrime 16333 12522 _ h
+def e16339 : Template := by
+  have h := Eq.refl (stripe 16339)
+  conv at h => rhs; whnf
+  exact basePrime 16339 5991 _ h
+def e16349 : Template := by
+  have h := Eq.refl (stripe 16349)
+  conv at h => rhs; whnf
+  exact basePrime 16349 545 _ h
+def e16361 : Template := by
+  have h := Eq.refl (stripe 16361)
+  conv at h => rhs; whnf
+  exact basePrime 16361 10362 _ h
+def e16363 : Template := by
+  have h := Eq.refl (stripe 16363)
+  conv at h => rhs; whnf
+  exact basePrime 16363 12545 _ h
+def e16369 : Template := by
+  have h := Eq.refl (stripe 16369)
+  conv at h => rhs; whnf
+  exact basePrime 16369 6002 _ h
+def e16381 : Template := by
+  have h := Eq.refl (stripe 16381)
+  conv at h => rhs; whnf
+  exact basePrime 16381 15835 _ h
+def e16411 : Template := by
+  have h := Eq.refl (stripe 16411)
+  conv at h => rhs; whnf
+  exact basePrime 16411 15864 _ h
+def e16417 : Template := by
+  have h := Eq.refl (stripe 16417)
+  conv at h => rhs; whnf
+  exact basePrime 16417 9303 _ h
+def e16421 : Template := by
+  have h := Eq.refl (stripe 16421)
+  conv at h => rhs; whnf
+  exact basePrime 16421 10400 _ h
+def e16427 : Template := by
+  have h := Eq.refl (stripe 16427)
+  conv at h => rhs; whnf
+  exact basePrime 16427 3833 _ h
+def e16433 : Template := by
+  have h := Eq.refl (stripe 16433)
+  conv at h => rhs; whnf
+  exact basePrime 16433 7121 _ h
+def e16447 : Template := by
+  have h := Eq.refl (stripe 16447)
+  conv at h => rhs; whnf
+  exact basePrime 16447 9320 _ h
+def e16451 : Template := by
+  have h := Eq.refl (stripe 16451)
+  conv at h => rhs; whnf
+  exact basePrime 16451 10419 _ h
+def e16453 : Template := by
+  have h := Eq.refl (stripe 16453)
+  conv at h => rhs; whnf
+  exact basePrime 16453 12614 _ h
+def e16477 : Template := by
+  have h := Eq.refl (stripe 16477)
+  conv at h => rhs; whnf
+  exact basePrime 16477 9337 _ h
+def e16481 : Template := by
+  have h := Eq.refl (stripe 16481)
+  conv at h => rhs; whnf
+  exact basePrime 16481 10438 _ h
+def e16487 : Template := by
+  have h := Eq.refl (stripe 16487)
+  conv at h => rhs; whnf
+  exact basePrime 16487 3847 _ h
+def e16493 : Template := by
+  have h := Eq.refl (stripe 16493)
+  conv at h => rhs; whnf
+  exact basePrime 16493 7147 _ h
+def e16519 : Template := by
+  have h := Eq.refl (stripe 16519)
+  conv at h => rhs; whnf
+  exact basePrime 16519 6057 _ h
+def e16529 : Template := by
+  have h := Eq.refl (stripe 16529)
+  conv at h => rhs; whnf
+  exact basePrime 16529 551 _ h
+def e16547 : Template := by
+  have h := Eq.refl (stripe 16547)
+  conv at h => rhs; whnf
+  exact basePrime 16547 3861 _ h
+def e16553 : Template := by
+  have h := Eq.refl (stripe 16553)
+  conv at h => rhs; whnf
+  exact basePrime 16553 7173 _ h
+def e16561 : Template := by
+  have h := Eq.refl (stripe 16561)
+  conv at h => rhs; whnf
+  exact basePrime 16561 16009 _ h
+def e16567 : Template := by
+  have h := Eq.refl (stripe 16567)
+  conv at h => rhs; whnf
+  exact basePrime 16567 9388 _ h
+def e16573 : Template := by
+  have h := Eq.refl (stripe 16573)
+  conv at h => rhs; whnf
+  exact basePrime 16573 12706 _ h
+def e16603 : Template := by
+  have h := Eq.refl (stripe 16603)
+  conv at h => rhs; whnf
+  exact basePrime 16603 12729 _ h
+def e16607 : Template := by
+  have h := Eq.refl (stripe 16607)
+  conv at h => rhs; whnf
+  exact basePrime 16607 3875 _ h
+def e16619 : Template := by
+  have h := Eq.refl (stripe 16619)
+  conv at h => rhs; whnf
+  exact basePrime 16619 554 _ h
+def e16631 : Template := by
+  have h := Eq.refl (stripe 16631)
+  conv at h => rhs; whnf
+  exact basePrime 16631 10533 _ h
+
+set_option maxHeartbeats 20000000 in
+set_option maxRecDepth 65536 in
+def batch14 : Batch 15362 16632 :=
+  ⟨[e15373,e15377,e15383,e15391,e15401,e15413,e15427,e15439,e15443,e15451,e15461,e15467,e15473,e15493,e15497,e15511,e15527,e15541,e15551,e15559,e15569,e15581,e15583,e15601,e15607,e15619,e15629,e15641,e15643,e15647,e15649,e15661,e15667,e15671,e15679,e15683,e15727,e15731,e15733,e15737,e15739,e15749,e15761,e15767,e15773,e15787,e15791,e15797,e15803,e15809,e15817,e15823,e15859,e15877,e15881,e15887,e15889,e15901,e15907,e15913,e15919,e15923,e15937,e15959,e15971,e15973,e15991,e16001,e16007,e16033,e16057,e16061,e16063,e16067,e16069,e16073,e16087,e16091,e16097,e16103,e16111,e16127,e16139,e16141,e16183,e16187,e16189,e16193,e16217,e16223,e16229,e16231,e16249,e16253,e16267,e16273,e16301,e16319,e16333,e16339,e16349,e16361,e16363,e16369,e16381,e16411,e16417,e16421,e16427,e16433,e16447,e16451,e16453,e16477,e16481,e16487,e16493,e16519,e16529,e16547,e16553,e16561,e16567,e16573,e16603,e16607,e16619,e16631], by decide +kernel⟩
+
+def e16633 : Template := by
+  have h := Eq.refl (stripe 16633)
+  conv at h => rhs; whnf
+  exact basePrime 16633 12752 _ h
+def e16649 : Template := by
+  have h := Eq.refl (stripe 16649)
+  conv at h => rhs; whnf
+  exact basePrime 16649 555 _ h
+def e16651 : Template := by
+  have h := Eq.refl (stripe 16651)
+  conv at h => rhs; whnf
+  exact basePrime 16651 16096 _ h
+def e16657 : Template := by
+  have h := Eq.refl (stripe 16657)
+  conv at h => rhs; whnf
+  exact basePrime 16657 9439 _ h
+def e16661 : Template := by
+  have h := Eq.refl (stripe 16661)
+  conv at h => rhs; whnf
+  exact basePrime 16661 10552 _ h
+def e16673 : Template := by
+  have h := Eq.refl (stripe 16673)
+  conv at h => rhs; whnf
+  exact basePrime 16673 7225 _ h
+def e16691 : Template := by
+  have h := Eq.refl (stripe 16691)
+  conv at h => rhs; whnf
+  exact basePrime 16691 10571 _ h
+def e16693 : Template := by
+  have h := Eq.refl (stripe 16693)
+  conv at h => rhs; whnf
+  exact basePrime 16693 12798 _ h
+def e16699 : Template := by
+  have h := Eq.refl (stripe 16699)
+  conv at h => rhs; whnf
+  exact basePrime 16699 6123 _ h
+def e16703 : Template := by
+  have h := Eq.refl (stripe 16703)
+  conv at h => rhs; whnf
+  exact basePrime 16703 7238 _ h
+def e16729 : Template := by
+  have h := Eq.refl (stripe 16729)
+  conv at h => rhs; whnf
+  exact basePrime 16729 6134 _ h
+def e16741 : Template := by
+  have h := Eq.refl (stripe 16741)
+  conv at h => rhs; whnf
+  exact basePrime 16741 16183 _ h
+def e16747 : Template := by
+  have h := Eq.refl (stripe 16747)
+  conv at h => rhs; whnf
+  exact basePrime 16747 9490 _ h
+def e16759 : Template := by
+  have h := Eq.refl (stripe 16759)
+  conv at h => rhs; whnf
+  exact basePrime 16759 6145 _ h
+def e16763 : Template := by
+  have h := Eq.refl (stripe 16763)
+  conv at h => rhs; whnf
+  exact basePrime 16763 7264 _ h
+def e16787 : Template := by
+  have h := Eq.refl (stripe 16787)
+  conv at h => rhs; whnf
+  exact basePrime 16787 3917 _ h
+def e16811 : Template := by
+  have h := Eq.refl (stripe 16811)
+  conv at h => rhs; whnf
+  exact basePrime 16811 10647 _ h
+def e16823 : Template := by
+  have h := Eq.refl (stripe 16823)
+  conv at h => rhs; whnf
+  exact basePrime 16823 7290 _ h
+def e16829 : Template := by
+  have h := Eq.refl (stripe 16829)
+  conv at h => rhs; whnf
+  exact basePrime 16829 561 _ h
+def e16831 : Template := by
+  have h := Eq.refl (stripe 16831)
+  conv at h => rhs; whnf
+  exact basePrime 16831 16270 _ h
+def e16843 : Template := by
+  have h := Eq.refl (stripe 16843)
+  conv at h => rhs; whnf
+  exact basePrime 16843 12913 _ h
+def e16871 : Template := by
+  have h := Eq.refl (stripe 16871)
+  conv at h => rhs; whnf
+  exact basePrime 16871 10685 _ h
+def e16879 : Template := by
+  have h := Eq.refl (stripe 16879)
+  conv at h => rhs; whnf
+  exact basePrime 16879 6189 _ h
+def e16883 : Template := by
+  have h := Eq.refl (stripe 16883)
+  conv at h => rhs; whnf
+  exact basePrime 16883 7316 _ h
+def e16889 : Template := by
+  have h := Eq.refl (stripe 16889)
+  conv at h => rhs; whnf
+  exact basePrime 16889 563 _ h
+def e16901 : Template := by
+  have h := Eq.refl (stripe 16901)
+  conv at h => rhs; whnf
+  exact basePrime 16901 10704 _ h
+def e16903 : Template := by
+  have h := Eq.refl (stripe 16903)
+  conv at h => rhs; whnf
+  exact basePrime 16903 12959 _ h
+def e16921 : Template := by
+  have h := Eq.refl (stripe 16921)
+  conv at h => rhs; whnf
+  exact basePrime 16921 16357 _ h
+def e16927 : Template := by
+  have h := Eq.refl (stripe 16927)
+  conv at h => rhs; whnf
+  exact basePrime 16927 9592 _ h
+def e16931 : Template := by
+  have h := Eq.refl (stripe 16931)
+  conv at h => rhs; whnf
+  exact basePrime 16931 10723 _ h
+def e16937 : Template := by
+  have h := Eq.refl (stripe 16937)
+  conv at h => rhs; whnf
+  exact basePrime 16937 3952 _ h
+def e16943 : Template := by
+  have h := Eq.refl (stripe 16943)
+  conv at h => rhs; whnf
+  exact basePrime 16943 7342 _ h
+def e16963 : Template := by
+  have h := Eq.refl (stripe 16963)
+  conv at h => rhs; whnf
+  exact basePrime 16963 13005 _ h
+def e16979 : Template := by
+  have h := Eq.refl (stripe 16979)
+  conv at h => rhs; whnf
+  exact basePrime 16979 566 _ h
+def e16981 : Template := by
+  have h := Eq.refl (stripe 16981)
+  conv at h => rhs; whnf
+  exact basePrime 16981 16415 _ h
+def e16987 : Template := by
+  have h := Eq.refl (stripe 16987)
+  conv at h => rhs; whnf
+  exact basePrime 16987 9626 _ h
+def e16993 : Template := by
+  have h := Eq.refl (stripe 16993)
+  conv at h => rhs; whnf
+  exact basePrime 16993 13028 _ h
+def e17011 : Template := by
+  have h := Eq.refl (stripe 17011)
+  conv at h => rhs; whnf
+  exact basePrime 17011 16444 _ h
+def e17021 : Template := by
+  have h := Eq.refl (stripe 17021)
+  conv at h => rhs; whnf
+  exact basePrime 17021 10780 _ h
+def e17027 : Template := by
+  have h := Eq.refl (stripe 17027)
+  conv at h => rhs; whnf
+  exact basePrime 17027 3973 _ h
+def e17029 : Template := by
+  have h := Eq.refl (stripe 17029)
+  conv at h => rhs; whnf
+  exact basePrime 17029 6244 _ h
+def e17033 : Template := by
+  have h := Eq.refl (stripe 17033)
+  conv at h => rhs; whnf
+  exact basePrime 17033 7381 _ h
+def e17041 : Template := by
+  have h := Eq.refl (stripe 17041)
+  conv at h => rhs; whnf
+  exact basePrime 17041 16473 _ h
+def e17047 : Template := by
+  have h := Eq.refl (stripe 17047)
+  conv at h => rhs; whnf
+  exact basePrime 17047 9660 _ h
+def e17053 : Template := by
+  have h := Eq.refl (stripe 17053)
+  conv at h => rhs; whnf
+  exact basePrime 17053 13074 _ h
+def e17077 : Template := by
+  have h := Eq.refl (stripe 17077)
+  conv at h => rhs; whnf
+  exact basePrime 17077 9677 _ h
+def e17093 : Template := by
+  have h := Eq.refl (stripe 17093)
+  conv at h => rhs; whnf
+  exact basePrime 17093 7407 _ h
+def e17099 : Template := by
+  have h := Eq.refl (stripe 17099)
+  conv at h => rhs; whnf
+  exact basePrime 17099 570 _ h
+def e17107 : Template := by
+  have h := Eq.refl (stripe 17107)
+  conv at h => rhs; whnf
+  exact basePrime 17107 9694 _ h
+def e17117 : Template := by
+  have h := Eq.refl (stripe 17117)
+  conv at h => rhs; whnf
+  exact basePrime 17117 3994 _ h
+def e17123 : Template := by
+  have h := Eq.refl (stripe 17123)
+  conv at h => rhs; whnf
+  exact basePrime 17123 7420 _ h
+def e17137 : Template := by
+  have h := Eq.refl (stripe 17137)
+  conv at h => rhs; whnf
+  exact basePrime 17137 9711 _ h
+def e17159 : Template := by
+  have h := Eq.refl (stripe 17159)
+  conv at h => rhs; whnf
+  exact basePrime 17159 572 _ h
+def e17167 : Template := by
+  have h := Eq.refl (stripe 17167)
+  conv at h => rhs; whnf
+  exact basePrime 17167 9728 _ h
+def e17183 : Template := by
+  have h := Eq.refl (stripe 17183)
+  conv at h => rhs; whnf
+  exact basePrime 17183 7446 _ h
+def e17189 : Template := by
+  have h := Eq.refl (stripe 17189)
+  conv at h => rhs; whnf
+  exact basePrime 17189 573 _ h
+def e17191 : Template := by
+  have h := Eq.refl (stripe 17191)
+  conv at h => rhs; whnf
+  exact basePrime 17191 16618 _ h
+def e17203 : Template := by
+  have h := Eq.refl (stripe 17203)
+  conv at h => rhs; whnf
+  exact basePrime 17203 13189 _ h
+def e17207 : Template := by
+  have h := Eq.refl (stripe 17207)
+  conv at h => rhs; whnf
+  exact basePrime 17207 4015 _ h
+def e17209 : Template := by
+  have h := Eq.refl (stripe 17209)
+  conv at h => rhs; whnf
+  exact basePrime 17209 6310 _ h
+def e17231 : Template := by
+  have h := Eq.refl (stripe 17231)
+  conv at h => rhs; whnf
+  exact basePrime 17231 10913 _ h
+def e17239 : Template := by
+  have h := Eq.refl (stripe 17239)
+  conv at h => rhs; whnf
+  exact basePrime 17239 6321 _ h
+def e17257 : Template := by
+  have h := Eq.refl (stripe 17257)
+  conv at h => rhs; whnf
+  exact basePrime 17257 9779 _ h
+def e17291 : Template := by
+  have h := Eq.refl (stripe 17291)
+  conv at h => rhs; whnf
+  exact basePrime 17291 10951 _ h
+def e17293 : Template := by
+  have h := Eq.refl (stripe 17293)
+  conv at h => rhs; whnf
+  exact basePrime 17293 13258 _ h
+def e17299 : Template := by
+  have h := Eq.refl (stripe 17299)
+  conv at h => rhs; whnf
+  exact basePrime 17299 6343 _ h
+def e17317 : Template := by
+  have h := Eq.refl (stripe 17317)
+  conv at h => rhs; whnf
+  exact basePrime 17317 9813 _ h
+def e17321 : Template := by
+  have h := Eq.refl (stripe 17321)
+  conv at h => rhs; whnf
+  exact basePrime 17321 10970 _ h
+def e17327 : Template := by
+  have h := Eq.refl (stripe 17327)
+  conv at h => rhs; whnf
+  exact basePrime 17327 4043 _ h
+def e17333 : Template := by
+  have h := Eq.refl (stripe 17333)
+  conv at h => rhs; whnf
+  exact basePrime 17333 7511 _ h
+def e17341 : Template := by
+  have h := Eq.refl (stripe 17341)
+  conv at h => rhs; whnf
+  exact basePrime 17341 16763 _ h
+def e17351 : Template := by
+  have h := Eq.refl (stripe 17351)
+  conv at h => rhs; whnf
+  exact basePrime 17351 10989 _ h
+def e17359 : Template := by
+  have h := Eq.refl (stripe 17359)
+  conv at h => rhs; whnf
+  exact basePrime 17359 6365 _ h
+def e17377 : Template := by
+  have h := Eq.refl (stripe 17377)
+  conv at h => rhs; whnf
+  exact basePrime 17377 9847 _ h
+def e17383 : Template := by
+  have h := Eq.refl (stripe 17383)
+  conv at h => rhs; whnf
+  exact basePrime 17383 13327 _ h
+def e17387 : Template := by
+  have h := Eq.refl (stripe 17387)
+  conv at h => rhs; whnf
+  exact basePrime 17387 4057 _ h
+def e17389 : Template := by
+  have h := Eq.refl (stripe 17389)
+  conv at h => rhs; whnf
+  exact basePrime 17389 6376 _ h
+def e17393 : Template := by
+  have h := Eq.refl (stripe 17393)
+  conv at h => rhs; whnf
+  exact basePrime 17393 7537 _ h
+def e17401 : Template := by
+  have h := Eq.refl (stripe 17401)
+  conv at h => rhs; whnf
+  exact basePrime 17401 16821 _ h
+def e17417 : Template := by
+  have h := Eq.refl (stripe 17417)
+  conv at h => rhs; whnf
+  exact basePrime 17417 4064 _ h
+def e17419 : Template := by
+  have h := Eq.refl (stripe 17419)
+  conv at h => rhs; whnf
+  exact basePrime 17419 6387 _ h
+def e17431 : Template := by
+  have h := Eq.refl (stripe 17431)
+  conv at h => rhs; whnf
+  exact basePrime 17431 16850 _ h
+def e17443 : Template := by
+  have h := Eq.refl (stripe 17443)
+  conv at h => rhs; whnf
+  exact basePrime 17443 13373 _ h
+def e17449 : Template := by
+  have h := Eq.refl (stripe 17449)
+  conv at h => rhs; whnf
+  exact basePrime 17449 6398 _ h
+def e17467 : Template := by
+  have h := Eq.refl (stripe 17467)
+  conv at h => rhs; whnf
+  exact basePrime 17467 9898 _ h
+def e17471 : Template := by
+  have h := Eq.refl (stripe 17471)
+  conv at h => rhs; whnf
+  exact basePrime 17471 11065 _ h
+def e17477 : Template := by
+  have h := Eq.refl (stripe 17477)
+  conv at h => rhs; whnf
+  exact basePrime 17477 4078 _ h
+def e17483 : Template := by
+  have h := Eq.refl (stripe 17483)
+  conv at h => rhs; whnf
+  exact basePrime 17483 7576 _ h
+def e17489 : Template := by
+  have h := Eq.refl (stripe 17489)
+  conv at h => rhs; whnf
+  exact basePrime 17489 583 _ h
+def e17491 : Template := by
+  have h := Eq.refl (stripe 17491)
+  conv at h => rhs; whnf
+  exact basePrime 17491 16908 _ h
+def e17497 : Template := by
+  have h := Eq.refl (stripe 17497)
+  conv at h => rhs; whnf
+  exact basePrime 17497 9915 _ h
+def e17509 : Template := by
+  have h := Eq.refl (stripe 17509)
+  conv at h => rhs; whnf
+  exact basePrime 17509 6420 _ h
+def e17519 : Template := by
+  have h := Eq.refl (stripe 17519)
+  conv at h => rhs; whnf
+  exact basePrime 17519 584 _ h
+def e17539 : Template := by
+  have h := Eq.refl (stripe 17539)
+  conv at h => rhs; whnf
+  exact basePrime 17539 6431 _ h
+def e17551 : Template := by
+  have h := Eq.refl (stripe 17551)
+  conv at h => rhs; whnf
+  exact basePrime 17551 16966 _ h
+def e17569 : Template := by
+  have h := Eq.refl (stripe 17569)
+  conv at h => rhs; whnf
+  exact basePrime 17569 6442 _ h
+def e17573 : Template := by
+  have h := Eq.refl (stripe 17573)
+  conv at h => rhs; whnf
+  exact basePrime 17573 7615 _ h
+def e17579 : Template := by
+  have h := Eq.refl (stripe 17579)
+  conv at h => rhs; whnf
+  exact basePrime 17579 586 _ h
+def e17581 : Template := by
+  have h := Eq.refl (stripe 17581)
+  conv at h => rhs; whnf
+  exact basePrime 17581 16995 _ h
+def e17597 : Template := by
+  have h := Eq.refl (stripe 17597)
+  conv at h => rhs; whnf
+  exact basePrime 17597 4106 _ h
+def e17599 : Template := by
+  have h := Eq.refl (stripe 17599)
+  conv at h => rhs; whnf
+  exact basePrime 17599 6453 _ h
+def e17609 : Template := by
+  have h := Eq.refl (stripe 17609)
+  conv at h => rhs; whnf
+  exact basePrime 17609 587 _ h
+def e17623 : Template := by
+  have h := Eq.refl (stripe 17623)
+  conv at h => rhs; whnf
+  exact basePrime 17623 13511 _ h
+def e17627 : Template := by
+  have h := Eq.refl (stripe 17627)
+  conv at h => rhs; whnf
+  exact basePrime 17627 4113 _ h
+def e17657 : Template := by
+  have h := Eq.refl (stripe 17657)
+  conv at h => rhs; whnf
+  exact basePrime 17657 4120 _ h
+def e17659 : Template := by
+  have h := Eq.refl (stripe 17659)
+  conv at h => rhs; whnf
+  exact basePrime 17659 6475 _ h
+def e17669 : Template := by
+  have h := Eq.refl (stripe 17669)
+  conv at h => rhs; whnf
+  exact basePrime 17669 589 _ h
+def e17681 : Template := by
+  have h := Eq.refl (stripe 17681)
+  conv at h => rhs; whnf
+  exact basePrime 17681 11198 _ h
+def e17683 : Template := by
+  have h := Eq.refl (stripe 17683)
+  conv at h => rhs; whnf
+  exact basePrime 17683 13557 _ h
+def e17707 : Template := by
+  have h := Eq.refl (stripe 17707)
+  conv at h => rhs; whnf
+  exact basePrime 17707 10034 _ h
+def e17713 : Template := by
+  have h := Eq.refl (stripe 17713)
+  conv at h => rhs; whnf
+  exact basePrime 17713 13580 _ h
+def e17729 : Template := by
+  have h := Eq.refl (stripe 17729)
+  conv at h => rhs; whnf
+  exact basePrime 17729 591 _ h
+def e17737 : Template := by
+  have h := Eq.refl (stripe 17737)
+  conv at h => rhs; whnf
+  exact basePrime 17737 10051 _ h
+def e17747 : Template := by
+  have h := Eq.refl (stripe 17747)
+  conv at h => rhs; whnf
+  exact basePrime 17747 4141 _ h
+def e17749 : Template := by
+  have h := Eq.refl (stripe 17749)
+  conv at h => rhs; whnf
+  exact basePrime 17749 6508 _ h
+def e17761 : Template := by
+  have h := Eq.refl (stripe 17761)
+  conv at h => rhs; whnf
+  exact basePrime 17761 17169 _ h
+def e17783 : Template := by
+  have h := Eq.refl (stripe 17783)
+  conv at h => rhs; whnf
+  exact basePrime 17783 7706 _ h
+def e17789 : Template := by
+  have h := Eq.refl (stripe 17789)
+  conv at h => rhs; whnf
+  exact basePrime 17789 593 _ h
+def e17791 : Template := by
+  have h := Eq.refl (stripe 17791)
+  conv at h => rhs; whnf
+  exact basePrime 17791 17198 _ h
+def e17807 : Template := by
+  have h := Eq.refl (stripe 17807)
+  conv at h => rhs; whnf
+  exact basePrime 17807 4155 _ h
+def e17827 : Template := by
+  have h := Eq.refl (stripe 17827)
+  conv at h => rhs; whnf
+  exact basePrime 17827 10102 _ h
+def e17837 : Template := by
+  have h := Eq.refl (stripe 17837)
+  conv at h => rhs; whnf
+  exact basePrime 17837 4162 _ h
+def e17839 : Template := by
+  have h := Eq.refl (stripe 17839)
+  conv at h => rhs; whnf
+  exact basePrime 17839 6541 _ h
+def e17851 : Template := by
+  have h := Eq.refl (stripe 17851)
+  conv at h => rhs; whnf
+  exact basePrime 17851 17256 _ h
+def e17863 : Template := by
+  have h := Eq.refl (stripe 17863)
+  conv at h => rhs; whnf
+  exact basePrime 17863 13695 _ h
+def e17881 : Template := by
+  have h := Eq.refl (stripe 17881)
+  conv at h => rhs; whnf
+  exact basePrime 17881 17285 _ h
+def e17891 : Template := by
+  have h := Eq.refl (stripe 17891)
+  conv at h => rhs; whnf
+  exact basePrime 17891 11331 _ h
+def e17903 : Template := by
+  have h := Eq.refl (stripe 17903)
+  conv at h => rhs; whnf
+  exact basePrime 17903 7758 _ h
+
+set_option maxHeartbeats 20000000 in
+set_option maxRecDepth 65536 in
+def batch15 : Batch 16632 17904 :=
+  ⟨[e16633,e16649,e16651,e16657,e16661,e16673,e16691,e16693,e16699,e16703,e16729,e16741,e16747,e16759,e16763,e16787,e16811,e16823,e16829,e16831,e16843,e16871,e16879,e16883,e16889,e16901,e16903,e16921,e16927,e16931,e16937,e16943,e16963,e16979,e16981,e16987,e16993,e17011,e17021,e17027,e17029,e17033,e17041,e17047,e17053,e17077,e17093,e17099,e17107,e17117,e17123,e17137,e17159,e17167,e17183,e17189,e17191,e17203,e17207,e17209,e17231,e17239,e17257,e17291,e17293,e17299,e17317,e17321,e17327,e17333,e17341,e17351,e17359,e17377,e17383,e17387,e17389,e17393,e17401,e17417,e17419,e17431,e17443,e17449,e17467,e17471,e17477,e17483,e17489,e17491,e17497,e17509,e17519,e17539,e17551,e17569,e17573,e17579,e17581,e17597,e17599,e17609,e17623,e17627,e17657,e17659,e17669,e17681,e17683,e17707,e17713,e17729,e17737,e17747,e17749,e17761,e17783,e17789,e17791,e17807,e17827,e17837,e17839,e17851,e17863,e17881,e17891,e17903], by decide +kernel⟩
+
+def e17909 : Template := by
+  have h := Eq.refl (stripe 17909)
+  conv at h => rhs; whnf
+  exact basePrime 17909 597 _ h
+def e17911 : Template := by
+  have h := Eq.refl (stripe 17911)
+  conv at h => rhs; whnf
+  exact basePrime 17911 17314 _ h
+def e17921 : Template := by
+  have h := Eq.refl (stripe 17921)
+  conv at h => rhs; whnf
+  exact basePrime 17921 11350 _ h
+def e17923 : Template := by
+  have h := Eq.refl (stripe 17923)
+  conv at h => rhs; whnf
+  exact basePrime 17923 13741 _ h
+def e17929 : Template := by
+  have h := Eq.refl (stripe 17929)
+  conv at h => rhs; whnf
+  exact basePrime 17929 6574 _ h
+def e17939 : Template := by
+  have h := Eq.refl (stripe 17939)
+  conv at h => rhs; whnf
+  exact basePrime 17939 598 _ h
+def e17957 : Template := by
+  have h := Eq.refl (stripe 17957)
+  conv at h => rhs; whnf
+  exact basePrime 17957 4190 _ h
+def e17959 : Template := by
+  have h := Eq.refl (stripe 17959)
+  conv at h => rhs; whnf
+  exact basePrime 17959 6585 _ h
+def e17971 : Template := by
+  have h := Eq.refl (stripe 17971)
+  conv at h => rhs; whnf
+  exact basePrime 17971 17372 _ h
+def e17977 : Template := by
+  have h := Eq.refl (stripe 17977)
+  conv at h => rhs; whnf
+  exact basePrime 17977 10187 _ h
+def e17981 : Template := by
+  have h := Eq.refl (stripe 17981)
+  conv at h => rhs; whnf
+  exact basePrime 17981 11388 _ h
+def e17987 : Template := by
+  have h := Eq.refl (stripe 17987)
+  conv at h => rhs; whnf
+  exact basePrime 17987 4197 _ h
+def e17989 : Template := by
+  have h := Eq.refl (stripe 17989)
+  conv at h => rhs; whnf
+  exact basePrime 17989 6596 _ h
+def e18013 : Template := by
+  have h := Eq.refl (stripe 18013)
+  conv at h => rhs; whnf
+  exact basePrime 18013 13810 _ h
+def e18041 : Template := by
+  have h := Eq.refl (stripe 18041)
+  conv at h => rhs; whnf
+  exact basePrime 18041 11426 _ h
+def e18043 : Template := by
+  have h := Eq.refl (stripe 18043)
+  conv at h => rhs; whnf
+  exact basePrime 18043 13833 _ h
+def e18047 : Template := by
+  have h := Eq.refl (stripe 18047)
+  conv at h => rhs; whnf
+  exact basePrime 18047 4211 _ h
+def e18049 : Template := by
+  have h := Eq.refl (stripe 18049)
+  conv at h => rhs; whnf
+  exact basePrime 18049 6618 _ h
+def e18059 : Template := by
+  have h := Eq.refl (stripe 18059)
+  conv at h => rhs; whnf
+  exact basePrime 18059 602 _ h
+def e18061 : Template := by
+  have h := Eq.refl (stripe 18061)
+  conv at h => rhs; whnf
+  exact basePrime 18061 17459 _ h
+def e18077 : Template := by
+  have h := Eq.refl (stripe 18077)
+  conv at h => rhs; whnf
+  exact basePrime 18077 4218 _ h
+def e18089 : Template := by
+  have h := Eq.refl (stripe 18089)
+  conv at h => rhs; whnf
+  exact basePrime 18089 603 _ h
+def e18097 : Template := by
+  have h := Eq.refl (stripe 18097)
+  conv at h => rhs; whnf
+  exact basePrime 18097 10255 _ h
+def e18119 : Template := by
+  have h := Eq.refl (stripe 18119)
+  conv at h => rhs; whnf
+  exact basePrime 18119 604 _ h
+def e18121 : Template := by
+  have h := Eq.refl (stripe 18121)
+  conv at h => rhs; whnf
+  exact basePrime 18121 17517 _ h
+def e18127 : Template := by
+  have h := Eq.refl (stripe 18127)
+  conv at h => rhs; whnf
+  exact basePrime 18127 10272 _ h
+def e18131 : Template := by
+  have h := Eq.refl (stripe 18131)
+  conv at h => rhs; whnf
+  exact basePrime 18131 11483 _ h
+def e18133 : Template := by
+  have h := Eq.refl (stripe 18133)
+  conv at h => rhs; whnf
+  exact basePrime 18133 13902 _ h
+def e18143 : Template := by
+  have h := Eq.refl (stripe 18143)
+  conv at h => rhs; whnf
+  exact basePrime 18143 7862 _ h
+def e18149 : Template := by
+  have h := Eq.refl (stripe 18149)
+  conv at h => rhs; whnf
+  exact basePrime 18149 605 _ h
+def e18169 : Template := by
+  have h := Eq.refl (stripe 18169)
+  conv at h => rhs; whnf
+  exact basePrime 18169 6662 _ h
+def e18181 : Template := by
+  have h := Eq.refl (stripe 18181)
+  conv at h => rhs; whnf
+  exact basePrime 18181 17575 _ h
+def e18191 : Template := by
+  have h := Eq.refl (stripe 18191)
+  conv at h => rhs; whnf
+  exact basePrime 18191 11521 _ h
+def e18199 : Template := by
+  have h := Eq.refl (stripe 18199)
+  conv at h => rhs; whnf
+  exact basePrime 18199 6673 _ h
+def e18211 : Template := by
+  have h := Eq.refl (stripe 18211)
+  conv at h => rhs; whnf
+  exact basePrime 18211 17604 _ h
+def e18217 : Template := by
+  have h := Eq.refl (stripe 18217)
+  conv at h => rhs; whnf
+  exact basePrime 18217 10323 _ h
+def e18223 : Template := by
+  have h := Eq.refl (stripe 18223)
+  conv at h => rhs; whnf
+  exact basePrime 18223 13971 _ h
+def e18229 : Template := by
+  have h := Eq.refl (stripe 18229)
+  conv at h => rhs; whnf
+  exact basePrime 18229 6684 _ h
+def e18233 : Template := by
+  have h := Eq.refl (stripe 18233)
+  conv at h => rhs; whnf
+  exact basePrime 18233 7901 _ h
+def e18251 : Template := by
+  have h := Eq.refl (stripe 18251)
+  conv at h => rhs; whnf
+  exact basePrime 18251 11559 _ h
+def e18253 : Template := by
+  have h := Eq.refl (stripe 18253)
+  conv at h => rhs; whnf
+  exact basePrime 18253 13994 _ h
+def e18257 : Template := by
+  have h := Eq.refl (stripe 18257)
+  conv at h => rhs; whnf
+  exact basePrime 18257 4260 _ h
+def e18269 : Template := by
+  have h := Eq.refl (stripe 18269)
+  conv at h => rhs; whnf
+  exact basePrime 18269 609 _ h
+def e18287 : Template := by
+  have h := Eq.refl (stripe 18287)
+  conv at h => rhs; whnf
+  exact basePrime 18287 4267 _ h
+def e18289 : Template := by
+  have h := Eq.refl (stripe 18289)
+  conv at h => rhs; whnf
+  exact basePrime 18289 6706 _ h
+def e18301 : Template := by
+  have h := Eq.refl (stripe 18301)
+  conv at h => rhs; whnf
+  exact basePrime 18301 17691 _ h
+def e18307 : Template := by
+  have h := Eq.refl (stripe 18307)
+  conv at h => rhs; whnf
+  exact basePrime 18307 10374 _ h
+def e18311 : Template := by
+  have h := Eq.refl (stripe 18311)
+  conv at h => rhs; whnf
+  exact basePrime 18311 11597 _ h
+def e18313 : Template := by
+  have h := Eq.refl (stripe 18313)
+  conv at h => rhs; whnf
+  exact basePrime 18313 14040 _ h
+def e18329 : Template := by
+  have h := Eq.refl (stripe 18329)
+  conv at h => rhs; whnf
+  exact basePrime 18329 611 _ h
+def e18341 : Template := by
+  have h := Eq.refl (stripe 18341)
+  conv at h => rhs; whnf
+  exact basePrime 18341 11616 _ h
+def e18353 : Template := by
+  have h := Eq.refl (stripe 18353)
+  conv at h => rhs; whnf
+  exact basePrime 18353 7953 _ h
+def e18367 : Template := by
+  have h := Eq.refl (stripe 18367)
+  conv at h => rhs; whnf
+  exact basePrime 18367 10408 _ h
+def e18371 : Template := by
+  have h := Eq.refl (stripe 18371)
+  conv at h => rhs; whnf
+  exact basePrime 18371 11635 _ h
+def e18379 : Template := by
+  have h := Eq.refl (stripe 18379)
+  conv at h => rhs; whnf
+  exact basePrime 18379 6739 _ h
+def e18397 : Template := by
+  have h := Eq.refl (stripe 18397)
+  conv at h => rhs; whnf
+  exact basePrime 18397 10425 _ h
+def e18401 : Template := by
+  have h := Eq.refl (stripe 18401)
+  conv at h => rhs; whnf
+  exact basePrime 18401 11654 _ h
+def e18413 : Template := by
+  have h := Eq.refl (stripe 18413)
+  conv at h => rhs; whnf
+  exact basePrime 18413 7979 _ h
+def e18427 : Template := by
+  have h := Eq.refl (stripe 18427)
+  conv at h => rhs; whnf
+  exact basePrime 18427 10442 _ h
+def e18433 : Template := by
+  have h := Eq.refl (stripe 18433)
+  conv at h => rhs; whnf
+  exact basePrime 18433 14132 _ h
+def e18439 : Template := by
+  have h := Eq.refl (stripe 18439)
+  conv at h => rhs; whnf
+  exact basePrime 18439 6761 _ h
+def e18443 : Template := by
+  have h := Eq.refl (stripe 18443)
+  conv at h => rhs; whnf
+  exact basePrime 18443 7992 _ h
+def e18451 : Template := by
+  have h := Eq.refl (stripe 18451)
+  conv at h => rhs; whnf
+  exact basePrime 18451 17836 _ h
+def e18457 : Template := by
+  have h := Eq.refl (stripe 18457)
+  conv at h => rhs; whnf
+  exact basePrime 18457 10459 _ h
+def e18461 : Template := by
+  have h := Eq.refl (stripe 18461)
+  conv at h => rhs; whnf
+  exact basePrime 18461 11692 _ h
+def e18481 : Template := by
+  have h := Eq.refl (stripe 18481)
+  conv at h => rhs; whnf
+  exact basePrime 18481 17865 _ h
+def e18493 : Template := by
+  have h := Eq.refl (stripe 18493)
+  conv at h => rhs; whnf
+  exact basePrime 18493 14178 _ h
+def e18503 : Template := by
+  have h := Eq.refl (stripe 18503)
+  conv at h => rhs; whnf
+  exact basePrime 18503 8018 _ h
+def e18517 : Template := by
+  have h := Eq.refl (stripe 18517)
+  conv at h => rhs; whnf
+  exact basePrime 18517 10493 _ h
+def e18521 : Template := by
+  have h := Eq.refl (stripe 18521)
+  conv at h => rhs; whnf
+  exact basePrime 18521 11730 _ h
+def e18523 : Template := by
+  have h := Eq.refl (stripe 18523)
+  conv at h => rhs; whnf
+  exact basePrime 18523 14201 _ h
+def e18539 : Template := by
+  have h := Eq.refl (stripe 18539)
+  conv at h => rhs; whnf
+  exact basePrime 18539 618 _ h
+def e18541 : Template := by
+  have h := Eq.refl (stripe 18541)
+  conv at h => rhs; whnf
+  exact basePrime 18541 17923 _ h
+def e18553 : Template := by
+  have h := Eq.refl (stripe 18553)
+  conv at h => rhs; whnf
+  exact basePrime 18553 14224 _ h
+def e18583 : Template := by
+  have h := Eq.refl (stripe 18583)
+  conv at h => rhs; whnf
+  exact basePrime 18583 14247 _ h
+def e18587 : Template := by
+  have h := Eq.refl (stripe 18587)
+  conv at h => rhs; whnf
+  exact basePrime 18587 4337 _ h
+def e18593 : Template := by
+  have h := Eq.refl (stripe 18593)
+  conv at h => rhs; whnf
+  exact basePrime 18593 8057 _ h
+def e18617 : Template := by
+  have h := Eq.refl (stripe 18617)
+  conv at h => rhs; whnf
+  exact basePrime 18617 4344 _ h
+def e18637 : Template := by
+  have h := Eq.refl (stripe 18637)
+  conv at h => rhs; whnf
+  exact basePrime 18637 10561 _ h
+def e18661 : Template := by
+  have h := Eq.refl (stripe 18661)
+  conv at h => rhs; whnf
+  exact basePrime 18661 18039 _ h
+def e18671 : Template := by
+  have h := Eq.refl (stripe 18671)
+  conv at h => rhs; whnf
+  exact basePrime 18671 11825 _ h
+def e18679 : Template := by
+  have h := Eq.refl (stripe 18679)
+  conv at h => rhs; whnf
+  exact basePrime 18679 6849 _ h
+def e18691 : Template := by
+  have h := Eq.refl (stripe 18691)
+  conv at h => rhs; whnf
+  exact basePrime 18691 18068 _ h
+def e18701 : Template := by
+  have h := Eq.refl (stripe 18701)
+  conv at h => rhs; whnf
+  exact basePrime 18701 11844 _ h
+def e18713 : Template := by
+  have h := Eq.refl (stripe 18713)
+  conv at h => rhs; whnf
+  exact basePrime 18713 8109 _ h
+def e18719 : Template := by
+  have h := Eq.refl (stripe 18719)
+  conv at h => rhs; whnf
+  exact basePrime 18719 624 _ h
+def e18731 : Template := by
+  have h := Eq.refl (stripe 18731)
+  conv at h => rhs; whnf
+  exact basePrime 18731 11863 _ h
+def e18743 : Template := by
+  have h := Eq.refl (stripe 18743)
+  conv at h => rhs; whnf
+  exact basePrime 18743 8122 _ h
+def e18749 : Template := by
+  have h := Eq.refl (stripe 18749)
+  conv at h => rhs; whnf
+  exact basePrime 18749 625 _ h
+def e18757 : Template := by
+  have h := Eq.refl (stripe 18757)
+  conv at h => rhs; whnf
+  exact basePrime 18757 10629 _ h
+def e18773 : Template := by
+  have h := Eq.refl (stripe 18773)
+  conv at h => rhs; whnf
+  exact basePrime 18773 8135 _ h
+def e18787 : Template := by
+  have h := Eq.refl (stripe 18787)
+  conv at h => rhs; whnf
+  exact basePrime 18787 10646 _ h
+def e18793 : Template := by
+  have h := Eq.refl (stripe 18793)
+  conv at h => rhs; whnf
+  exact basePrime 18793 14408 _ h
+def e18797 : Template := by
+  have h := Eq.refl (stripe 18797)
+  conv at h => rhs; whnf
+  exact basePrime 18797 4386 _ h
+def e18803 : Template := by
+  have h := Eq.refl (stripe 18803)
+  conv at h => rhs; whnf
+  exact basePrime 18803 8148 _ h
+def e18839 : Template := by
+  have h := Eq.refl (stripe 18839)
+  conv at h => rhs; whnf
+  exact basePrime 18839 628 _ h
+def e18859 : Template := by
+  have h := Eq.refl (stripe 18859)
+  conv at h => rhs; whnf
+  exact basePrime 18859 6915 _ h
+def e18869 : Template := by
+  have h := Eq.refl (stripe 18869)
+  conv at h => rhs; whnf
+  exact basePrime 18869 629 _ h
+def e18899 : Template := by
+  have h := Eq.refl (stripe 18899)
+  conv at h => rhs; whnf
+  exact basePrime 18899 630 _ h
+def e18911 : Template := by
+  have h := Eq.refl (stripe 18911)
+  conv at h => rhs; whnf
+  exact basePrime 18911 11977 _ h
+def e18913 : Template := by
+  have h := Eq.refl (stripe 18913)
+  conv at h => rhs; whnf
+  exact basePrime 18913 14500 _ h
+def e18917 : Template := by
+  have h := Eq.refl (stripe 18917)
+  conv at h => rhs; whnf
+  exact basePrime 18917 4414 _ h
+def e18919 : Template := by
+  have h := Eq.refl (stripe 18919)
+  conv at h => rhs; whnf
+  exact basePrime 18919 6937 _ h
+def e18947 : Template := by
+  have h := Eq.refl (stripe 18947)
+  conv at h => rhs; whnf
+  exact basePrime 18947 4421 _ h
+def e18959 : Template := by
+  have h := Eq.refl (stripe 18959)
+  conv at h => rhs; whnf
+  exact basePrime 18959 632 _ h
+def e18973 : Template := by
+  have h := Eq.refl (stripe 18973)
+  conv at h => rhs; whnf
+  exact basePrime 18973 14546 _ h
+def e18979 : Template := by
+  have h := Eq.refl (stripe 18979)
+  conv at h => rhs; whnf
+  exact basePrime 18979 6959 _ h
+def e19001 : Template := by
+  have h := Eq.refl (stripe 19001)
+  conv at h => rhs; whnf
+  exact basePrime 19001 12034 _ h
+def e19009 : Template := by
+  have h := Eq.refl (stripe 19009)
+  conv at h => rhs; whnf
+  exact basePrime 19009 6970 _ h
+def e19013 : Template := by
+  have h := Eq.refl (stripe 19013)
+  conv at h => rhs; whnf
+  exact basePrime 19013 8239 _ h
+def e19031 : Template := by
+  have h := Eq.refl (stripe 19031)
+  conv at h => rhs; whnf
+  exact basePrime 19031 12053 _ h
+def e19037 : Template := by
+  have h := Eq.refl (stripe 19037)
+  conv at h => rhs; whnf
+  exact basePrime 19037 4442 _ h
+def e19051 : Template := by
+  have h := Eq.refl (stripe 19051)
+  conv at h => rhs; whnf
+  exact basePrime 19051 18416 _ h
+def e19069 : Template := by
+  have h := Eq.refl (stripe 19069)
+  conv at h => rhs; whnf
+  exact basePrime 19069 6992 _ h
+def e19073 : Template := by
+  have h := Eq.refl (stripe 19073)
+  conv at h => rhs; whnf
+  exact basePrime 19073 8265 _ h
+def e19079 : Template := by
+  have h := Eq.refl (stripe 19079)
+  conv at h => rhs; whnf
+  exact basePrime 19079 636 _ h
+def e19081 : Template := by
+  have h := Eq.refl (stripe 19081)
+  conv at h => rhs; whnf
+  exact basePrime 19081 18445 _ h
+def e19087 : Template := by
+  have h := Eq.refl (stripe 19087)
+  conv at h => rhs; whnf
+  exact basePrime 19087 10816 _ h
+def e19121 : Template := by
+  have h := Eq.refl (stripe 19121)
+  conv at h => rhs; whnf
+  exact basePrime 19121 12110 _ h
+def e19139 : Template := by
+  have h := Eq.refl (stripe 19139)
+  conv at h => rhs; whnf
+  exact basePrime 19139 638 _ h
+def e19141 : Template := by
+  have h := Eq.refl (stripe 19141)
+  conv at h => rhs; whnf
+  exact basePrime 19141 18503 _ h
+def e19157 : Template := by
+  have h := Eq.refl (stripe 19157)
+  conv at h => rhs; whnf
+  exact basePrime 19157 4470 _ h
+def e19163 : Template := by
+  have h := Eq.refl (stripe 19163)
+  conv at h => rhs; whnf
+  exact basePrime 19163 8304 _ h
+def e19181 : Template := by
+  have h := Eq.refl (stripe 19181)
+  conv at h => rhs; whnf
+  exact basePrime 19181 12148 _ h
+def e19183 : Template := by
+  have h := Eq.refl (stripe 19183)
+  conv at h => rhs; whnf
+  exact basePrime 19183 14707 _ h
+def e19207 : Template := by
+  have h := Eq.refl (stripe 19207)
+  conv at h => rhs; whnf
+  exact basePrime 19207 10884 _ h
+def e19211 : Template := by
+  have h := Eq.refl (stripe 19211)
+  conv at h => rhs; whnf
+  exact basePrime 19211 12167 _ h
+def e19213 : Template := by
+  have h := Eq.refl (stripe 19213)
+  conv at h => rhs; whnf
+  exact basePrime 19213 14730 _ h
+
+set_option maxHeartbeats 20000000 in
+set_option maxRecDepth 65536 in
+def batch16 : Batch 17904 19214 :=
+  ⟨[e17909,e17911,e17921,e17923,e17929,e17939,e17957,e17959,e17971,e17977,e17981,e17987,e17989,e18013,e18041,e18043,e18047,e18049,e18059,e18061,e18077,e18089,e18097,e18119,e18121,e18127,e18131,e18133,e18143,e18149,e18169,e18181,e18191,e18199,e18211,e18217,e18223,e18229,e18233,e18251,e18253,e18257,e18269,e18287,e18289,e18301,e18307,e18311,e18313,e18329,e18341,e18353,e18367,e18371,e18379,e18397,e18401,e18413,e18427,e18433,e18439,e18443,e18451,e18457,e18461,e18481,e18493,e18503,e18517,e18521,e18523,e18539,e18541,e18553,e18583,e18587,e18593,e18617,e18637,e18661,e18671,e18679,e18691,e18701,e18713,e18719,e18731,e18743,e18749,e18757,e18773,e18787,e18793,e18797,e18803,e18839,e18859,e18869,e18899,e18911,e18913,e18917,e18919,e18947,e18959,e18973,e18979,e19001,e19009,e19013,e19031,e19037,e19051,e19069,e19073,e19079,e19081,e19087,e19121,e19139,e19141,e19157,e19163,e19181,e19183,e19207,e19211,e19213], by decide +kernel⟩
+
+def e19219 : Template := by
+  have h := Eq.refl (stripe 19219)
+  conv at h => rhs; whnf
+  exact basePrime 19219 7047 _ h
+def e19231 : Template := by
+  have h := Eq.refl (stripe 19231)
+  conv at h => rhs; whnf
+  exact basePrime 19231 18590 _ h
+def e19237 : Template := by
+  have h := Eq.refl (stripe 19237)
+  conv at h => rhs; whnf
+  exact basePrime 19237 10901 _ h
+def e19249 : Template := by
+  have h := Eq.refl (stripe 19249)
+  conv at h => rhs; whnf
+  exact basePrime 19249 7058 _ h
+def e19259 : Template := by
+  have h := Eq.refl (stripe 19259)
+  conv at h => rhs; whnf
+  exact basePrime 19259 642 _ h
+def e19267 : Template := by
+  have h := Eq.refl (stripe 19267)
+  conv at h => rhs; whnf
+  exact basePrime 19267 10918 _ h
+def e19273 : Template := by
+  have h := Eq.refl (stripe 19273)
+  conv at h => rhs; whnf
+  exact basePrime 19273 14776 _ h
+def e19289 : Template := by
+  have h := Eq.refl (stripe 19289)
+  conv at h => rhs; whnf
+  exact basePrime 19289 643 _ h
+def e19301 : Template := by
+  have h := Eq.refl (stripe 19301)
+  conv at h => rhs; whnf
+  exact basePrime 19301 12224 _ h
+def e19309 : Template := by
+  have h := Eq.refl (stripe 19309)
+  conv at h => rhs; whnf
+  exact basePrime 19309 7080 _ h
+def e19319 : Template := by
+  have h := Eq.refl (stripe 19319)
+  conv at h => rhs; whnf
+  exact basePrime 19319 644 _ h
+def e19333 : Template := by
+  have h := Eq.refl (stripe 19333)
+  conv at h => rhs; whnf
+  exact basePrime 19333 14822 _ h
+def e19373 : Template := by
+  have h := Eq.refl (stripe 19373)
+  conv at h => rhs; whnf
+  exact basePrime 19373 8395 _ h
+def e19379 : Template := by
+  have h := Eq.refl (stripe 19379)
+  conv at h => rhs; whnf
+  exact basePrime 19379 646 _ h
+def e19381 : Template := by
+  have h := Eq.refl (stripe 19381)
+  conv at h => rhs; whnf
+  exact basePrime 19381 18735 _ h
+def e19387 : Template := by
+  have h := Eq.refl (stripe 19387)
+  conv at h => rhs; whnf
+  exact basePrime 19387 10986 _ h
+def e19391 : Template := by
+  have h := Eq.refl (stripe 19391)
+  conv at h => rhs; whnf
+  exact basePrime 19391 12281 _ h
+def e19403 : Template := by
+  have h := Eq.refl (stripe 19403)
+  conv at h => rhs; whnf
+  exact basePrime 19403 8408 _ h
+def e19417 : Template := by
+  have h := Eq.refl (stripe 19417)
+  conv at h => rhs; whnf
+  exact basePrime 19417 11003 _ h
+def e19421 : Template := by
+  have h := Eq.refl (stripe 19421)
+  conv at h => rhs; whnf
+  exact basePrime 19421 12300 _ h
+def e19423 : Template := by
+  have h := Eq.refl (stripe 19423)
+  conv at h => rhs; whnf
+  exact basePrime 19423 14891 _ h
+def e19427 : Template := by
+  have h := Eq.refl (stripe 19427)
+  conv at h => rhs; whnf
+  exact basePrime 19427 4533 _ h
+def e19429 : Template := by
+  have h := Eq.refl (stripe 19429)
+  conv at h => rhs; whnf
+  exact basePrime 19429 7124 _ h
+def e19433 : Template := by
+  have h := Eq.refl (stripe 19433)
+  conv at h => rhs; whnf
+  exact basePrime 19433 8421 _ h
+def e19441 : Template := by
+  have h := Eq.refl (stripe 19441)
+  conv at h => rhs; whnf
+  exact basePrime 19441 18793 _ h
+def e19447 : Template := by
+  have h := Eq.refl (stripe 19447)
+  conv at h => rhs; whnf
+  exact basePrime 19447 11020 _ h
+def e19457 : Template := by
+  have h := Eq.refl (stripe 19457)
+  conv at h => rhs; whnf
+  exact basePrime 19457 4540 _ h
+def e19463 : Template := by
+  have h := Eq.refl (stripe 19463)
+  conv at h => rhs; whnf
+  exact basePrime 19463 8434 _ h
+def e19469 : Template := by
+  have h := Eq.refl (stripe 19469)
+  conv at h => rhs; whnf
+  exact basePrime 19469 649 _ h
+def e19471 : Template := by
+  have h := Eq.refl (stripe 19471)
+  conv at h => rhs; whnf
+  exact basePrime 19471 18822 _ h
+def e19477 : Template := by
+  have h := Eq.refl (stripe 19477)
+  conv at h => rhs; whnf
+  exact basePrime 19477 11037 _ h
+def e19483 : Template := by
+  have h := Eq.refl (stripe 19483)
+  conv at h => rhs; whnf
+  exact basePrime 19483 14937 _ h
+def e19489 : Template := by
+  have h := Eq.refl (stripe 19489)
+  conv at h => rhs; whnf
+  exact basePrime 19489 7146 _ h
+def e19501 : Template := by
+  have h := Eq.refl (stripe 19501)
+  conv at h => rhs; whnf
+  exact basePrime 19501 18851 _ h
+def e19507 : Template := by
+  have h := Eq.refl (stripe 19507)
+  conv at h => rhs; whnf
+  exact basePrime 19507 11054 _ h
+def e19531 : Template := by
+  have h := Eq.refl (stripe 19531)
+  conv at h => rhs; whnf
+  exact basePrime 19531 18880 _ h
+def e19541 : Template := by
+  have h := Eq.refl (stripe 19541)
+  conv at h => rhs; whnf
+  exact basePrime 19541 12376 _ h
+def e19543 : Template := by
+  have h := Eq.refl (stripe 19543)
+  conv at h => rhs; whnf
+  exact basePrime 19543 14983 _ h
+def e19553 : Template := by
+  have h := Eq.refl (stripe 19553)
+  conv at h => rhs; whnf
+  exact basePrime 19553 8473 _ h
+def e19559 : Template := by
+  have h := Eq.refl (stripe 19559)
+  conv at h => rhs; whnf
+  exact basePrime 19559 652 _ h
+def e19571 : Template := by
+  have h := Eq.refl (stripe 19571)
+  conv at h => rhs; whnf
+  exact basePrime 19571 12395 _ h
+def e19577 : Template := by
+  have h := Eq.refl (stripe 19577)
+  conv at h => rhs; whnf
+  exact basePrime 19577 4568 _ h
+def e19583 : Template := by
+  have h := Eq.refl (stripe 19583)
+  conv at h => rhs; whnf
+  exact basePrime 19583 8486 _ h
+def e19597 : Template := by
+  have h := Eq.refl (stripe 19597)
+  conv at h => rhs; whnf
+  exact basePrime 19597 11105 _ h
+def e19603 : Template := by
+  have h := Eq.refl (stripe 19603)
+  conv at h => rhs; whnf
+  exact basePrime 19603 15029 _ h
+def e19609 : Template := by
+  have h := Eq.refl (stripe 19609)
+  conv at h => rhs; whnf
+  exact basePrime 19609 7190 _ h
+def e19661 : Template := by
+  have h := Eq.refl (stripe 19661)
+  conv at h => rhs; whnf
+  exact basePrime 19661 12452 _ h
+def e19681 : Template := by
+  have h := Eq.refl (stripe 19681)
+  conv at h => rhs; whnf
+  exact basePrime 19681 19025 _ h
+def e19687 : Template := by
+  have h := Eq.refl (stripe 19687)
+  conv at h => rhs; whnf
+  exact basePrime 19687 11156 _ h
+def e19697 : Template := by
+  have h := Eq.refl (stripe 19697)
+  conv at h => rhs; whnf
+  exact basePrime 19697 4596 _ h
+def e19699 : Template := by
+  have h := Eq.refl (stripe 19699)
+  conv at h => rhs; whnf
+  exact basePrime 19699 7223 _ h
+def e19709 : Template := by
+  have h := Eq.refl (stripe 19709)
+  conv at h => rhs; whnf
+  exact basePrime 19709 657 _ h
+def e19717 : Template := by
+  have h := Eq.refl (stripe 19717)
+  conv at h => rhs; whnf
+  exact basePrime 19717 11173 _ h
+def e19727 : Template := by
+  have h := Eq.refl (stripe 19727)
+  conv at h => rhs; whnf
+  exact basePrime 19727 4603 _ h
+def e19739 : Template := by
+  have h := Eq.refl (stripe 19739)
+  conv at h => rhs; whnf
+  exact basePrime 19739 658 _ h
+def e19751 : Template := by
+  have h := Eq.refl (stripe 19751)
+  conv at h => rhs; whnf
+  exact basePrime 19751 12509 _ h
+def e19753 : Template := by
+  have h := Eq.refl (stripe 19753)
+  conv at h => rhs; whnf
+  exact basePrime 19753 15144 _ h
+def e19759 : Template := by
+  have h := Eq.refl (stripe 19759)
+  conv at h => rhs; whnf
+  exact basePrime 19759 7245 _ h
+def e19763 : Template := by
+  have h := Eq.refl (stripe 19763)
+  conv at h => rhs; whnf
+  exact basePrime 19763 8564 _ h
+def e19777 : Template := by
+  have h := Eq.refl (stripe 19777)
+  conv at h => rhs; whnf
+  exact basePrime 19777 11207 _ h
+def e19793 : Template := by
+  have h := Eq.refl (stripe 19793)
+  conv at h => rhs; whnf
+  exact basePrime 19793 8577 _ h
+def e19801 : Template := by
+  have h := Eq.refl (stripe 19801)
+  conv at h => rhs; whnf
+  exact basePrime 19801 19141 _ h
+def e19813 : Template := by
+  have h := Eq.refl (stripe 19813)
+  conv at h => rhs; whnf
+  exact basePrime 19813 15190 _ h
+def e19819 : Template := by
+  have h := Eq.refl (stripe 19819)
+  conv at h => rhs; whnf
+  exact basePrime 19819 7267 _ h
+def e19841 : Template := by
+  have h := Eq.refl (stripe 19841)
+  conv at h => rhs; whnf
+  exact basePrime 19841 12566 _ h
+def e19843 : Template := by
+  have h := Eq.refl (stripe 19843)
+  conv at h => rhs; whnf
+  exact basePrime 19843 15213 _ h
+def e19853 : Template := by
+  have h := Eq.refl (stripe 19853)
+  conv at h => rhs; whnf
+  exact basePrime 19853 8603 _ h
+def e19861 : Template := by
+  have h := Eq.refl (stripe 19861)
+  conv at h => rhs; whnf
+  exact basePrime 19861 19199 _ h
+def e19867 : Template := by
+  have h := Eq.refl (stripe 19867)
+  conv at h => rhs; whnf
+  exact basePrime 19867 11258 _ h
+def e19889 : Template := by
+  have h := Eq.refl (stripe 19889)
+  conv at h => rhs; whnf
+  exact basePrime 19889 663 _ h
+def e19891 : Template := by
+  have h := Eq.refl (stripe 19891)
+  conv at h => rhs; whnf
+  exact basePrime 19891 19228 _ h
+def e19913 : Template := by
+  have h := Eq.refl (stripe 19913)
+  conv at h => rhs; whnf
+  exact basePrime 19913 8629 _ h
+def e19919 : Template := by
+  have h := Eq.refl (stripe 19919)
+  conv at h => rhs; whnf
+  exact basePrime 19919 664 _ h
+def e19927 : Template := by
+  have h := Eq.refl (stripe 19927)
+  conv at h => rhs; whnf
+  exact basePrime 19927 11292 _ h
+def e19937 : Template := by
+  have h := Eq.refl (stripe 19937)
+  conv at h => rhs; whnf
+  exact basePrime 19937 4652 _ h
+def e19949 : Template := by
+  have h := Eq.refl (stripe 19949)
+  conv at h => rhs; whnf
+  exact basePrime 19949 665 _ h
+def e19961 : Template := by
+  have h := Eq.refl (stripe 19961)
+  conv at h => rhs; whnf
+  exact basePrime 19961 12642 _ h
+def e19963 : Template := by
+  have h := Eq.refl (stripe 19963)
+  conv at h => rhs; whnf
+  exact basePrime 19963 15305 _ h
+def e19973 : Template := by
+  have h := Eq.refl (stripe 19973)
+  conv at h => rhs; whnf
+  exact basePrime 19973 8655 _ h
+def e19979 : Template := by
+  have h := Eq.refl (stripe 19979)
+  conv at h => rhs; whnf
+  exact basePrime 19979 666 _ h
+def e19991 : Template := by
+  have h := Eq.refl (stripe 19991)
+  conv at h => rhs; whnf
+  exact basePrime 19991 12661 _ h
+def e19993 : Template := by
+  have h := Eq.refl (stripe 19993)
+  conv at h => rhs; whnf
+  exact basePrime 19993 15328 _ h
+def e19997 : Template := by
+  have h := Eq.refl (stripe 19997)
+  conv at h => rhs; whnf
+  exact basePrime 19997 4666 _ h
+def e20011 : Template := by
+  have h := Eq.refl (stripe 20011)
+  conv at h => rhs; whnf
+  exact basePrime 20011 19344 _ h
+def e20021 : Template := by
+  have h := Eq.refl (stripe 20021)
+  conv at h => rhs; whnf
+  exact basePrime 20021 12680 _ h
+def e20023 : Template := by
+  have h := Eq.refl (stripe 20023)
+  conv at h => rhs; whnf
+  exact basePrime 20023 15351 _ h
+def e20029 : Template := by
+  have h := Eq.refl (stripe 20029)
+  conv at h => rhs; whnf
+  exact basePrime 20029 7344 _ h
+def e20047 : Template := by
+  have h := Eq.refl (stripe 20047)
+  conv at h => rhs; whnf
+  exact basePrime 20047 11360 _ h
+def e20051 : Template := by
+  have h := Eq.refl (stripe 20051)
+  conv at h => rhs; whnf
+  exact basePrime 20051 12699 _ h
+def e20063 : Template := by
+  have h := Eq.refl (stripe 20063)
+  conv at h => rhs; whnf
+  exact basePrime 20063 8694 _ h
+def e20071 : Template := by
+  have h := Eq.refl (stripe 20071)
+  conv at h => rhs; whnf
+  exact basePrime 20071 19402 _ h
+def e20089 : Template := by
+  have h := Eq.refl (stripe 20089)
+  conv at h => rhs; whnf
+  exact basePrime 20089 7366 _ h
+def e20101 : Template := by
+  have h := Eq.refl (stripe 20101)
+  conv at h => rhs; whnf
+  exact basePrime 20101 19431 _ h
+def e20107 : Template := by
+  have h := Eq.refl (stripe 20107)
+  conv at h => rhs; whnf
+  exact basePrime 20107 11394 _ h
+def e20113 : Template := by
+  have h := Eq.refl (stripe 20113)
+  conv at h => rhs; whnf
+  exact basePrime 20113 15420 _ h
+def e20117 : Template := by
+  have h := Eq.refl (stripe 20117)
+  conv at h => rhs; whnf
+  exact basePrime 20117 4694 _ h
+def e20123 : Template := by
+  have h := Eq.refl (stripe 20123)
+  conv at h => rhs; whnf
+  exact basePrime 20123 8720 _ h
+def e20129 : Template := by
+  have h := Eq.refl (stripe 20129)
+  conv at h => rhs; whnf
+  exact basePrime 20129 671 _ h
+def e20143 : Template := by
+  have h := Eq.refl (stripe 20143)
+  conv at h => rhs; whnf
+  exact basePrime 20143 15443 _ h
+def e20147 : Template := by
+  have h := Eq.refl (stripe 20147)
+  conv at h => rhs; whnf
+  exact basePrime 20147 4701 _ h
+def e20149 : Template := by
+  have h := Eq.refl (stripe 20149)
+  conv at h => rhs; whnf
+  exact basePrime 20149 7388 _ h
+def e20161 : Template := by
+  have h := Eq.refl (stripe 20161)
+  conv at h => rhs; whnf
+  exact basePrime 20161 19489 _ h
+def e20173 : Template := by
+  have h := Eq.refl (stripe 20173)
+  conv at h => rhs; whnf
+  exact basePrime 20173 15466 _ h
+def e20177 : Template := by
+  have h := Eq.refl (stripe 20177)
+  conv at h => rhs; whnf
+  exact basePrime 20177 4708 _ h
+def e20183 : Template := by
+  have h := Eq.refl (stripe 20183)
+  conv at h => rhs; whnf
+  exact basePrime 20183 8746 _ h
+def e20201 : Template := by
+  have h := Eq.refl (stripe 20201)
+  conv at h => rhs; whnf
+  exact basePrime 20201 12794 _ h
+def e20219 : Template := by
+  have h := Eq.refl (stripe 20219)
+  conv at h => rhs; whnf
+  exact basePrime 20219 674 _ h
+def e20231 : Template := by
+  have h := Eq.refl (stripe 20231)
+  conv at h => rhs; whnf
+  exact basePrime 20231 12813 _ h
+def e20233 : Template := by
+  have h := Eq.refl (stripe 20233)
+  conv at h => rhs; whnf
+  exact basePrime 20233 15512 _ h
+def e20249 : Template := by
+  have h := Eq.refl (stripe 20249)
+  conv at h => rhs; whnf
+  exact basePrime 20249 675 _ h
+def e20261 : Template := by
+  have h := Eq.refl (stripe 20261)
+  conv at h => rhs; whnf
+  exact basePrime 20261 12832 _ h
+def e20269 : Template := by
+  have h := Eq.refl (stripe 20269)
+  conv at h => rhs; whnf
+  exact basePrime 20269 7432 _ h
+def e20287 : Template := by
+  have h := Eq.refl (stripe 20287)
+  conv at h => rhs; whnf
+  exact basePrime 20287 11496 _ h
+def e20297 : Template := by
+  have h := Eq.refl (stripe 20297)
+  conv at h => rhs; whnf
+  exact basePrime 20297 4736 _ h
+def e20323 : Template := by
+  have h := Eq.refl (stripe 20323)
+  conv at h => rhs; whnf
+  exact basePrime 20323 15581 _ h
+def e20327 : Template := by
+  have h := Eq.refl (stripe 20327)
+  conv at h => rhs; whnf
+  exact basePrime 20327 4743 _ h
+def e20333 : Template := by
+  have h := Eq.refl (stripe 20333)
+  conv at h => rhs; whnf
+  exact basePrime 20333 8811 _ h
+def e20341 : Template := by
+  have h := Eq.refl (stripe 20341)
+  conv at h => rhs; whnf
+  exact basePrime 20341 19663 _ h
+def e20347 : Template := by
+  have h := Eq.refl (stripe 20347)
+  conv at h => rhs; whnf
+  exact basePrime 20347 11530 _ h
+def e20353 : Template := by
+  have h := Eq.refl (stripe 20353)
+  conv at h => rhs; whnf
+  exact basePrime 20353 15604 _ h
+def e20357 : Template := by
+  have h := Eq.refl (stripe 20357)
+  conv at h => rhs; whnf
+  exact basePrime 20357 4750 _ h
+def e20359 : Template := by
+  have h := Eq.refl (stripe 20359)
+  conv at h => rhs; whnf
+  exact basePrime 20359 7465 _ h
+def e20369 : Template := by
+  have h := Eq.refl (stripe 20369)
+  conv at h => rhs; whnf
+  exact basePrime 20369 679 _ h
+def e20389 : Template := by
+  have h := Eq.refl (stripe 20389)
+  conv at h => rhs; whnf
+  exact basePrime 20389 7476 _ h
+def e20393 : Template := by
+  have h := Eq.refl (stripe 20393)
+  conv at h => rhs; whnf
+  exact basePrime 20393 8837 _ h
+def e20399 : Template := by
+  have h := Eq.refl (stripe 20399)
+  conv at h => rhs; whnf
+  exact basePrime 20399 680 _ h
+def e20407 : Template := by
+  have h := Eq.refl (stripe 20407)
+  conv at h => rhs; whnf
+  exact basePrime 20407 11564 _ h
+def e20411 : Template := by
+  have h := Eq.refl (stripe 20411)
+  conv at h => rhs; whnf
+  exact basePrime 20411 12927 _ h
+
+set_option maxHeartbeats 20000000 in
+set_option maxRecDepth 65536 in
+def batch17 : Batch 19214 20412 :=
+  ⟨[e19219,e19231,e19237,e19249,e19259,e19267,e19273,e19289,e19301,e19309,e19319,e19333,e19373,e19379,e19381,e19387,e19391,e19403,e19417,e19421,e19423,e19427,e19429,e19433,e19441,e19447,e19457,e19463,e19469,e19471,e19477,e19483,e19489,e19501,e19507,e19531,e19541,e19543,e19553,e19559,e19571,e19577,e19583,e19597,e19603,e19609,e19661,e19681,e19687,e19697,e19699,e19709,e19717,e19727,e19739,e19751,e19753,e19759,e19763,e19777,e19793,e19801,e19813,e19819,e19841,e19843,e19853,e19861,e19867,e19889,e19891,e19913,e19919,e19927,e19937,e19949,e19961,e19963,e19973,e19979,e19991,e19993,e19997,e20011,e20021,e20023,e20029,e20047,e20051,e20063,e20071,e20089,e20101,e20107,e20113,e20117,e20123,e20129,e20143,e20147,e20149,e20161,e20173,e20177,e20183,e20201,e20219,e20231,e20233,e20249,e20261,e20269,e20287,e20297,e20323,e20327,e20333,e20341,e20347,e20353,e20357,e20359,e20369,e20389,e20393,e20399,e20407,e20411], by decide +kernel⟩
+
+
+end
+end G018Wheel

@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Five-Strip Prefix Bound Modulo 443}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Five-Strip Prefix Bound Modulo 443},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and result}
+For the frozen twelve directions, any five initial strips cover at most $442$ cells after adding the maximal further contributions of the seven remaining strips. The quantified variables are the origins of the first five strips. \cite{source}
+\section{Proof reconstruction}
+Translate the first strip to the origin. Reflection reduces the second origin to $326+j\bmod443$, $0\le j\le221$. At each subsequent level group neighboring starting points into intervals. Use the union of the endpoint uncovered sets and reserve $h-1$ further cells for a segment of length $h$ to account for movement between endpoints.
+
+Encode the remaining coverage vectors in base $512$. Repunit identities give the block arithmetic, and the carry bound identifies convolution digits with circular coverage counts. The local checker uses Lean's decision procedure to bound the seven maximum new contributions strictly below the uncovered count. The 1460 certificate segments cover all $222\cdot443^3$ normalized combinations, with the aggregation tree joining their indexed conclusions. \cite{source,provenance}
+\section{Scope and verification}
+All 88 modules, including 85 certificate modules, the checker, the summary and the entry, passed local kernel replay. The repaired submission was superseded in the queue. The conclusion uses the specified twelve directions and prefix length five. \cite{provenance}
+The task statements are recorded in \cite{task1}.
+The upstream publication is recorded in \cite{publication}.
+\section{Lean declarations and replay}
+The main Lean declarations are \path{Conjectures.LonelyRunner.FivePrefixBoundForDistinctUndoubledStrips}.
+The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FivePrefixBoundForDistinctUndoubledStrips/lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean#L17}{\path{rs_identity}}
+\begin{Verbatim}
+theorem rs_identity (n : Nat) : rs n * 511 + 1 = 512 ^ n := by
+  simpa [rs] using geom_sum_mul_add (511 : Nat) n
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FivePrefixBoundForDistinctUndoubledStrips/lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean#L761}{\path{Conjectures.LonelyRunner.FivePrefixBoundForDistinctUndoubledStrips}}
+\begin{Verbatim}
+theorem Conjectures.LonelyRunner.FivePrefixBoundForDistinctUndoubledStrips : (by
+  classical
+  exact
+    let r := fun i : Fin 12 => [11,13,17,7,16,15,9,5,4,12,3,1].getD i.val 0
+    let strip := fun (i : Fin 12) (s : Fin 443) =>
+      Finset.univ.filter (fun x : Fin 443 => (r i * x.val + 443 - s.val) % 443 < 43)
+    forall  b : Fin 12  ->  Fin 443, exists  k : Nat, k <= 5  /\ 
+      let U := (Finset.univ.filter (fun i : Fin 12 => i.val < k)).biUnion (fun i => strip i (b i))
+      let T := Finset.univ.filter (fun i : Fin 12 => k <= i.val)
+      exists  cap : Fin 12  ->  Nat, (forall  i  in  T, forall  t : Fin 443, (strip i t \ U).card <= cap i)  /\ 
+        U.card +  sum  i  in  T, cap i < 443) := by
+  classical
+  intro r strip b
+  exact <5,le_rfl, FiveGrid.remaining b (FiveGrid.full FiveGrid.rows b)>
+\end{Verbatim}
+Originating commit \path{c0e2a24e70b4da80af29a4a318a6118b0640e223}.
+Recorded workspace checks
+\begin{itemize}
+\item \path{local-results/G014/replay-summary.json}
+\item \path{local-results/G014/replayed.txt}
+\end{itemize}
+\par\smallskip Codex prepared this note from the archived Lean source and the workspace evidence.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean source. \path{lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/FivePrefixBoundForDistinctUndoubledStrips/lean/Conjectures/LonelyRunner/FivePrefixBoundForDistinctUndoubledStrips.lean}{Source}.
+\bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-lonely-runner-five-prefix-bound-for-distinct-undoubled-strips}{Source}.
+\bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a8a8db0d87de2f782c08e732ac3fbfd6c42e85d8}{Source}.
+\end{thebibliography}
+\end{document}

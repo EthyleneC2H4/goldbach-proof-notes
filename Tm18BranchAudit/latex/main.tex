@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{十八态机候选的分支与不可达性核查}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={十八态机候选的分支与不可达性核查},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+当前候选在合法但非双素的输入上可推进，并能在左数为 $1$ 时按预期停机。对同一控制器，已经证明从 $(2,2)$ 不能进入预期的 $(4,2)$ 分支，空带启动也达不到 $(2,2)$。 \cite{source}
+\section{证明推导}
+将已有十九态形式化分为符号试除与外层控制。保留试除子例程的输入输出不变量，对候选的每个动作分支重新检查读写位与头位置。通过合法编码的归纳，证明非双素分支执行数对移位和一端为一时的停机。
+
+再选出十二个相关表项，对 $(2,2)$ 的实际演化建立限制状态及磁带的闭条件。因为每个可能分支都保持这一条件，预期的 $(4,2)$ 编码不能出现。空带到预期启动配置的失败也经独立分支复核。 \cite{source,provenance}
+\section{适用范围与核验状态}
+六项公理核查支持上述局部行为及反例。障碍针对归档中的这一控制器及所选编码，其他十八态机器的可行性仍开放。 \cite{provenance}
+冻结题面见 \cite{task1}。
+\clearpage
+\section{Lean 声明与核验线索}
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Tm18BranchAudit/lean/Tm18BranchAudit.lean#L1278}{\path{bad_boot}}
+\begin{Verbatim}
+theorem bad_boot : not  arrives blank (startPair 2 2) := by
+  have hn : (after blank 37).isNone = true := by decide +kernel
+  let test (z : Option Input) := match z with
+    | none => false
+    | some (s,t) => s == 14 && t 0 && t 1 && t 2 && !t 3 && t 4 && t 5 && t 6
+  have hc : (List.range 37).all (fun j => !(test (after blank j))) = true := by
+    decide +kernel
+  rintro <t,_,ht>
+  by_cases he : t < 37
+  <U+00B7> have f := List.all_eq_true.mp hc t (List.mem_range.mpr he)
+    change (!test (after blank t)) = true at f
+    rw [ht] at f
+    exact (by decide +kernel : (!test (some (startPair 2 2))) != true) f
+  <U+00B7> have h := persists (Option.isNone_iff_eq_none.mp hn) (t-37)
+    rw [Nat.add_sub_of_le (by omega : 37 <= t),ht] at h
+    contradiction
+
+end Goldbach18Search
+-- ...
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G015/Tm18BranchAudit.log}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Tm18BranchAudit.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Tm18BranchAudit/lean/Tm18BranchAudit.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach18-behavior-challenge}{来源}.
+\end{thebibliography}
+\end{document}

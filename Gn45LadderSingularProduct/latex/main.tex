@@ -1,0 +1,66 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{GN45 窗口奇异级数乘积}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={GN45 窗口奇异级数乘积},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题与已证结果}
+设 $S_5(m)=\prod_{p\mid m,\ p\ge5}(1+1/(p-2))$，$k=\lfloor\log_2n\rfloor+1$。对 $n\ge65536$ 已证
+$\prod_{1\le j\le k}S_5(n+6j)S_5(n-6j)\le(3/2)^k$。 \cite{source}
+\section{证明推导}
+交换窗口下标与素因子乘积。由于 $p\ge5$ 与 $6$ 互素，固定素数在左右邻位的出现次数受模 $p$ 的余类计数控制。将小素数到 $192$ 的贡献按有限参数区间准确界定。
+
+对于较大素数，每个邻居可有的大素因子个数由其大小控制。利用平方倒数和估计累积重数产生的误差，把它加入小素数乘积的预算。最后用有理数幂和窗口长度比较，将乘积压到 $(3/2)^k$。 \cite{source,provenance}
+\section{适用范围与核验状态}
+此处核验的是所有合格中心的窗口局部乘积。它提供梯形板和实根模型所需的局部控制。 \cite{provenance}
+冻结题面见 \cite{task1}。
+数学来源及复用记录见 \cite{ref1}。
+\clearpage
+\section{Lean 声明与核验线索}
+入口及主要核验声明为 \path{Conjectures.Goldbach.Gn45LadderSingularProduct}。
+\par 共用证书与依赖参见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/Gn45CertifiedFiniteInterval}{\nolinkurl{Gn45CertifiedFiniteInterval}},\allowbreak \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/GoldbachWeightedMeanSquare}{\nolinkurl{GoldbachWeightedMeanSquare}}。
+下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderSingularProduct/lean/Gn45LadderSingularProduct.lean#L304}{\path{Conjectures.Goldbach.Gn45LadderSingularProduct}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.Gn45LadderSingularProduct :
+    (by
+  classical
+  exact
+    forall  n : Nat, 65536 <= n  ->  Even n  -> 
+      let k := Nat.log 2 n + 1
+      let S := fun m : Nat =>
+         prod  p  in  m.primeFactors.filter (fun p => 5 <= p), (1 + 1 / ((p:Real)-2))
+      ( prod  j  in  Finset.Icc 1 k, S (n+6*j) * S (n-6*j)) <= (3/2:Real)^k) := by
+  intro n hn he
+  obtain <h1,h2,h3> := G018Window.bit_window hn
+  exact G018Window.window h1 h2 h3
+\end{Verbatim}
+工作台核验记录
+\begin{itemize}
+\item \path{local-results/G018/verified/GN45/README.md}
+\end{itemize}
+\par\smallskip Codex 根据归档 Lean 与工作台记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \path{lean/Gn45LadderSingularProduct.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/Gn45LadderSingularProduct/lean/Gn45LadderSingularProduct.lean}{来源}.
+\bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-gn45-ladder-singular-product}{来源}.
+\bibitem{ref1} GN45 auxiliary statement proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15423}{来源}.
+\end{thebibliography}
+\end{document}
