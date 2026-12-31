@@ -1,0 +1,100 @@
+{
+  "New.UpperBound.ElementaryDivisors.RootLemma": [
+    [
+      "((C_dvd_iff_dvd_coeff _ _).1 h_dvd β)",
+      "((MvPolynomial.C_dvd_iff_dvd_coeff _ _).1 h_dvd β)",
+      1
+    ]
+  ],
+  "New.UpperBound.ElementaryDivisors.FrobeniusFactors": [
+    [
+      "(C_dvd_iff_dvd_coeff _ _).1 h_mod μ",
+      "(MvPolynomial.C_dvd_iff_dvd_coeff _ _).1 h_mod μ",
+      1
+    ]
+  ],
+  "Lib.CM.Sigma.Basic": [
+    [
+      "simp [G, ← ((finTwoArrowEquiv",
+      "simp [PeriodPair.G, ← ((finTwoArrowEquiv",
+      1
+    ]
+  ],
+  "Lib.Adelic.Adeles.IdeleModulus": [
+    [
+      "zpow_comm] using norm_localNorm y",
+      "zpow_comm] using norm_localNorm (K := K) y",
+      1
+    ]
+  ],
+  "Lib.CM.Sigma.ThetaSections": [
+    [
+      "  grind [hermitianForm_apply, IsIsogeny, ofReal_ne_zero, area_pos]",
+      "  have hdeg := h_isog.2\n  grind [hermitianForm_apply, PeriodPair.IsIsogeny, ofReal_ne_zero, area_pos]",
+      1
+    ]
+  ],
+  "Lib.Weil.Unramified.HeckeGL": [
+    [
+      "basicCosetRep_mem_basicDoubleCoset ⊥",
+      "basicCosetRep_mem_basicDoubleCoset (⊥ : Submodule (ResField w) (n → ResField w))",
+      1
+    ]
+  ],
+  "Lib.General.NumberTheory.LatticeCovolumes": [
+    [
+      "(by simp [funext_iff, mul_add])",
+      "(by\n        intro a b\n        funext x\n        change t x * (Φ x (a.val + b.val)).im = t x * (Φ x a.val).im + t x * (Φ x b.val).im\n        rw [map_add, Complex.add_im, mul_add])",
+      1
+    ]
+  ],
+  "Lib.General.NumberTheory.GaussValuation": [
+    [
+      "(C_dvd_iff_dvd_coeff (g.coeff k) g).2 h_dvd",
+      "(Polynomial.C_dvd_iff_dvd_coeff (g.coeff k) g).2 h_dvd",
+      1
+    ]
+  ],
+  "Lib.Adelic.AutomorphicForms.UnipotentRadical": [
+    [
+      "/-- The mean along a unipotent radical vanishes.",
+      "set_option synthInstance.maxHeartbeats 800000 in\n/-- The mean along a unipotent radical vanishes.",
+      1
+    ]
+  ],
+  "Lib.PadicComparison.CrystallineFrobenius": [
+    [
+      "have hp : (p : R) ∈ 𝔭 := by simp [𝔭, out]",
+      "have hp : (p : R) ∈ 𝔭 := by\n    rw [h𝔭, map_natCast, map_natCast]\n    exact New.norm_p_lt_one (F := PadicAlgCl p)",
+      1
+    ]
+  ],
+  "New.Congruences.Lifting.CupProductBound": [
+    [
+      " : PairingSide O",
+      " : _root_.New.Lift.KummerChart.PairingSide O",
+      32
+    ]
+  ],
+  "New.Spanning.MainTerm.FillingLevel": [
+    [
+      "  simpa using h_inv\n",
+      "  set_option synthInstance.maxHeartbeats 220000 in\n  simpa using h_inv\n",
+      1
+    ]
+  ],
+  "New.Spanning.Frames.FixedLines": [
+    [
+      "/-- Let `F` be a filling datum at `T` and `F' i` a filling datum at each fibre `placeFiber T blk i`\nof a map `blk` from the places to a finite type `ι`. Then there is a constant `t` with the following\nproperty. For all subgroups `Y i` of the unitary groups over the fibres, let `Z` be their product,\nread in the group over `T` through `S.toFibers`. Then the volume `F.groupMeasure Z` is `t` times the\nproduct of the volumes `(F' i).groupMeasure (Y i)`. The mass integral, `F.massIntegral Z` = ∫\n|∫_Z χ_g(y x y⁻¹) dy|² dx, is `‖t.toReal‖ₑ ^ 2 * t` times the product of the mass integrals of the\n`Y i`.\n\nThis factor is `t ^ 3` for finite `t`. -/\nlemma IsFillingData.exists_massIntegral_pi_eq ",
+      "set_option synthInstance.maxHeartbeats 200000 in\n/-- Let `F` be a filling datum at `T` and `F' i` a filling datum at each fibre `placeFiber T blk i`\nof a map `blk` from the places to a finite type `ι`. Then there is a constant `t` with the following\nproperty. For all subgroups `Y i` of the unitary groups over the fibres, let `Z` be their product,\nread in the group over `T` through `S.toFibers`. Then the volume `F.groupMeasure Z` is `t` times the\nproduct of the volumes `(F' i).groupMeasure (Y i)`. The mass integral, `F.massIntegral Z` = ∫\n|∫_Z χ_g(y x y⁻¹) dy|² dx, is `‖t.toReal‖ₑ ^ 2 * t` times the product of the mass integrals of the\n`Y i`.\n\nThis factor is `t ^ 3` for finite `t`. -/\nlemma IsFillingData.exists_massIntegral_pi_eq ",
+      1
+    ]
+  ],
+  "New.Spanning.MainTerm.FiniteSieveSystem": [
+    [
+      "/-- Let `F` be a filling datum with modulus `g` on the unitary group `G` over the completions at\n`T`, `K` the integral points, `vol = F.groupMeasure` the Haar measure, and `K(g) ≤ Z ≤ K`. Write\n`ϰ(Z) = F.massIntegral Z = ∫_G |∫_Z χ(y x y⁻¹) dy| ^ 2 dx` with `χ = phase F.levelUnit` the generic\ncharacter, `b = S.b` for the size parameter and `k = 𝔰.k` for the rank of the definite summand. If\n`ϰ(Z) vol(K) (b ^ (6 k)) ^ s ≤ ϰ(K) vol(Z)` for a natural number `s`, then the orbital integral\n`F.floorForm 0` of `Z.besselVector`, divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^\n2`, has norm at most `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ s`. -/\n",
+      "set_option synthInstance.maxHeartbeats 220000 in\n/-- Let `F` be a filling datum with modulus `g` on the unitary group `G` over the completions at\n`T`, `K` the integral points, `vol = F.groupMeasure` the Haar measure, and `K(g) ≤ Z ≤ K`. Write\n`ϰ(Z) = F.massIntegral Z = ∫_G |∫_Z χ(y x y⁻¹) dy| ^ 2 dx` with `χ = phase F.levelUnit` the generic\ncharacter, `b = S.b` for the size parameter and `k = 𝔰.k` for the rank of the definite summand. If\n`ϰ(Z) vol(K) (b ^ (6 k)) ^ s ≤ ϰ(K) vol(Z)` for a natural number `s`, then the orbital integral\n`F.floorForm 0` of `Z.besselVector`, divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^\n2`, has norm at most `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ s`. -/\n",
+      1
+    ]
+  ]
+}

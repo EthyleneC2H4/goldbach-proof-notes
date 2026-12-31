@@ -1,0 +1,5 @@
+{
+  "module": "Conjectures.Goldbach.OptimalRayThreshold",
+  "statement": "by\n  classical\n  exact ∀ B N : ℕ, 0 < B →\n    let det := fun x y z : ℤ × ℤ × ℤ =>\n      x.1*(y.2.1*z.2.2-y.2.2*z.2.1) - x.2.1*(y.1*z.2.2-y.2.2*z.1) +\n        x.2.2*(y.1*z.2.1-y.2.1*z.1)\n    let best := fun (f : ℕ → ℕ) (h : ℕ) =>\n      0 < h ∧ ∀ t, f h * t ≤ f t * h\n    ((∀ (V : Type) [Fintype V] (A : V → ℤ × ℤ × ℤ) (b : ℤ × ℤ × ℤ) (w x : V → ℕ),\n      let act := fun y : V → ℕ => ∑ i, y i • A i\n      let cost := fun y : V → ℕ => ∑ i, w i * y i\n      (∃ i j k, det (A i) (A j) (A k) ≠ 0) ∧\n        (∃ d : ℤ, 0 < d ∧ ∀ i j k, d ∣ det (A i) (A j) (A k) ∧\n          |det (A i) (A j) (A k)| ≤ d * B) →\n      act x = b →\n      ∃ f : ℕ → ℕ,\n        (∀ t : ℕ, (∃ y, act y = t • b ∧ cost y = f t) ∧\n          ∀ y, act y = t • b → f t ≤ cost y) ∧\n        (∃ h, h ≤ B ∧ best f h) ∧\n        (∀ h, best f h → ∀ t ≥ N, f (t+h) = f t + f h)) ↔\n      (B-1)*(B-2) ≤ N)",
+  "statement_sha256": "abe65861e4e2700bb16384b10dd4f110c367c69c781130b30310bc18752e06bd"
+}

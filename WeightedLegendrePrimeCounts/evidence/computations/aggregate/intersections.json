@@ -1,0 +1,374 @@
+[
+ {
+  "x": 1000000,
+  "pi": 78498,
+  "powers": 236,
+  "projections": 0,
+  "intersection_lower_70": 1180103561184764486251778360,
+  "intersection_upper_70": 1180103561184779444488004145,
+  "inputs": [
+   "base"
+  ]
+ },
+ {
+  "x": 10000000,
+  "pi": 664579,
+  "powers": 555,
+  "projections": 207,
+  "intersection_lower_70": 11804191839003122894264402030,
+  "intersection_upper_70": 11804191839003124443152697913,
+  "inputs": [
+   "bmor/cross/AP",
+   "stronger/small/P",
+   "buthe/production",
+   "ramp/AP-pi"
+  ]
+ },
+ {
+  "x": 100000000,
+  "pi": 5761455,
+  "powers": 1404,
+  "projections": 207,
+  "intersection_lower_70": 118057087532162812815322049944,
+  "intersection_upper_70": 118057087532162813594698939519,
+  "inputs": [
+   "bmor/cross/AP",
+   "stronger/small/P",
+   "buthe/production",
+   "ramp/AP-pi"
+  ]
+ },
+ {
+  "x": 1000000000,
+  "pi": 50847534,
+  "powers": 3689,
+  "projections": 207,
+  "intersection_lower_70": 1180593504930336846283525506008,
+  "intersection_upper_70": 1180593504930336853896353641690,
+  "inputs": [
+   "bmor/cross/AP",
+   "stronger/small/P",
+   "buthe/production",
+   "ramp/AP-pi"
+  ]
+ },
+ {
+  "x": 1300000000,
+  "pi": 65228333,
+  "powers": 4136,
+  "projections": 103,
+  "intersection_lower_70": 1534755144113733430869209562081,
+  "intersection_upper_70": 1534755144113733441005447157224,
+  "inputs": [
+   "stronger/small/P"
+  ]
+ },
+ {
+  "x": 8000000000,
+  "pi": 367783654,
+  "powers": 9125,
+  "projections": 9896,
+  "intersection_lower_70": 9444711966398425634943060241727,
+  "intersection_upper_70": 9444711966398425706339477660354,
+  "inputs": [
+   "buthe/cross-early",
+   "ramp/AP-pi",
+   "stronger-9895"
+  ]
+ },
+ {
+  "x": 10000000000,
+  "pi": 455052511,
+  "powers": 10084,
+  "projections": 104,
+  "intersection_lower_70": 11805965933496577951163245488127,
+  "intersection_upper_70": 11805965933496578042053077131973,
+  "inputs": [
+   "bmor/cross/AP",
+   "buthe/production",
+   "ramp/AP-pi"
+  ]
+ },
+ {
+  "x": 100000000000,
+  "pi": 4118054813,
+  "powers": 28156,
+  "projections": 104,
+  "intersection_lower_70": 118059231084912921625431270419979,
+  "intersection_upper_70": 118059231084912922694124747447703,
+  "inputs": [
+   "bmor/cross/AP",
+   "buthe/production",
+   "ramp/AP-pi"
+  ]
+ },
+ {
+  "x": 1000000000000,
+  "pi": 37607912018,
+  "powers": 80070,
+  "projections": 104,
+  "intersection_lower_70": 1180591668102540278041452079521320,
+  "intersection_upper_70": 1180591668102540290464601283392451,
+  "inputs": [
+   "bmor/cross/AP",
+   "buthe/production",
+   "ramp/AP-pi"
+  ]
+ },
+ {
+  "x": 1700000000000,
+  "pi": 62680547806,
+  "powers": 102106,
+  "projections": 9896,
+  "intersection_lower_70": 2007005469709697089256066774134316,
+  "intersection_upper_70": 2007005469709697111128259180426424,
+  "inputs": [
+   "buthe/cross-medium",
+   "medium-9895"
+  ]
+ },
+ {
+  "x": 10000000000000,
+  "pi": 346065536839,
+  "powers": 230567,
+  "projections": 104,
+  "intersection_lower_70": 11805916410232475429628653319767135,
+  "intersection_upper_70": 11805916410232475573000072298602261,
+  "inputs": [
+   "bmor/cross/AP",
+   "buthe/production",
+   "ramp/AP-pi"
+  ]
+ },
+ {
+  "x": 100000000000000,
+  "pi": 3204941750802,
+  "powers": 670121,
+  "projections": 1,
+  "intersection_lower_70": 118059162802111240872447970424459798,
+  "intersection_upper_70": 118059162802111242508430698570676200,
+  "inputs": [
+   "buthe/production"
+  ]
+ },
+ {
+  "x": 128000000000000,
+  "pi": 4070086022472,
+  "powers": 751796,
+  "projections": 1,
+  "intersection_lower_70": 151115723469676420468291704378528716,
+  "intersection_upper_70": 151115723469676422590311506123248919,
+  "inputs": [
+   "buthe/joinA"
+  ]
+ },
+ {
+  "x": 200000000000000,
+  "pi": 6270424651315,
+  "powers": 925509,
+  "projections": 1,
+  "intersection_lower_70": 236118321401118159804441918642288478,
+  "intersection_upper_70": 236118321401118163201998556948994284,
+  "inputs": [
+   "buthe/joinC"
+  ]
+ },
+ {
+  "x": 244000000000000,
+  "pi": 7602468106576,
+  "powers": 1015368,
+  "projections": 1,
+  "intersection_lower_70": 288064357478256171836499576947357588,
+  "intersection_upper_70": 288064357478256176024565211958358541,
+  "inputs": [
+   "buthe/joinAddA"
+  ]
+ },
+ {
+  "x": 284000000000000,
+  "pi": 8807071233288,
+  "powers": 1089868,
+  "projections": 1,
+  "intersection_lower_70": 335288019430155190127310198388162979,
+  "intersection_upper_70": 335288019430155195057754018405094943,
+  "inputs": [
+   "buthe/joinAddB"
+  ]
+ },
+ {
+  "x": 320000000000000,
+  "pi": 9886828800690,
+  "powers": 1152349,
+  "projections": 1,
+  "intersection_lower_70": 377789321991143889392278343076133508,
+  "intersection_upper_70": 377789321991143894977533775124957217,
+  "inputs": [
+   "buthe/joinAddC"
+  ]
+ },
+ {
+  "x": 352000000000000,
+  "pi": 10843545091570,
+  "powers": 1204771,
+  "projections": 1,
+  "intersection_lower_70": 415568242595424585959652887916754890,
+  "intersection_upper_70": 415568242595424592134916528330744966,
+  "inputs": [
+   "buthe/joinAddD"
+  ]
+ },
+ {
+  "x": 380000000000000,
+  "pi": 11678533758926,
+  "powers": 1248571,
+  "projections": 1,
+  "intersection_lower_70": 448624815422400131609307160385013646,
+  "intersection_upper_70": 448624815422400138297641985983336543,
+  "inputs": [
+   "buthe/joinAddE"
+  ]
+ },
+ {
+  "x": 400000000000000,
+  "pi": 12273824155491,
+  "powers": 1278846,
+  "projections": 1,
+  "intersection_lower_70": 472236651087143298783662105622803930,
+  "intersection_upper_70": 472236651087143305843293086445414709,
+  "inputs": [
+   "buthe/joinAddF"
+  ]
+ },
+ {
+  "x": 433000000000000,
+  "pi": 13254139653144,
+  "powers": 1327064,
+  "projections": 1,
+  "intersection_lower_70": 511196173409312792255215451358994476,
+  "intersection_upper_70": 511196173409312799932023883328472874,
+  "inputs": [
+   "buthe/joinNext00"
+  ]
+ },
+ {
+  "x": 466000000000000,
+  "pi": 14232238570791,
+  "powers": 1373340,
+  "projections": 1,
+  "intersection_lower_70": 550155697978220700486668715302585101,
+  "intersection_upper_70": 550155697978220708776105435221904111,
+  "inputs": [
+   "buthe/joinNext01"
+  ]
+ },
+ {
+  "x": 500000000000000,
+  "pi": 15237833654620,
+  "powers": 1419225,
+  "projections": 1,
+  "intersection_lower_70": 590295806178837835999672346775855915,
+  "intersection_upper_70": 590295806178837844926150921845652302,
+  "inputs": [
+   "buthe/joinNext02"
+  ]
+ },
+ {
+  "x": 533000000000000,
+  "pi": 16211919581474,
+  "powers": 1462329,
+  "projections": 1,
+  "intersection_lower_70": 629255332195027111847995786841182972,
+  "intersection_upper_70": 629255332195027121393222357616772811,
+  "inputs": [
+   "buthe/joinNext03"
+  ]
+ },
+ {
+  "x": 566000000000000,
+  "pi": 17184227126733,
+  "powers": 1503922,
+  "projections": 1,
+  "intersection_lower_70": 668214847514895905282086969946876452,
+  "intersection_upper_70": 668214847514895915472182522661522229,
+  "inputs": [
+   "buthe/joinNext04"
+  ]
+ },
+ {
+  "x": 600000000000000,
+  "pi": 18184255291570,
+  "powers": 1545531,
+  "projections": 1,
+  "intersection_lower_70": 708354982100419198030661563206833810,
+  "intersection_upper_70": 708354982100419208862382830364550715,
+  "inputs": [
+   "buthe/joinNext05"
+  ]
+ },
+ {
+  "x": 633000000000000,
+  "pi": 19153277265316,
+  "powers": 1584677,
+  "projections": 1,
+  "intersection_lower_70": 747314503753743403042162083868211974,
+  "intersection_upper_70": 747314503753743414496943133988264993,
+  "inputs": [
+   "buthe/joinNext06"
+  ]
+ },
+ {
+  "x": 666000000000000,
+  "pi": 20120817241232,
+  "powers": 1622732,
+  "projections": 1,
+  "intersection_lower_70": 786274019088906569258594553876968144,
+  "intersection_upper_70": 786274019088906581337501799350346141,
+  "inputs": [
+   "buthe/joinNext07"
+  ]
+ },
+ {
+  "x": 700000000000000,
+  "pi": 21116208911023,
+  "powers": 1660943,
+  "projections": 1,
+  "intersection_lower_70": 826414132652375782174972866983559390,
+  "intersection_upper_70": 826414132652375794898595325710402340,
+  "inputs": [
+   "buthe/joinNext08"
+  ]
+ },
+ {
+  "x": 733000000000000,
+  "pi": 22080971494280,
+  "powers": 1697179,
+  "projections": 1,
+  "intersection_lower_70": 865373655898916349402782218082973448,
+  "intersection_upper_70": 865373655898916362760543602792822482,
+  "inputs": [
+   "buthe/joinNext09"
+  ]
+ },
+ {
+  "x": 766000000000000,
+  "pi": 23044465584508,
+  "powers": 1732496,
+  "projections": 1,
+  "intersection_lower_70": 904333182496414121113517794950782952,
+  "intersection_upper_70": 904333182496414135103149674644092304,
+  "inputs": [
+   "buthe/joinNext10"
+  ]
+ },
+ {
+  "x": 800000000000000,
+  "pi": 24035890368161,
+  "powers": 1768089,
+  "projections": 1,
+  "intersection_lower_70": 944473288379650126827644600795404246,
+  "intersection_upper_70": 944473288379650141443593813305817344,
+  "inputs": [
+   "buthe/joinNext11"
+  ]
+ }
+]

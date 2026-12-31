@@ -27,8 +27,13 @@
 先用内核有限运行证明空带 58 步后到达 $count(3,3)$。对一般计数构型，证明逐对试除、重新定位和外层扫描的不变量，分别处理合法素数对与失败分支。完整构型记录控制状态、绝对头位置和所有带元，故两步判据真正是构型等同。
 
 对正常轮次逐次跟踪计数器的增长，重复状态只能来自失败后的双步循环。把进入循环前的轮号及步数的不等式传给反例偶数，得 $2t+4$。反向从最小反例构造到失败分支的有限运行。附加证明显示 34 个动作格在前 1025 个读入中都已用到而 $2052$ 内无反例，单靠删除任一非空动作集合不保留要求的停机行为。 \cite{source,provenance}
+
+\section{正式停机构造与参考轨迹的新进展}
+平台已采用 dukedomlyx 的 17 态真停机构造。该公开表的 34 个指令后来成为 13 至 16 态前缀证明的参考表。对匹配同一写入与移动轨迹、又能从空带真正停机的机器，四个状态预算的精确最大前缀分别为 63、73、189、204。
+
+在 16 态时，若匹配前 204 步且转移表有缺失，必在第 204 步停机。结合 4 至 412 的有限核验，这排除保留参考前缀并照原时间条件停机的路线。完整的受限存在式及其与二元哥德巴赫的等价性收在单独的前缀条目。 \cite{updref1,updref2}
 \section{适用范围与核验状态}
-现表所有 34 个动作有定义，结论是两步循环而非真停机。附带参数化试除模块与时间界；平台真停机目标仍待新构造。 \cite{provenance}
+本条目证明本地两步循环构造及删除动作的限制。平台的公开采用记录属于独立的真停机构造。前缀上限使用该公开构造作为参考。 \cite{provenance}
 冻结题面见 \cite{task1}。
 数学来源及复用记录见 \cite{ref1,ref2}。
 \section{Lean 声明与核验线索}
@@ -95,5 +100,7 @@ theorem physical_certificate :
 \bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach17-blank-search}{来源}.
 \bibitem{ref1} 18-state predecessor. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72da4dbca55f66fa6244700cfb5bf848726a9e13}{来源}.
 \bibitem{ref2} Cryptids baseline. \href{https://github.com/google-deepmind/cryptids/blob/e525a72eafd243c034206e4a1ac2220f63661518/Cryptids/Goldbach19.lean}{来源}.
+\bibitem{updref1} Upstream 17-state halting proof. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/18907f35d5d7f9b31c3ae4941987166c03a012dc}{来源}.
+\bibitem{updref2} Reference-trace limits. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/TmGoldbachReferenceTraceLimits}{来源}.
 \end{thebibliography}
 \end{document}

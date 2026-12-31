@@ -29,8 +29,15 @@ The external computation takes blocks $[A,B]$ of width at most $\sqrt A$ and kee
  \log A+(p-A)/B\le\log p\le\log A+(p-A)/A.
 \]
 Add higher powers separately. When the block enclosure is too wide, check individual jumps and reconcile the resulting cumulative state. At seven decimal checkpoints the residue totals are compared with independent aggregate enclosures. \cite{source,provenance}
+
+\section{Catalogue status of the first-million subtask}
+The split proposal for the initial million has merged upstream. The corresponding local declaration verifies, for $1\le x\le10^6$ and every reduced class of $3\le q\le105$,
+\[
+ \left|\psi(x;q,a)-\frac{x}{\varphi(q)}\right|\le\frac{\sqrt7}{2}\sqrt x .
+\]
+The archived strengthening reaches $x=1048471$ with the same constant. Equality of the optimal constant follows from the left limit $x\to7^-$ at $q=6,a=1$. The proposal merge records entry into the catalogue. The range of the Lean certificate and the separate computational extension are given above. \cite{updref1}
 \section{Scope and verification}
-The initial range and the stated modulus-$97$ interval have kernel proofs. The $10^{13}$ extension for the 103 moduli and the wider-modulus calculations are external evidence. Sharpness is relative to this modulus family and to ranges including the left neighborhood of seven. \cite{provenance}
+The initial interval and the modulus-$97$ interval have kernel proofs. The $10^{13}$ extension for 103 moduli and the broader modulus runs are external computations. The proposal merge and the Lean certificate each have their own record. \cite{provenance}
 The task statements are recorded in \cite{task1}.
 Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
 \section{Lean declarations and replay}
@@ -71,5 +78,6 @@ Recorded workspace checks
 \bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-9-psi-sqrt}{Source}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{Source}.
 \bibitem{ref2} Initial-million proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14359}{Source}.
+\bibitem{updref1} Upstream catalogue merge for the first-million split. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14359}{Source}.
 \end{thebibliography}
 \end{document}

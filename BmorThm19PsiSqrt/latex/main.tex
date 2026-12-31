@@ -31,8 +31,15 @@
  \log A+(p-A)/B\le\log p\le\log A+(p-A)/A
 \]
 求段上下界，逐次补高次幂。粗段界不足时逐跳检查并核对累积状态。七个十倍端点另通过总量投影对照。 \cite{source,provenance}
+
+\section{首百万子题的题库状态}
+首百万区间的拆题提案已在上游合并。对应本地声明核验下式在 $1\le x\le10^6$、$3\le q\le105$ 的所有互素类上成立：
+\[
+ \left|\psi(x;q,a)-\frac{x}{\varphi(q)}\right|\le\frac{\sqrt7}{2}\sqrt x .
+\]
+归档中的加强声明将同一常数推进到 $x=1048471$。最佳性由 $q=6,a=1$ 的 $x\to7^-$ 左侧极限给出。提案合并是题库状态的变化，内核证书和外部计算的各自范围见前面的论证。 \cite{updref1}
 \section{适用范围与核验状态}
-首段和模 97 的有限范围有内核结果。至 $10^{13}$ 的全部 103 模数上界以及新增模数的更大范围属于外部计算。最优性指这组模数及包含 $7$ 左邻域的区间。 \cite{provenance}
+首百万和模 97 的有限范围有内核结果。至 $10^{13}$ 的 103 个模数以及额外模数扩展为外部计算证据。提案合并记录与 Lean 核验记录分别列出。 \cite{provenance}
 冻结题面见 \cite{task1}。
 数学来源及复用记录见 \cite{ref1,ref2}。
 \section{Lean 声明与核验线索}
@@ -73,5 +80,6 @@ theorem Conjectures.Goldbach.BmorSqrtInitialMillion : (
 \bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-9-psi-sqrt}{来源}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{来源}.
 \bibitem{ref2} Initial-million proposal. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14359}{来源}.
+\bibitem{updref1} Upstream catalogue merge for the first-million split. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14359}{来源}.
 \end{thebibliography}
 \end{document}

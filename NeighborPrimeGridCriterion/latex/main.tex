@@ -1,0 +1,92 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{相邻素数网格判据与最小中心}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={相邻素数网格判据与最小中心},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{命题和两个端点}
+取自然数 $p,q,h,n$，满足 $p+q=n$、$h\le p$ 和 $2h\le q$。令三行是 $p-h,p,p+h$，两列是 $q-2h,q+2h$。冻结命题要求六个交点的两项都为素数，并满足中央窗约束。另在每行与原补数 $q$ 配对时，检查中央窗和最小素因子筛选。送验入口给出等价式
+\[
+\begin{gathered}
+p-h,\ p,\ p+h,\ q-2h,\ q+2h\text{ 都为素数},\\
+q+4h<2p,\qquad p+5h<2q,\qquad n+h<\operatorname{minFac}(q)^5 .
+\end{gathered}
+\]
+
+对 $x,y$ 的严格中央窗等价于 $y<2x$ 和 $x<2y$。第一式在 $x=p-h,y=q+2h$ 最紧，第二式在 $x=p+h,y=q-2h$ 最紧。对这两个角代入再整理，恰好得到上面的两条线性式。其他交点和中列由单调性覆盖。三个中列的真实补数分别是 $n-p$、$(n-h)-(p-h)$ 和 $(n+h)-(p+h)$，均为 $q$。因为 $q-2h$ 是素数，$q>1$。于是三个筛选中的最大和 $n+h$ 给出统一条件。这个论证包括 $h=0$，冻结类型量化的是各端点的素性。 \cite{source}
+\section{正步长及四类最小中心}
+若 $h>0$，两条线性式推出 $13h<3p$、$14h<3q$、$9h<n$，并使 $p-h>3$。三行都是奇素数，故 $2\mid h$。若 $3\nmid h$，三行遍历模 $3$ 的所有余类，其中一行必是大于 $3$ 的 $3$ 倍数。故 $6\mid h$。若 $n\le72$，只可能 $h=6$。排除 $27\le p\le36$ 后有 $p\ge37$，再由 $p+30<2q$ 和 $q$ 为奇数得到 $q\ge35$。唯一最小参数 $(37,35,6)$ 可直接验证。
+
+令 $a=\operatorname{minFac}(q)$，$j$ 为 $q$ 的素因子个数，计重数。由于 $6\mid h$ 且 $q+2h$ 是素数，$a\ge5$。于是 $a^j\le q<n+h<a^5$，所以 $1\le j\le4$。分类最小值及唯一见证如下。
+\[
+\begin{array}{c|r|c}
+j & n_{\min} & (p,q,h)\\ \hline
+1 & 78  & (37,41,6)\\
+2 & 72  & (37,35,6)\\
+3 & 226 & (101,125,12)\\
+4 & 998 & (373,625,24)
+\end{array}
+\]
+对于 $j=3,4$，若某个因子大于 $5$，则 $q\ge6\cdot5^{j-1}$。与窗口推出的 $3q+4h<2n$ 合用，在对应候选最小中心以内只需分别检查 $q=125,625$。四类有限检查在 Lean 内核中完成。独立枚举对 $n\le998$ 共找到 2281 组正步长输入，逐类核对各见证。 \cite{source}
+\section{从长等差数列构造不交网格}
+Green--Tao 定理给出足够长的素数等差数列。每隔 $B+1$ 项取一次，使公差 $d>B$。令 $w=5(k+1)$、$m=wk+k+1$，在长数列中选择
+\[
+p=a+id,\qquad q=a+(5m+1+j)d,\qquad 0\le i,j\le m.
+\]
+对固定 $0\le r\le k$，取 $i=wv$、$j=wk-wv+r$，$0\le v\le k$。中心和与 $v$ 无关，等于 $2a+(5m+1+wk+r)d$。相邻的左、右端中心均相隔 $wd$，大于四倍最大使用步长，故闭区间两两不交。所有候选都保持在所选素数数列中，实际步长可从 $d,2d,\ldots,(k+1)d$ 中分别选择。Lean 的有限构造与已经复编的 Green--Tao 输入分为两个入口。结论量化的是可选中心上的成组存在性。 \cite{source}
+\section{核验与归属}
+平台编译和 LECK 均通过冻结入口。此稿列为备选证明，公开采用版本来自另一贡献者。最小值、分类和成组构造属于本地加强，独立复编记录共有 23 项公理打印。使用锁定的绝对 \path{LEAN_PATH}，运行 \path{replay.sh} 可检查有限部分。传入 \path{gt} 并提供上游 checkout 时将按固定哈希复编 14 个依赖。 \cite{source}
+\par 参见冻结题面、归档源码和核验报告 \cite{source,verification,task,publication,input1}。
+\section{原 Lean 类型、实现和复编入口}
+下列片段将 Lean 符号转写为 ASCII。链接指向完整源码的相应行。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/lean/NeighborPrimeGridCriterion.lean#L8}{\path{NeighborPrimeGridCriterion}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.NeighborPrimeGridCriterion : (by
+  classical
+  exact forall  (n p q h : Nat), p+q = n  ->  h <= p  ->  2*h <= q  ->
+    let pair := fun N x y : Nat => x.Prime  /\  y.Prime  /\  x+y=N  /\  N < 3*x  /\  3*x < 2*N
+    let keep := fun N : Nat => (Finset.range N).filter fun x =>
+      x.Prime  /\  N < 3*x  /\  3*x < 2*N  /\  1 < N-x  /\  N < (N-x).minFac^5
+    ((pair (n-3*h) (p-h) (q-2*h)  /\  pair (n-2*h) p (q-2*h)  /\
+      pair (n-h) (p+h) (q-2*h)  /\  pair (n+h) (p-h) (q+2*h)  /\
+      pair (n+2*h) p (q+2*h)  /\  pair (n+3*h) (p+h) (q+2*h))  /\
+      (p  in  keep n  /\  p-h  in  keep (n-h)  /\  p+h  in  keep (n+h)))  <->
+      ((p-h).Prime  /\  p.Prime  /\  (p+h).Prime  /\  (q-2*h).Prime  /\  (q+2*h).Prime  /\
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/lean/NeighborGridSharp.lean#L128}{\path{sharp}}
+\begin{Verbatim}
+theorem sharp : IsLeast {n : Nat | exists  p q h, Admissible n p q h} 72 := by
+  refine <<37,35,6,attained>,?_>
+  rintro n <p,q,h,hs>
+  rcases le_total n 72 with hl|hr
+  * exact (initial hs hl).1.ge
+  exact hr
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/lean/NeighborGridPacking.lean#L97}{\path{packing_of_square}}
+\par\medskip 复编脚本见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/replay.sh}{\path{replay.sh}}. 使用 Lean 4.36.0 及锁定的 Mathlib。
+\par\smallskip Codex 根据本地源码和核验记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/NeighborPrimeGridCriterion/lean}{来源}.
+\bibitem{verification} 核验状态、冻结目标与源码指纹. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/evidence/verification.json}{来源}.
+\bibitem{task} 平台冻结题面. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-neighbor-prime-grid-criterion}{来源}.
+\bibitem{publication} 公开采用版本. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fbc0edec7ecfe3ab66b1373e17553ffd3939a185}{来源}.
+\bibitem{input1} Green and Tao, The primes contain arbitrarily long arithmetic progressions. \href{https://arxiv.org/abs/math/0404188}{来源}.
+\end{thebibliography}
+\end{document}

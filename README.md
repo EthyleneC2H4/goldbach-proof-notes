@@ -1,8 +1,17 @@
 # Lean proofs and bilingual notes
 
-**English** · [简体中文](README.zh-CN.md) · [Manifest](proofs.json) · [Research progress](#new-local-proofs-and-research-progress) · [Recheck a proof](#recheck-a-lean-proof)
+**English** · [简体中文](README.zh-CN.md) · [Manifest](proofs.json) · [Latest update](#latest-progress) · [Research progress](#new-local-proofs-and-research-progress) · [Recheck a proof](#recheck-a-lean-proof)
 
-The archive contains 87 entries, including 9 results published by the platform under EthyleneC2H4. The initial snapshot ends at the early G009 results. This update covers research from the remainder of G009 through G018. Each entry has Lean source and AMS proof notes in Chinese and English. The new notes trace the argument from hypotheses to Lean declarations and specify the scope of verification.
+The archive contains 91 entries, including 9 results published by the platform under EthyleneC2H4. Each entry has Lean source and AMS proof notes in Chinese and English. The notes distinguish platform verification, public adoption, local replay, and external computation.
+
+## Latest progress
+
+The workspace checkpoint is December 30, 2026, at 00:57 China Standard Time. This update adds three kernel-accepted alternative proofs and one sharp reference-trace result for 13 to 16 states. Each directory includes detailed notes and replay inputs. [Neighbor prime grid](NeighborPrimeGridCriterion/) · [Eventual integer costs](IntegerCostEventualPeriod/) · [Sharp optimal-ray onset](OptimalRayThreshold/) · [Reference-trace limits](TmGoldbachReferenceTraceLimits/)
+
+- The last 49 rows of BKLNW Table 8 and the upper part of its first row are linked to upstream Main. The remaining interval reduces to 224,000,001 integer endpoint tests. [Table 8 progress](BklnwTable8RowBounds/) · [Main reconstruction package](BklnwTable8RowBounds/checkpoints/main-link/)
+- The linked BMOR blanket tail starts at $6.4\cdot10^{11}$, with a tighter constant from $1.7\cdot10^{12}$. The small-modulus and variable-width tails use the same reconstructed dependency. The linked Li–Liu short-divisor bound starts at $10^{30}$. [Blanket tail](BmorThm11PsiBlanket/) · [Small moduli](BmorPsiPerQSmall/) · [Variable width](BmorVariableWidthSmoothing/) · [Short divisors](LiLiuRampFloor/)
+- External computation covers 17 rows of Büthe Table 1 through $8\cdot10^{14}$. The quotient-sieve check records 32 checkpoints and 34 extremal witnesses. The first-million square-root bound has a merged upstream split proposal. [Büthe Table 1](ButheTable1RowBounds/) · [Independent quotient checks](WeightedLegendrePrimeCounts/) · [Initial-million certificate](BmorThm19PsiSqrt/)
+- The two-step cycle entry now links the platform's separately adopted 17-state halting machine and the follow-up reference-trace result. [Two-step cycle](TmGoldbach17BlankSearch/)
 
 ## Browse by verification status
 
@@ -185,7 +194,7 @@ Local reduction with a verified upstream input · [Upstream publication](https:/
 Successive versions for the same target share a directory. Each note records its verified range, external computations or hypotheses, and submission outcome where applicable.
 
 <details>
-<summary>Independent proof with platform acceptance, superseded (3)</summary>
+<summary>Independent proof with platform acceptance, superseded (6)</summary>
 
 **[A Common-Divisor Bound for Squarefree Kloosterman Sums](SquarefreeKloostermanCommonDivisor/)**<br>
 [Lean](SquarefreeKloostermanCommonDivisor/lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean) · [English PDF](SquarefreeKloostermanCommonDivisor/proof.en.pdf) · [EN TeX](SquarefreeKloostermanCommonDivisor/latex/main.en.tex) · [中文 PDF](SquarefreeKloostermanCommonDivisor/proof.pdf) · [中文 TeX](SquarefreeKloostermanCommonDivisor/latex/main.tex)<br>
@@ -198,6 +207,18 @@ G016 · Independent proof with platform acceptance, superseded · [Upstream publ
 **[Goldbach Exceptions for a Moving Fourier Cutoff](RedMovingCutoffGoldbachExceptions/)**<br>
 [Lean](RedMovingCutoffGoldbachExceptions/lean/Conjectures/Goldbach/RedMovingCutoffGoldbachExceptions.lean) · [English PDF](RedMovingCutoffGoldbachExceptions/proof.en.pdf) · [EN TeX](RedMovingCutoffGoldbachExceptions/latex/main.en.tex) · [中文 PDF](RedMovingCutoffGoldbachExceptions/proof.pdf) · [中文 TeX](RedMovingCutoffGoldbachExceptions/latex/main.tex)<br>
 G016 · Independent proof with platform acceptance, superseded · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d3580173718b10e561f79bbb9183403471a752c8) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-moving-cutoff-goldbach-exceptions)
+
+**[The Neighbor Prime Grid Criterion and Sharp Centers](NeighborPrimeGridCriterion/)**<br>
+[Lean](NeighborPrimeGridCriterion/lean/NeighborPrimeGridCriterion.lean) · [English PDF](NeighborPrimeGridCriterion/proof.en.pdf) · [EN TeX](NeighborPrimeGridCriterion/latex/main.en.tex) · [中文 PDF](NeighborPrimeGridCriterion/proof.pdf) · [中文 TeX](NeighborPrimeGridCriterion/latex/main.tex)<br>
+G018 · Independent proof with platform acceptance, superseded · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fbc0edec7ecfe3ab66b1373e17553ffd3939a185) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-neighbor-prime-grid-criterion)
+
+**[Eventual Periodicity of Integer Costs and Its Sharp Onset](IntegerCostEventualPeriod/)**<br>
+[Lean](IntegerCostEventualPeriod/lean/IntegerCostEventualPeriod.lean) · [English PDF](IntegerCostEventualPeriod/proof.en.pdf) · [EN TeX](IntegerCostEventualPeriod/latex/main.en.tex) · [中文 PDF](IntegerCostEventualPeriod/proof.pdf) · [中文 TeX](IntegerCostEventualPeriod/latex/main.tex)<br>
+G018 · Independent proof with platform acceptance, superseded · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e32a81c6b08d5482ee2d009d1107fe2d9c6a0f) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-integer-cost-eventual-period)
+
+**[The Sharp Uniform Onset for Optimal Steps on a Three-Equation Ray](OptimalRayThreshold/)**<br>
+[Lean](OptimalRayThreshold/lean/OptimalRayThreshold.lean) · [English PDF](OptimalRayThreshold/proof.en.pdf) · [EN TeX](OptimalRayThreshold/latex/main.en.tex) · [中文 PDF](OptimalRayThreshold/proof.pdf) · [中文 TeX](OptimalRayThreshold/latex/main.tex)<br>
+G018 · Independent proof with platform acceptance, superseded · [Upstream publication](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/aef499ecf9079832d091fe15584d05b70e86322b) · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-optimal-ray-threshold)
 
 </details>
 
@@ -284,7 +305,7 @@ G018 · Complete proof of a proposed statement, locally checked · [Task](https:
 </details>
 
 <details>
-<summary>Verified partial result (9)</summary>
+<summary>Verified partial result (10)</summary>
 
 **[Li's S2 Lower Bound and the High-Modulus Input](WeakChenLi2026S2SieveLower/)**<br>
 [Lean](WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean) · [English PDF](WeakChenLi2026S2SieveLower/proof.en.pdf) · [EN TeX](WeakChenLi2026S2SieveLower/latex/main.en.tex) · [中文 PDF](WeakChenLi2026S2SieveLower/proof.pdf) · [中文 TeX](WeakChenLi2026S2SieveLower/latex/main.tex)<br>
@@ -322,12 +343,16 @@ G018 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks
 [Lean](TmGoldbach17BlankSearch/lean/Cycle17.lean) · [English PDF](TmGoldbach17BlankSearch/proof.en.pdf) · [EN TeX](TmGoldbach17BlankSearch/latex/main.en.tex) · [中文 PDF](TmGoldbach17BlankSearch/proof.pdf) · [中文 TeX](TmGoldbach17BlankSearch/latex/main.tex)<br>
 G018 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach17-blank-search)
 
+**[Sharp Reference-Trace Limits for 13 to 16 States](TmGoldbachReferenceTraceLimits/)**<br>
+[Lean](TmGoldbachReferenceTraceLimits/lean/TraceFinal.lean) · [English PDF](TmGoldbachReferenceTraceLimits/proof.en.pdf) · [EN TeX](TmGoldbachReferenceTraceLimits/latex/main.en.tex) · [中文 PDF](TmGoldbachReferenceTraceLimits/proof.pdf) · [中文 TeX](TmGoldbachReferenceTraceLimits/latex/main.tex)<br>
+G018 · Verified partial result · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach16-blank-search)
+
 </details>
 
 <details>
 <summary>Finite range with recorded computation and formal checks (4)</summary>
 
-**[Büthe Table 1: Jump-Point Reduction and the First Sixteen Rows](ButheTable1RowBounds/)**<br>
+**[Büthe Table 1: Jump-Point Reduction and the First Seventeen Rows](ButheTable1RowBounds/)**<br>
 [Lean](ButheTable1RowBounds/lean/TableReduction.lean) · [English PDF](ButheTable1RowBounds/proof.en.pdf) · [EN TeX](ButheTable1RowBounds/latex/main.en.tex) · [中文 PDF](ButheTable1RowBounds/proof.pdf) · [中文 TeX](ButheTable1RowBounds/latex/main.tex)<br>
 G018 · Finite range with recorded computation and formal checks · [Task](https://www.goldbach.tech/api/v1/tasks/L-goldbach-buthe-table1-row-bounds)
 

@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Sharp Uniform Onset for Optimal Steps on a Three-Equation Ray}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Sharp Uniform Onset for Optimal Steps on a Three-Equation Ray},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Optimal steps and a universal onset}
+Let the columns of $A$ have rank three over the rationals, with integer entries. A positive integer $d$ divides every three-column minor, and every absolute minor is at most $dB$, where $B\ge1$. Let $b=Ax$ for a nonnegative integer vector $x$, and define
+\[
+ f(t)=\min\{w\cdot y:y\in\NN^V,\ Ay=tb\}.
+\]
+A positive $h$ is optimal when $f(h)t\le f(t)h$ for every $t$. The submitted theorem gives an optimal $h\le B$ and, for every optimal step,
+\[
+ t\ge(B-1)(B-2)\quad\Longrightarrow\quad f(t+h)=f(t)+f(h).
+\]
+Subtraction in the bound is truncated on the naturals. The universal onset is sharp. The zero target has cost zero, so the proof below takes $b\ne0$. \cite{source}
+\section{Projecting columns without losing integer steps}
+Choose columns $X,Y$ with $R=\det(b,X,Y)\ne0$. Among integer covectors $c$ such that $d\mid c\cdot A_i$ for all $i$, take one with the smallest positive $\lambda=c\cdot b$. A cross product supplies a positive candidate. Euclidean division on its value at $b$ gives $\lambda\mid\det(b,A_i,A_j)$, and $d\mid\lambda$. Write $m=\lambda/d$ and
+\[
+ W(v)=(\det(b,X,v),\det(b,Y,v)),\qquad g(v)=c\cdot v .
+\]
+For $D(u,v)=\det_2(W(u),W(v))$, the determinant identities are
+\[
+\begin{aligned}
+D(u,v)&=R\det(b,u,v),\\
+D(u,v)g(w)-D(u,w)g(v)+D(v,w)g(u)&=R\lambda\det(u,v,w).
+\end{aligned}
+\]
+Expand a feasible vector into labeled column copies. Add one spare copy of every column to the ambient set, ensuring the planar rank hypothesis. The accepted planar gain bound then gives $|\sum_i g(A_i)/d|\le B$ for a minimal nonempty zero-projection block.
+
+From a positive-size feasible set choose a smallest subset $U$ summing to some positive integer multiple $kb$. No proper nonempty subset sums to an integer multiple of $b$: for a nonpositive multiple its complement would be a smaller positive block. A zero-projection subset whose normalized gain is zero modulo $m$ would sum to such a multiple, by the projection-recovery identity. On removing a minimal zero-projection block, the residue of the current full subset disappears from the set of residues of remaining nonempty zero-projection subsets. Otherwise the complement of a representative would be a forbidden ray block. So at most $m$ removals are possible. They give $mk\le mB$ and hence $k\le B$. This is the integer split in \path{ray_piece}. \cite{source}
+\section{Extending the recurrence to all optimal steps}
+A finite Dickson cover gives an attained minimum unit cost. Splitting an optimal feasible vector yields $t=u+v$, $1\le v\le B$, and $f(t)=f(u)+f(v)$. When the original size is optimal, both positive pieces are optimal as well, so one can first choose $1\le h\le B$.
+
+For this $h$, track strict residue records of $g_h(t)=hf(t)-tf(h)$. A cost-preserving split of a record leaves another record $u$, and its removed size $v$ cannot be $h$. Backtracking removes at least one residue achievable within the current budget. Use $K=B-1$ for $h=B$ and $K=B$ otherwise. The record size is at most $(h-1)K$. Failure of the recurrence at $n$ would make $n+h$ a record, giving $n<(h-1)(K-1)\le(B-1)(B-2)$. Finally, split any larger optimal step into two smaller optimal steps and apply strong induction. Composing the two recurrences keeps the same onset. \cite{source}
+\section{Sharpness and validation}
+For $B\ge3$, take $h=B-1$ and the five columns $e_1,h e_1,(h+1)e_1,e_2,e_3$. Only the first column costs one, and the target is $e_1$. The minors meet the bound with $d=1$, and $f(h)=0$. At $t_*=h(h-1)-1$, zero cost would give $t_*=h(u+v)+v$ with $u+v<h-1$, but reduction modulo $h$ forces $h\mid v+1$. The cost at $t_*+h$ is zero, proving that the universal onset cannot start one step earlier.
+
+The frozen entry passed platform LECK and was placed in the alternative archive. The local audit checked its exact statement and 51 axiom reports against one pinned planar gain module. The 52,943 comparisons in 130 finite systems are independent cross-checks of the onset. \cite{source}
+The planar gain input and platform records appear in \cite{input1,task,publication}.
+\section{Lean statements, implementation and replay}
+The excerpts render Lean symbols in ASCII and link to their original source lines.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/lean/OptimalRayThreshold.lean#L431}{\path{ray_piece}}
+\begin{Verbatim}
+lemma ray_piece (x : V  ->  Nat) (hb : b != 0) (hx : act A x = b)
+    (hr : exists  i j k, det (A i) (A j) (A k) != 0)
+    (hd : 0 < d) (hA : forall  i j k, d  dvd  det (A i) (A j) (A k)  /\
+      |det (A i) (A j) (A k)| <= d * B)
+    (y : V  ->  Nat) (hn : 0 < t) (hy : act A y = t  *  b) :
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/lean/OptimalRayThreshold.lean#L777}{\path{all_periods}}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/lean/OptimalRayThreshold.lean#L942}{\path{necessary}}
+\par\medskip Replay script \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/replay.sh}{\path{replay.sh}}. Use Lean 4.36.0 and the pinned Mathlib.
+\par\smallskip Codex prepared this note from the local Lean sources and verification records.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean sources. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/OptimalRayThreshold/lean}{Source}.
+\bibitem{verification} Verification, frozen statement and source fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/evidence/verification.json}{Source}.
+\bibitem{task} Frozen task. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-optimal-ray-threshold}{Source}.
+\bibitem{publication} Published platform proof. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/aef499ecf9079832d091fe15584d05b70e86322b}{Source}.
+\bibitem{input1} Accepted planar gain bound. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6d70ea769b2dc38a08574694bafdca40ffb976a6}{Source}.
+\end{thebibliography}
+\end{document}

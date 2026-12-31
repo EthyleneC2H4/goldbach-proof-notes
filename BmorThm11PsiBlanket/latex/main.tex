@@ -27,8 +27,13 @@
 比较完备 $L$ 函数在 $2$ 与 $-1$ 的对数导数，消去 Hadamard 分解的常量。对低零点得到权 $3/(2(|\rho|^2+2))$ 的有限和估计，并从导子上界扣除 $2,3,5$ 的对应贡献。对 $|\Im\rho|\le16$，以 $1/r\le1/16+2.91(3/2)/(r^2+2)$ 转换到显式公式所需的权。常数项与高零点分部求和的边界抵消。
 
 选择平滑宽度 $\min(4\varphi(q)/\sqrt x,1/128)$，对纯实不等式保留舍入和严格余量。\path{CombinedEstimate} 将尾界与三条有限输入合并。中模数外部计算从 $10^9$ 至 $8\cdot10^9$ 覆盖 9895 个模数，再对 $8\cdot10^9$ 至 $1.7\cdot10^{12}$ 检查全部 30,394,112 个互素类。 \cite{source,provenance}
+
+\section{解析尾段的已验收上游接合}
+\path{JointMain.lean} 将前述 Poisson 和显式公式的非零条件接入平台 \path{Main} 的 \path{LFunction_ne_zero_of_half_lt_re}。\path{large} 对全部 $3\le q\le10000$ 的互素类，在 $x\ge640000000000$ 直接证明 $D(x;q,a)<x/(840\log x)$。\path{sharper} 在 $x\ge1700000000000$ 直接证明 $D<x/(1240\log x)$。
+
+对覆盖界本身，\path{medium_iff} 在给出小模数界后，将原全域陈述等价地变成只检查 $106\le q\le10000$ 和 $8\cdot10^9\le x<6.4\cdot10^{11}$。这个等价是把大参数尾部和小模数支路分别接回原量词，所以低端校验不需要重做解析部分。整数程序已有中模数覆盖记录，有限输入进入内核的接口由 \path{from_bounded} 保留。 \cite{update1,updref1}
 \section{适用范围与核验状态}
-解析推导、有限区间蕴含关系和外部数值核验分别有证据。统一 $1/1240$ 的全过程同时依赖非零性及有限检查接口。 \cite{provenance}
+解析尾段已在重建的上游依赖中复编。全域覆盖界还使用小模数输入与剩余中模数区间的有限证书。外部计算及内核覆盖的范围分别由归档记录给出。 \cite{provenance}
 冻结题面见 \cite{task1}。
 数学来源及复用记录见 \cite{ref1}。
 \section{Lean 声明与核验线索}
@@ -87,5 +92,7 @@ theorem joined (h : Nonvanishing) (v : FiniteInputs) : Strong := by
 \bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
 \bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-1-psi-blanket}{来源}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{来源}.
+\bibitem{update1} \path{checkpoints/main-link/lean/JointMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm11PsiBlanket/checkpoints/main-link/lean/JointMain.lean}{来源}.
+\bibitem{updref1} Main reconstruction package. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/BklnwTable8RowBounds/checkpoints/main-link}{来源}.
 \end{thebibliography}
 \end{document}

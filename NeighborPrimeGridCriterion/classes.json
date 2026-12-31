@@ -1,0 +1,64 @@
+{
+  "max_n": 998,
+  "positive_step": true,
+  "fields": [
+    "n",
+    "p",
+    "q",
+    "h"
+  ],
+  "classes": {
+    "1": {
+      "grids": 953,
+      "centers": 319,
+      "least": 78,
+      "at_minimum": [
+        [
+          78,
+          37,
+          41,
+          6
+        ]
+      ]
+    },
+    "2": {
+      "grids": 1091,
+      "centers": 327,
+      "least": 72,
+      "at_minimum": [
+        [
+          72,
+          37,
+          35,
+          6
+        ]
+      ]
+    },
+    "3": {
+      "grids": 236,
+      "centers": 140,
+      "least": 226,
+      "at_minimum": [
+        [
+          226,
+          101,
+          125,
+          12
+        ]
+      ]
+    },
+    "4": {
+      "grids": 1,
+      "centers": 1,
+      "least": 998,
+      "at_minimum": [
+        [
+          998,
+          373,
+          625,
+          24
+        ]
+      ]
+    }
+  }
+}

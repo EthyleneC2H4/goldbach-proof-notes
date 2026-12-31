@@ -1639,8 +1639,8 @@
       "evidence_records": [
         "local-results/G018/verified/Tables/Buthe/README.md"
       ],
-      "title": "Büthe 表 1 的跳点归约与前十六行",
-      "title_en": "Büthe Table 1: Jump-Point Reduction and the First Sixteen Rows",
+      "title": "Büthe 表 1 的跳点归约与前十七行",
+      "title_en": "Büthe Table 1: Jump-Point Reduction and the First Seventeen Rows",
       "status": "有限区间成果，附计算及形式化核验",
       "status_en": "Finite range with recorded computation and formal checks",
       "sources": {
@@ -1665,14 +1665,15 @@
         "evidence/table/bounds.cpp": "0a2b7ef0b138e1619567f809b929d309892901b8a3dd049a55be3c9ecec50dd0",
         "evidence/table/combine.py": "f23f0ecc3e8a3dc16fe6888f662580d200fd700b35aae13ef5e10860fa70666d",
         "evidence/table/compact.cpp": "ef875d55169803ef65f11af59cfad5311641aefad4df69fb6527104425aa552e",
-        "evidence/table/enclosures.csv": "5002c73077ec760cf3c82e13dda4b6146ed4837fed3cf17cd45fb26ac7b1ab07",
+        "evidence/table/enclosures.csv": "39fc7bb58dfc175c8915444d2b3865bab68554680713cd2e6cda37d6830fb022",
         "evidence/table/quick.cpp": "53f3f93703485571bd435e58d33beba656a280da2dbf9e28d4b25918c0d19009",
         "evidence/table/relative.cpp": "619bc9ef9731b63c7b519abac596c11eaf0cb9082761843d659ec0a6bbc7fa67",
-        "evidence/table/report.py": "8c10eb0823f1a981005087e606ee754aa5e910339acfb0581c35596a0b17d250",
+        "evidence/table/report.py": "8c84380c43cab9d00dfe6a5343c595f66a5637517570445b7771423246c3266a",
         "evidence/table/split-plan.txt": "aea6a55e1048bf3d2530020577f87678b2062a8f0940669bcd569a569efdc0db",
         "evidence/table/strip.cpp": "0e4737b62ab95bdafbf5fa9fb77b066ab984d0cc59d7b7767055829364892f2e",
         "evidence/table/walk.cpp": "59e88fddfafee243f2f74a13bb13af44ccbc6929ef89cd2facf827e9cf86d1a8"
-      }
+      },
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "BuchstabPairBReduction",
@@ -1841,7 +1842,9 @@
       "upstream_revision": "2acb4e63a76c7e901ea934a591cef0d11cb6e64a",
       "archive_replay": false,
       "note": "krysta1-maii",
-      "support": [],
+      "support": [
+        "BklnwTable8RowBounds"
+      ],
       "references": [
         [
           "Bennett, Martin, O'Bryant and Rechnitzer",
@@ -1850,7 +1853,8 @@
       ],
       "evidence_records": [
         "local-results/G018/verified/BMOR/Small/README.md",
-        "local-results/G018/verified/BMOR/Small/outcome.json"
+        "local-results/G018/verified/BMOR/Small/outcome.json",
+        "local-results/G018/verified/Linked/logs/JointMain.log"
       ],
       "title": "BMOR 小模数误差的严格有限段及闭合入口",
       "title_en": "The BMOR Small-Modulus Bound: Certified Ranges and the Full Entry",
@@ -2167,7 +2171,8 @@
         "lean/Conjectures/Goldbach/BmorPsiPerQSmall/Tip20.lean": "local-results/G018/verified/BMOR/Small/submit-ea6a592e773e.zip:lean/Conjectures/Goldbach/BmorPsiPerQSmall/Tip20.lean",
         "lean/Conjectures/Goldbach/BmorPsiPerQSmall/Tip24.lean": "local-results/G018/verified/BMOR/Small/submit-ea6a592e773e.zip:lean/Conjectures/Goldbach/BmorPsiPerQSmall/Tip24.lean",
         "lean/Conjectures/Goldbach/BmorPsiPerQSmall/Tip28.lean": "local-results/G018/verified/BMOR/Small/submit-ea6a592e773e.zip:lean/Conjectures/Goldbach/BmorPsiPerQSmall/Tip28.lean",
-        "lean/Conjectures/Goldbach/BmorPsiPerQSmall/Transport.lean": "local-results/G018/verified/BMOR/Small/submit-ea6a592e773e.zip:lean/Conjectures/Goldbach/BmorPsiPerQSmall/Transport.lean"
+        "lean/Conjectures/Goldbach/BmorPsiPerQSmall/Transport.lean": "local-results/G018/verified/BMOR/Small/submit-ea6a592e773e.zip:lean/Conjectures/Goldbach/BmorPsiPerQSmall/Transport.lean",
+        "checkpoints/main-link/lean/JointMain.lean": "local-results/G018/verified/Linked/lean/JointMain.lean"
       },
       "other_artifacts": {
         "checkpoints/review/lean/EntryCheck.lean": "26c1589e559eccfe97c5348ba17239357b6053359ede2ec82dcb90628b25dc98",
@@ -2222,8 +2227,11 @@
         "checkpoints/wheel/lean/TestLink.lean": "547a0246e918e90735e5d1aaa39d0d052c6108e9f709ea5604285c781342654d",
         "checkpoints/wheel/lean/Words.lean": "808d99c5748eed9f7e758395e58c4698ef3a934a376a4487856a163546a75ddc",
         "evidence/audit/SHA256SUMS": "897ea7c8e32598f1f4c1cd8a845d3b1f4f5938310b1effe097ed4bfa06520058",
-        "evidence/audit/order.csv": "f1124cedfff20e02025cb10c6ef628ab4fa991ace5bafbb1cd7c119bf91f0cf0"
-      }
+        "evidence/audit/order.csv": "f1124cedfff20e02025cb10c6ef628ab4fa991ace5bafbb1cd7c119bf91f0cf0",
+        "checkpoints/main-link/lean/JointMain.lean": "d34812c18033304bb9be43714b8d5f9293b6839257bfef610aa96e1f3bba30da"
+      },
+      "main_link_revision": "9222c56ac1e84a1a0962626ceab6ed5ad2910d86",
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "BmorThm11PsiBlanket",
@@ -2242,7 +2250,9 @@
       "upstream_revision": "2acb4e63a76c7e901ea934a591cef0d11cb6e64a",
       "archive_replay": false,
       "note": "",
-      "support": [],
+      "support": [
+        "BklnwTable8RowBounds"
+      ],
       "references": [
         [
           "Bennett, Martin, O'Bryant and Rechnitzer",
@@ -2251,7 +2261,8 @@
       ],
       "evidence_records": [
         "local-results/G018/verified/BMOR/Joint/README.md",
-        "local-results/G018/verified/BMOR/Poisson/README.md"
+        "local-results/G018/verified/BMOR/Poisson/README.md",
+        "local-results/G018/verified/Linked/logs/JointMain.log"
       ],
       "title": "BMOR 覆盖界的解析尾段与中模数拼接",
       "title_en": "The BMOR Blanket Bound and Its Finite-to-Analytic Joins",
@@ -2283,7 +2294,8 @@
         "lean/Conjectures/Goldbach/BmorPsiPerQSmall/Intervals.lean": "local-results/G018/verified/BMOR/Poisson/lean/Conjectures/Goldbach/BmorPsiPerQSmall/Intervals.lean",
         "lean/Conjectures/Goldbach/BmorPsiPerQSmall/LowZeros.lean": "local-results/G018/verified/BMOR/Poisson/lean/Conjectures/Goldbach/BmorPsiPerQSmall/LowZeros.lean",
         "lean/Conjectures/Goldbach/BmorPsiPerQSmall/Poisson.lean": "local-results/G018/verified/BMOR/Poisson/lean/Conjectures/Goldbach/BmorPsiPerQSmall/Poisson.lean",
-        "lean/FiniteBridge.lean": "local-results/G018/verified/BMOR/Poisson/lean/FiniteBridge.lean"
+        "lean/FiniteBridge.lean": "local-results/G018/verified/BMOR/Poisson/lean/FiniteBridge.lean",
+        "checkpoints/main-link/lean/JointMain.lean": "local-results/G018/verified/Linked/lean/JointMain.lean"
       },
       "other_artifacts": {
         "evidence/finite/medium/audit.cpp": "f38642ecb09e7de1c8dbd2e2af1b4a95245d7f2828a7d27468c92aa2b896aa3c",
@@ -2291,8 +2303,11 @@
         "evidence/finite/medium/range.cpp": "2c2bc117da4b1f4ed2fe12e535723d141a3e1a8743169ad8e9f8840b236854e4",
         "evidence/finite/medium/summary.py": "d533c03600abcf91bb6f270f34e1243598f58eccd7b07b04277642b857d02e61",
         "evidence/finite/medium/verify_state.py": "2d6c3330071ca87e481bf1a826eea43b861874194da5632721a5999df666e204",
-        "evidence/finite/status.txt": "55de8c2dd550d53583426d18aa5e7ba2f5bce8ecb2558dba2d69d11c8d8d4972"
-      }
+        "evidence/finite/status.txt": "55de8c2dd550d53583426d18aa5e7ba2f5bce8ecb2558dba2d69d11c8d8d4972",
+        "checkpoints/main-link/lean/JointMain.lean": "d34812c18033304bb9be43714b8d5f9293b6839257bfef610aa96e1f3bba30da"
+      },
+      "main_link_revision": "9222c56ac1e84a1a0962626ceab6ed5ad2910d86",
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "BmorThm19PsiSqrt",
@@ -2851,7 +2866,10 @@
         "evidence/wide/ramp/ap/resolve.cpp": "208944a00f609d6e10eb855b557d1e5a9e8306081a3ab44820c52b55194a6522",
         "evidence/wide/ramp/ap/tail.cpp": "a660f92267bf1ad7e1a9ef7f6c0fcf34f899cb45e3489df1b0fa666bc2135963",
         "evidence/wide/replay.sh": "d0b758f0ef0b3514fc01543aea06683c1c0cabe4dcef2fa3d3c310c9c2e6e150"
-      }
+      },
+      "catalogue_merge": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/cc41741d34c91919c54e93f6ba07e6024aa295c7",
+      "catalogue_proposal": "https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14359",
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "BmorVariableWidthSmoothing",
@@ -2868,7 +2886,9 @@
       "upstream_revision": "2acb4e63a76c7e901ea934a591cef0d11cb6e64a",
       "archive_replay": false,
       "note": "",
-      "support": [],
+      "support": [
+        "BklnwTable8RowBounds"
+      ],
       "references": [
         [
           "Bennett, Martin, O'Bryant and Rechnitzer",
@@ -2876,7 +2896,8 @@
         ]
       ],
       "evidence_records": [
-        "local-results/G018/verified/BMOR/Lean/README.md"
+        "local-results/G018/verified/BMOR/Lean/README.md",
+        "local-results/G018/verified/Linked/logs/MainTail.log"
       ],
       "title": "可变平滑宽度的算术级数误差界",
       "title_en": "A Progression Error Bound with Variable Smoothing Width",
@@ -2900,9 +2921,14 @@
         "lean/Flexible.lean": "local-results/G018/verified/BMOR/Lean/Flexible.lean",
         "lean/GmBridge.lean": "local-results/G018/verified/BMOR/Lean/GmBridge.lean",
         "lean/Packed.lean": "local-results/G018/verified/BMOR/Lean/Packed.lean",
-        "lean/TwoResults.lean": "local-results/G018/verified/BMOR/Lean/TwoResults.lean"
+        "lean/TwoResults.lean": "local-results/G018/verified/BMOR/Lean/TwoResults.lean",
+        "checkpoints/main-link/lean/MainTail.lean": "local-results/G018/verified/Linked/lean/MainTail.lean"
       },
-      "other_artifacts": {}
+      "other_artifacts": {
+        "checkpoints/main-link/lean/MainTail.lean": "8b3d2e7faaeea17a275dd23d57e1b46ccc3e9907fe6a61f5f82318edd9ce30e4"
+      },
+      "main_link_revision": "9222c56ac1e84a1a0962626ceab6ed5ad2910d86",
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "LiLiuRampFloor",
@@ -2922,10 +2948,13 @@
       "upstream_revision": "2acb4e63a76c7e901ea934a591cef0d11cb6e64a",
       "archive_replay": false,
       "note": "xiao-qiu-qiu",
-      "support": [],
+      "support": [
+        "BklnwTable8RowBounds"
+      ],
       "references": [],
       "evidence_records": [
-        "local-results/G018/verified/Ramp/README.md"
+        "local-results/G018/verified/Ramp/README.md",
+        "local-results/G018/verified/Linked/logs/RampMain.log"
       ],
       "title": "李–刘短除数斜坡的主项下界",
       "title_en": "The Main Term in the Li–Liu Short-Divisor Ramp",
@@ -2951,7 +2980,8 @@
         "lean/RampCore.lean": "local-results/G018/verified/Ramp/RampCore.lean",
         "lean/RampSmall.lean": "local-results/G018/verified/Ramp/RampSmall.lean",
         "lean/RampTail.lean": "local-results/G018/verified/Ramp/RampTail.lean",
-        "lean/RampUniform.lean": "local-results/G018/verified/Ramp/RampUniform.lean"
+        "lean/RampUniform.lean": "local-results/G018/verified/Ramp/RampUniform.lean",
+        "checkpoints/main-link/lean/RampMain.lean": "local-results/G018/verified/Linked/lean/RampMain.lean"
       },
       "other_artifacts": {
         "evidence/calculation/base.cpp": "efc01765fc30caec36b0414830b5e8bffb577668677277c0d26f276a14017c84",
@@ -2961,8 +2991,11 @@
         "evidence/calculation/grid.cpp": "8fd48bd90155470441ef454b295dc86b35568b9edd6b89dce9a11896bad14423",
         "evidence/calculation/log.inc": "3e21d763a0c3aa9170de920d06e40546f6c8d1a3e4e05c2c885753fb506045f3",
         "evidence/calculation/spectral/far.cpp": "a56c18d5fb747d703ae44fd5e0151db8ba4781117286e28f10b5cc38fadd4e24",
-        "evidence/calculation/spectral/main.cpp": "3e0bfeca261f4ee8997fd0b5085e0fe68e24853e5f3ab4186d2dfc6bc9c65cee"
-      }
+        "evidence/calculation/spectral/main.cpp": "3e0bfeca261f4ee8997fd0b5085e0fe68e24853e5f3ab4186d2dfc6bc9c65cee",
+        "checkpoints/main-link/lean/RampMain.lean": "8c1120d6b78fe5fa0e6ec6f7bd6bfa4d09b964d1a153bfabbd5e5e5a28b38d5a"
+      },
+      "main_link_revision": "9222c56ac1e84a1a0962626ceab6ed5ad2910d86",
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "BklnwTable8RowBounds",
@@ -2992,7 +3025,9 @@
       ],
       "evidence_records": [
         "local-results/G018/verified/Tables/Disks/README.md",
-        "local-results/G018/verified/Tables/Phases/README.md"
+        "local-results/G018/verified/Tables/Phases/README.md",
+        "local-results/G018/verified/Linked/verification.json",
+        "local-results/G018/verified/Linked/logs/reconstruction.log"
       ],
       "title": "BKLNW 表 8 的零点圆盘证书与后四十九行",
       "title_en": "BKLNW Table 8: Zero Disks and the Last Forty-Nine Rows",
@@ -3128,7 +3163,23 @@
         "lean/Zeta/EulerMaclaurin/Continuation.lean": "local-results/G018/verified/Tables/Disks/lean/Zeta/EulerMaclaurin/Continuation.lean",
         "lean/Zeta/EulerMaclaurin/ErrorBound.lean": "local-results/G018/verified/Tables/Disks/lean/Zeta/EulerMaclaurin/ErrorBound.lean",
         "lean/Zeta/Summation/Basic.lean": "local-results/G018/verified/Tables/Disks/lean/Zeta/Summation/Basic.lean",
-        "lean/Zeta/Summation/Complex.lean": "local-results/G018/verified/Tables/Disks/lean/Zeta/Summation/Complex.lean"
+        "lean/Zeta/Summation/Complex.lean": "local-results/G018/verified/Tables/Disks/lean/Zeta/Summation/Complex.lean",
+        "checkpoints/main-link/lean/Entry.lean": "local-results/G018/verified/Linked/lean/Entry.lean",
+        "checkpoints/main-link/lean/IntegerSamples.lean": "local-results/G018/verified/Linked/lean/IntegerSamples.lean",
+        "checkpoints/main-link/lean/JointMain.lean": "local-results/G018/verified/Linked/lean/JointMain.lean",
+        "checkpoints/main-link/lean/MainBridge.lean": "local-results/G018/verified/Linked/lean/MainBridge.lean",
+        "checkpoints/main-link/lean/MainTail.lean": "local-results/G018/verified/Linked/lean/MainTail.lean",
+        "checkpoints/main-link/lean/ProofSuite.lean": "local-results/G018/verified/Linked/lean/ProofSuite.lean",
+        "checkpoints/main-link/lean/RampMain.lean": "local-results/G018/verified/Linked/lean/RampMain.lean",
+        "checkpoints/main-link/lean/Slope.lean": "local-results/G018/verified/Linked/lean/Slope.lean",
+        "checkpoints/main-link/lean/TableBoth.lean": "local-results/G018/verified/Linked/lean/TableBoth.lean",
+        "checkpoints/main-link/lean/TableMain.lean": "local-results/G018/verified/Linked/lean/TableMain.lean",
+        "checkpoints/main-link/assemble.py": "local-results/G018/verified/Linked/assemble.py",
+        "checkpoints/main-link/assembly.json": "local-results/G018/verified/Linked/assembly.json",
+        "checkpoints/main-link/names.json": "local-results/G018/verified/Linked/names.json",
+        "checkpoints/main-link/sources.json": "local-results/G018/verified/Linked/sources.json",
+        "checkpoints/main-link/success.json": "local-results/G018/verified/Linked/success.json",
+        "checkpoints/main-link/verification.json": "local-results/G018/verified/Linked/verification.json"
       },
       "other_artifacts": {
         "checkpoints/signed-phases/lean/BklnwTableReduction.lean": "0f8b790ba6f01664652a3d12c90fac1f97e5a3bd3d00498d313238472fd99b78",
@@ -3150,8 +3201,26 @@
         "evidence/phases/gains.py": "5f1098401682dd08686c48c972223242995f581948a56f3a3380f8ef660c6e50",
         "evidence/phases/genzeros.py": "de6eb99864363602d59275cc4231e1c9757a897c2df3bc32475b73b099bf89af",
         "evidence/phases/phase.cpp": "5f5126c2c0e366787b3c93b34f3b032b4a20d22db1565a85af85c623721816d2",
-        "evidence/phases/verify_signs.py": "e4798eb44ff616e942ec8f457b8dfaa553c814458cfb1f7c39b1d59a0507aac2"
-      }
+        "evidence/phases/verify_signs.py": "e4798eb44ff616e942ec8f457b8dfaa553c814458cfb1f7c39b1d59a0507aac2",
+        "checkpoints/main-link/lean/Entry.lean": "31a8a647d24aa9f3372dd8d912f19c11363b491aae19a786495bf81c5a5a6dde",
+        "checkpoints/main-link/lean/IntegerSamples.lean": "4f93a651b1b22359337a818ddb0df7fa5d4ee69ba25b3fdd26f6c3cdf54e958f",
+        "checkpoints/main-link/lean/JointMain.lean": "d34812c18033304bb9be43714b8d5f9293b6839257bfef610aa96e1f3bba30da",
+        "checkpoints/main-link/lean/MainBridge.lean": "0fa1227ccaf98a26842602ca248f5eb9edd48e7e068f1032783b4bd2927c90ea",
+        "checkpoints/main-link/lean/MainTail.lean": "8b3d2e7faaeea17a275dd23d57e1b46ccc3e9907fe6a61f5f82318edd9ce30e4",
+        "checkpoints/main-link/lean/ProofSuite.lean": "7953e7fe8c114b1d2e40eb97dd2184c4773cab53608d04187c6f26fc62a04413",
+        "checkpoints/main-link/lean/RampMain.lean": "8c1120d6b78fe5fa0e6ec6f7bd6bfa4d09b964d1a153bfabbd5e5e5a28b38d5a",
+        "checkpoints/main-link/lean/Slope.lean": "4c9b0df3088d02404056925db7e9f77e4b0e9e38e5bba13e99b7ed6bbe5c7b72",
+        "checkpoints/main-link/lean/TableBoth.lean": "f4f0574b720767da7f1f591897575347d95ab67edda2da53f59b1895ff66ea5b",
+        "checkpoints/main-link/lean/TableMain.lean": "ba8bf1ecda1ff1841577b8fd53656bb90c42b2ae304b0b202bb496a7981d87a0",
+        "checkpoints/main-link/assemble.py": "c318b0f4497d18b317b0385933d4d1c69fca200e2fd60f885d00f5bb9659e940",
+        "checkpoints/main-link/assembly.json": "224519731da36eedaf730306ae5ed6a9fb97abe8b383fbd690cbf88d2fcb97f3",
+        "checkpoints/main-link/names.json": "cff7dc0e52fe1973531d860f0cb1c77d0c4705f94002cfc541c12d416f31e03b",
+        "checkpoints/main-link/sources.json": "138a3738ca7cbc288743334210317a14dd073c665b6add86eb9fd0068df4dfa2",
+        "checkpoints/main-link/success.json": "a8aa13cfc8833fbc3cb04d599e693038a3754572ead9da115298ba143a71f567",
+        "checkpoints/main-link/verification.json": "9ce035c7cad2b470c16e8769d7b8c783e5d3503c6f51d676b9ebc6f8f59b231c"
+      },
+      "main_link_revision": "9222c56ac1e84a1a0962626ceab6ed5ad2910d86",
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "B12FrozenWideLambdaCorrection",
@@ -4573,12 +4642,14 @@
       "tasks": [
         "https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach17-blank-search"
       ],
-      "publication": "",
+      "publication": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/18907f35d5d7f9b31c3ae4941987166c03a012dc",
       "revision": "",
       "upstream_revision": "2acb4e63a76c7e901ea934a591cef0d11cb6e64a",
       "archive_replay": false,
-      "note": "",
-      "support": [],
+      "note": "dukedomlyx published the true-halting construction",
+      "support": [
+        "TmGoldbachReferenceTraceLimits"
+      ],
       "references": [
         [
           "18-state predecessor",
@@ -4616,7 +4687,8 @@
         "evidence/machine/first.csv": "4d8d64bfb3bba206980a62f1ecc85377811fec21cdcdb6ab42615e16d811cba9",
         "evidence/machine/machine.txt": "9c4a89848a21204ec0e7e8757db4d3747182b676e714c187cef5cee91ebc73b4",
         "evidence/machine/verify.py": "b79d479e9f477391cd663607413c3d8cfca49e3f59a36edc17829f4e8b86cc13"
-      }
+      },
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
     },
     {
       "name": "WeightedLegendrePrimeCounts",
@@ -4634,7 +4706,9 @@
       "support": [],
       "references": [],
       "evidence_records": [
-        "local-results/G018/verified/Independent/README.md"
+        "local-results/G018/verified/Independent/README.md",
+        "local-results/G018/verified/Independent/aggregate/totals.log",
+        "local-results/G018/verified/Independent/aggregate/site-check.log"
       ],
       "title": "商值递推独立核验素数计数和切比雪夫函数",
       "title_en": "An Independent Quotient Recurrence for Prime Counts and Chebyshev Functions",
@@ -4651,14 +4725,301 @@
         "evidence/computations/aggregate/sites.py": "local-results/G018/verified/Independent/aggregate/sites.py",
         "evidence/computations/buthe/enclosures.csv": "local-results/G018/verified/Independent/buthe/enclosures.csv",
         "lean/WeightedLegendre.lean": "local-results/G018/verified/Independent/aggregate/WeightedLegendre.lean",
-        "lean/Widths.lean": "local-results/G018/verified/Independent/safety/Widths.lean"
+        "lean/Widths.lean": "local-results/G018/verified/Independent/safety/Widths.lean",
+        "evidence/computations/aggregate/intersections.json": "local-results/G018/verified/Independent/aggregate/intersections.json",
+        "evidence/computations/aggregate/witnesses.json": "local-results/G018/verified/Independent/aggregate/witnesses.json"
       },
       "other_artifacts": {
-        "evidence/computations/aggregate/check.py": "66130d8c57fc12545593b774e8d00e40dffd0942e35f8715a711d0dad9489491",
-        "evidence/computations/aggregate/powers.py": "4728e338c4968a62b8d8ec0ec9d7d2dedf73f229a8619f2b3feaceb0111506dc",
-        "evidence/computations/aggregate/rank.cpp": "e353f1f67d2f57f826667852cc2707626da6e6d9167141ab9a8f4886193caf98",
+        "evidence/computations/aggregate/check.py": "58774fa5e5a8eb765e1e98b3d60b916b557402c64076b1a7d5da6539bd946b19",
+        "evidence/computations/aggregate/powers.py": "5bba7e4c1fa39bae614b6ec28fad09b181cb52a03a33a8a4fe6a0ef9c9f5ce3c",
+        "evidence/computations/aggregate/rank.cpp": "c1b75a840e4094e566bb2eefc7628e099f0e2a421733517bd64263aaf181f730",
         "evidence/computations/aggregate/sites.py": "74d52a1c11565ae3543312b76995aaff730f63d1a6cc59d6ac14ad821e146262",
-        "evidence/computations/buthe/enclosures.csv": "5002c73077ec760cf3c82e13dda4b6146ed4837fed3cf17cd45fb26ac7b1ab07"
+        "evidence/computations/buthe/enclosures.csv": "39fc7bb58dfc175c8915444d2b3865bab68554680713cd2e6cda37d6830fb022",
+        "evidence/computations/aggregate/intersections.json": "84027043a2361330e83ef1575d6e014b6674e7721c5a6d0c53dea18127187d15",
+        "evidence/computations/aggregate/witnesses.json": "feae428c8b64176ab858d275a2b8d44a9fe7b09029e7dddb9b2210a5bf267367"
+      },
+      "updated_snapshot": "2026-12-30T00:57:26+08:00"
+    },
+    {
+      "name": "OptimalRayThreshold",
+      "stage": "G018",
+      "kind": "kernel",
+      "module": "OptimalRayThreshold",
+      "declarations": [
+        "Conjectures.Goldbach.OptimalRayThreshold"
+      ],
+      "task": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-optimal-ray-threshold",
+      "tasks": [
+        "https://www.goldbach.tech/api/v1/tasks/L-goldbach-optimal-ray-threshold"
+      ],
+      "publication": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/aef499ecf9079832d091fe15584d05b70e86322b",
+      "revision": "",
+      "upstream_revision": "a78e31e6fe7646acd68a449f4f71c8b7260fabb5",
+      "archive_replay": false,
+      "note": "carl-joseph-lee",
+      "support": [],
+      "references": [
+        [
+          "Accepted planar gain bound",
+          "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6d70ea769b2dc38a08574694bafdca40ffb976a6"
+        ]
+      ],
+      "evidence_records": [
+        "local-results/G018/verified/OptimalRay/verification.json",
+        "local-results/G018/three-replay.log"
+      ],
+      "title": "三条整数约束下的最优射线统一起点",
+      "title_en": "The Sharp Uniform Onset for Optimal Steps on a Three-Equation Ray",
+      "status": "独立稿获平台内核通过，平台采用先稿",
+      "status_en": "Independent proof with platform acceptance, superseded",
+      "sources": {
+        "OptimalRayThreshold": "01f5e589b1d8aba3cd8e42b8a3aa0e0369f44ed9682de71bacc95d4bb9f3e15c"
+      },
+      "source_origins": {
+        "lean/OptimalRayThreshold.lean": "local-results/G018/verified/OptimalRay/lean/OptimalRayThreshold.lean",
+        "dependency.json": "local-results/G018/verified/OptimalRay/dependency.json",
+        "examples.py": "local-results/G018/verified/OptimalRay/examples.py",
+        "examples.json": "local-results/G018/verified/OptimalRay/examples.json",
+        "Audit.lean": "local-results/G018/verified/OptimalRay/Audit.lean",
+        "replay.sh": "local-results/G018/verified/OptimalRay/replay.sh (default checkout path adjusted for the archive directory)",
+        "evidence/verification.json": "Sanitized task, CI and source fields from local-results/G018/verified/OptimalRay",
+        "statement.json": "Frozen statement from local-results/G018/verified/OptimalRay/statement.json",
+        "preflight.json": "Source fingerprint from local-results/G018/verified/OptimalRay/preflight.json",
+        "SHA256SUMS": "Archive checksum list for replay inputs"
+      },
+      "other_artifacts": {
+        "dependency.json": "d3bb7356cd45456e0e86d62ab3bbf818cf91cc23a591888bbb8ebccca32ae4f0",
+        "examples.py": "1e73ab06e5ca6520564516c08d36ac5092004a93e76f74ae162c1b3206608e10",
+        "examples.json": "74fb1b5efd84adb58a6b436d36f9431f9021fd0d5b945469fc3927dfc59d8d3e",
+        "Audit.lean": "862fcd09be176ad82b9b1293c64f0c1c089cc91443b3461f293f793ebc08f69d",
+        "replay.sh": "f2b7fb4ca1f16420eec9943e8a447d6468c0a610b0af95ca05a6c1f2785bca2a",
+        "evidence/verification.json": "a5593a94b6488f2cd46788eb8837214254ac6607903a3f3faf5b7393c811bb21",
+        "statement.json": "5085ff58937a0af60013e91822b4103c8c7c322c79c78ced679cd7e93a265edd",
+        "preflight.json": "8e21aeb4468521f440aaec319125392a9fcd5ecff325c25996686ffecaef7bd3",
+        "SHA256SUMS": "219cf8dd33bbd5d478021acad167e5a6466466197af1bd3224a4991816c10d0f"
+      }
+    },
+    {
+      "name": "NeighborPrimeGridCriterion",
+      "stage": "G018",
+      "kind": "kernel",
+      "module": "NeighborPrimeGridCriterion",
+      "declarations": [
+        "Conjectures.Goldbach.NeighborPrimeGridCriterion",
+        "NeighborGrid.sharp"
+      ],
+      "task": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-neighbor-prime-grid-criterion",
+      "tasks": [
+        "https://www.goldbach.tech/api/v1/tasks/L-goldbach-neighbor-prime-grid-criterion"
+      ],
+      "publication": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fbc0edec7ecfe3ab66b1373e17553ffd3939a185",
+      "revision": "",
+      "upstream_revision": "a78e31e6fe7646acd68a449f4f71c8b7260fabb5",
+      "archive_replay": false,
+      "note": "fchvvjchvccj-cmyk",
+      "support": [],
+      "references": [
+        [
+          "Green and Tao, The primes contain arbitrarily long arithmetic progressions",
+          "https://arxiv.org/abs/math/0404188"
+        ]
+      ],
+      "evidence_records": [
+        "local-results/G018/verified/NeighborGrid/verification.json",
+        "local-results/G018/three-replay.log"
+      ],
+      "title": "相邻素数网格判据与最小中心",
+      "title_en": "The Neighbor Prime Grid Criterion and Sharp Centers",
+      "status": "独立稿获平台内核通过，平台采用先稿",
+      "status_en": "Independent proof with platform acceptance, superseded",
+      "sources": {
+        "NeighborGridClasses": "e371a4f0bdd6b1cb7e87130c42007e6df6841ddd1af99b1ec381540fd30a4e05",
+        "NeighborGridFactors": "84503a712253e2a02fdf0de8cdc1da51a905c8135cdce86dcd2ab643696bebec",
+        "NeighborGridGT": "583a2a2a2fe1bf84c913abecd1b1da5f853652cd77a948d0640e7375661430c4",
+        "NeighborGridPacking": "dc1e635b5b75afc90c21bdd20838eb65fa260a8b7fa74a08939711aefdd657dd",
+        "NeighborGridSharp": "0909e2290bdf5c89e5df2886a7c5f7144fe5dd8e56e0c1ec120393bcf88b11b5",
+        "NeighborPrimeGridCriterion": "5cb6ca52aebf130c77c964722382b507aa7be887b8cd2dcb14d4ee4512b5ab11"
+      },
+      "source_origins": {
+        "lean/NeighborGridClasses.lean": "local-results/G018/verified/NeighborGrid/lean/NeighborGridClasses.lean",
+        "lean/NeighborGridFactors.lean": "local-results/G018/verified/NeighborGrid/lean/NeighborGridFactors.lean",
+        "lean/NeighborGridGT.lean": "local-results/G018/verified/NeighborGrid/lean/NeighborGridGT.lean",
+        "lean/NeighborGridPacking.lean": "local-results/G018/verified/NeighborGrid/lean/NeighborGridPacking.lean",
+        "lean/NeighborGridSharp.lean": "local-results/G018/verified/NeighborGrid/lean/NeighborGridSharp.lean",
+        "lean/NeighborPrimeGridCriterion.lean": "local-results/G018/verified/NeighborGrid/lean/NeighborPrimeGridCriterion.lean",
+        "cases.py": "local-results/G018/verified/NeighborGrid/cases.py",
+        "cases.json": "local-results/G018/verified/NeighborGrid/cases.json",
+        "classes.py": "local-results/G018/verified/NeighborGrid/classes.py",
+        "classes.json": "local-results/G018/verified/NeighborGrid/classes.json",
+        "extract_gt.py": "local-results/G018/verified/NeighborGrid/extract_gt.py",
+        "gt-plan.json": "local-results/G018/verified/NeighborGrid/gt-plan.json",
+        "replay.sh": "local-results/G018/verified/NeighborGrid/replay.sh (default checkout path adjusted for the archive directory)",
+        "evidence/verification.json": "Sanitized task, CI and source fields from local-results/G018/verified/NeighborGrid",
+        "SHA256SUMS": "Archive checksum list for replay inputs"
+      },
+      "other_artifacts": {
+        "cases.py": "c42f02130b31cd56a0c4e44608b861e8549d3831efce614ba5926d59091e96b8",
+        "cases.json": "2777f65ba587bdd6052302af2e9b822a946fc808b1026cf70154a51c8a36f0ea",
+        "classes.py": "7eff0a91beb8ceb1d833c49f4498b104be4ec670479b91524d61884506a5aa46",
+        "classes.json": "2b93fa1f9508fbc0f9c152b74ba2fa41d0a67c5d5a6db44e94ba04a78b9db637",
+        "extract_gt.py": "d829f6ee3679d47538367f85cf35c672781361a367c0a80ae97c195d74f56fd7",
+        "gt-plan.json": "45158753b051624de8daf1458f6856c790eac027965c46b695e875c0350b311e",
+        "replay.sh": "7ff4c39ba59fb734de10034be65019c0556f51199a28b20923a36041df85e371",
+        "evidence/verification.json": "9078ae98ff5e77322cd79935d3ee0d39213102338d82292a447f80abe9f62144",
+        "SHA256SUMS": "0c17f3edaf4e21ad207e07c1875c9b303c4e7a96dc44b2ae9b7eaf3284431abf"
+      }
+    },
+    {
+      "name": "IntegerCostEventualPeriod",
+      "stage": "G018",
+      "kind": "kernel",
+      "module": "IntegerCostEventualPeriod",
+      "declarations": [
+        "Conjectures.Goldbach.IntegerCostEventualPeriod",
+        "IntegerCostShift.ray_bound"
+      ],
+      "task": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-integer-cost-eventual-period",
+      "tasks": [
+        "https://www.goldbach.tech/api/v1/tasks/L-goldbach-integer-cost-eventual-period"
+      ],
+      "publication": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e32a81c6b08d5482ee2d009d1107fe2d9c6a0f",
+      "revision": "",
+      "upstream_revision": "a78e31e6fe7646acd68a449f4f71c8b7260fabb5",
+      "archive_replay": false,
+      "note": "fchvvjchvccj-cmyk",
+      "support": [],
+      "references": [],
+      "evidence_records": [
+        "local-results/G018/verified/IntegerCost/verification.json",
+        "local-results/G018/three-replay.log"
+      ],
+      "title": "整数成本递推的最终周期与精确起点",
+      "title_en": "Eventual Periodicity of Integer Costs and Its Sharp Onset",
+      "status": "独立稿获平台内核通过，平台采用先稿",
+      "status_en": "Independent proof with platform acceptance, superseded",
+      "sources": {
+        "IntegerCostEventualPeriod": "de3d74d022f39ef91fa5c5c9cff68076e145a93ad8d9de054b20dff11ee7b17e",
+        "IntegerCostOnset": "b745590e31fcdd5aa9c7f167f672885c9f0c2b68460038ad5fbd2afde268b673",
+        "IntegerCostSharp": "a2b5e18342a909eef770f2f3d54f0a827dceb10c26f4f1259a73bf6e5cfa95e4"
+      },
+      "source_origins": {
+        "lean/IntegerCostEventualPeriod.lean": "local-results/G018/verified/IntegerCost/lean/IntegerCostEventualPeriod.lean",
+        "lean/IntegerCostOnset.lean": "local-results/G018/verified/IntegerCost/lean/IntegerCostOnset.lean",
+        "lean/IntegerCostSharp.lean": "local-results/G018/verified/IntegerCost/lean/IntegerCostSharp.lean",
+        "probe_grid.py": "local-results/G018/verified/IntegerCost/probe_grid.py",
+        "examples.json": "local-results/G018/verified/IntegerCost/examples.json",
+        "replay.sh": "local-results/G018/verified/IntegerCost/replay.sh",
+        "evidence/verification.json": "Sanitized task, CI and source fields from local-results/G018/verified/IntegerCost",
+        "SHA256SUMS": "Archive checksum list for replay inputs"
+      },
+      "other_artifacts": {
+        "probe_grid.py": "22036d242486a42aed3aaa61cf23fcf7b18b4f1190ca0e7da1aa94cd21c2711b",
+        "examples.json": "378fc2a10da0608c4633c9ef852c7adedbeea27a390e3e66380ad55a615c2487",
+        "replay.sh": "1b4ab064e89b25209f4edf2557b3277d027351a209dc74eb2822c62a1cc0c67c",
+        "evidence/verification.json": "9f2d01c3a49cea315b97fdfe23524fc2e9fe88252491d313536463f7ee76bda2",
+        "SHA256SUMS": "157cd9d750006aa5ab406316715d80bd67f331d8896879a5bdf25d344c79f4c1"
+      }
+    },
+    {
+      "name": "TmGoldbachReferenceTraceLimits",
+      "stage": "G018",
+      "kind": "partial",
+      "module": "TraceFinal",
+      "declarations": [
+        "TraceProof.all_bounds",
+        "TraceProof.restricted_statement"
+      ],
+      "task": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach16-blank-search",
+      "tasks": [
+        "https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach16-blank-search"
+      ],
+      "publication": "",
+      "revision": "",
+      "upstream_revision": "a78e31e6fe7646acd68a449f4f71c8b7260fabb5",
+      "archive_replay": false,
+      "note": "",
+      "support": [
+        "TmGoldbach17BlankSearch"
+      ],
+      "references": [
+        [
+          "Dukedomlyx's 17-state reference machine",
+          "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/18907f35d5d7f9b31c3ae4941987166c03a012dc"
+        ]
+      ],
+      "evidence_records": [
+        "local-results/G018/verified/TraceLimits/verification.json",
+        "local-results/G018/verified/TraceLimits/logs/replay.log"
+      ],
+      "title": "13 至 16 态空带机的参考轨迹上限",
+      "title_en": "Sharp Reference-Trace Limits for 13 to 16 States",
+      "status": "已核验的阶段成果",
+      "status_en": "Verified partial result",
+      "sources": {
+        "Early0": "1e5e3fdaf234fe23483e5f294839c8c59836dfab9b04ebd20957216c0e963e02",
+        "Early1": "5f1fa7f19fcfa948e59d23aeb84eff4db732bb1a37cc9b52b388102540d4d406",
+        "Forced0J20": "94d327429c0deeb4d695446c3e0b11d1094bf57532aa9affcd2e31c159f7ef09",
+        "Forced0J74": "320cb37d2b5a2fd759067cdecd09821c12c5f69cb4793b67505fd8fef81418b3",
+        "Forced1J20": "83bca2771951bdfd3163c18f0505fd726b919d494b3e8fbdf2c797f9844ce76d",
+        "Forced1J74": "962ab5052dfecdae1c882a0a4e16e6d36933c0bc0d9df87bf046c729a51b3694",
+        "MissFull0": "20f5af5b22835ebc2fdcd63e3ad1d4b7e60899cb9da091836c817317c404c10d",
+        "MissFull1": "9e18c0aea27c79b950ccb8655024c1e07174d34072643d0cb92ccac123a94886",
+        "Trace13b0": "dd60b9ea840f804e8535d466f5394b3f2e3cd3d8120dc804f8375d6b0ec3a421",
+        "Trace13b1": "988004ed24635d637b67d733e29f385191e4fdadcb356b7c7217e329a28eb0d4",
+        "Trace14b0": "7dd16c4cf7e5d16739b84305604692d0db8231c25cae8593a6e2b2f576c95f79",
+        "Trace14b1": "89a73ab1021999a2bdf0c72cd91dfa3ba8343788778df70b350977c1f2122dae",
+        "Trace15b0": "5981423eb71ef0053455426ca319dbe219882b29286bd4a8bda2ea165e6e9dd9",
+        "Trace15b1": "ff41e0a907694130e93bd0a504bdf127696e0b981462d42ce31358ad65cd845d",
+        "TraceCut": "90eed88e8cc79746e3d8b4a921b9abfcc9704b6a8999886646dacc0cec7c562f",
+        "TraceDrift": "be3dd87fcb17914241424dbed29698513fb733ce8044faeceb62b8c669b0f3e0",
+        "TraceExamples": "ed3390d5bec43f96b82c97a721805fc094d72920dab23c2026a8463252feab7b",
+        "TraceFinal": "dae622f616a8393754e206ba2bdaf9623c3ab0429aef85deea45edc38f9be61a",
+        "TraceLaw": "a5d2d05bcb0bc9fef520ed9e804501599f142261bf49b18a448dc0f736104ed9",
+        "TraceReference": "e7b1e536a5f89232c6867bb18a2fd057a95e4ea5aefa54ad4a901b340879f818",
+        "TraceTape": "756caaafdf4b82bd574e95a4e150806b1d19731c3af4be84da25f2e34b94683e",
+        "TraceThreshold": "7721a8013bfe545ddef9bc663c9761659757f0520015b0b01f014c187c68735d"
+      },
+      "source_origins": {
+        "lean/Early0.lean": "local-results/G018/verified/TraceLimits/lean/Early0.lean",
+        "lean/Early1.lean": "local-results/G018/verified/TraceLimits/lean/Early1.lean",
+        "lean/Forced0J20.lean": "local-results/G018/verified/TraceLimits/lean/Forced0J20.lean",
+        "lean/Forced0J74.lean": "local-results/G018/verified/TraceLimits/lean/Forced0J74.lean",
+        "lean/Forced1J20.lean": "local-results/G018/verified/TraceLimits/lean/Forced1J20.lean",
+        "lean/Forced1J74.lean": "local-results/G018/verified/TraceLimits/lean/Forced1J74.lean",
+        "lean/MissFull0.lean": "local-results/G018/verified/TraceLimits/lean/MissFull0.lean",
+        "lean/MissFull1.lean": "local-results/G018/verified/TraceLimits/lean/MissFull1.lean",
+        "lean/Trace13b0.lean": "local-results/G018/verified/TraceLimits/lean/Trace13b0.lean",
+        "lean/Trace13b1.lean": "local-results/G018/verified/TraceLimits/lean/Trace13b1.lean",
+        "lean/Trace14b0.lean": "local-results/G018/verified/TraceLimits/lean/Trace14b0.lean",
+        "lean/Trace14b1.lean": "local-results/G018/verified/TraceLimits/lean/Trace14b1.lean",
+        "lean/Trace15b0.lean": "local-results/G018/verified/TraceLimits/lean/Trace15b0.lean",
+        "lean/Trace15b1.lean": "local-results/G018/verified/TraceLimits/lean/Trace15b1.lean",
+        "lean/TraceCut.lean": "local-results/G018/verified/TraceLimits/lean/TraceCut.lean",
+        "lean/TraceDrift.lean": "local-results/G018/verified/TraceLimits/lean/TraceDrift.lean",
+        "lean/TraceExamples.lean": "local-results/G018/verified/TraceLimits/lean/TraceExamples.lean",
+        "lean/TraceFinal.lean": "local-results/G018/verified/TraceLimits/lean/TraceFinal.lean",
+        "lean/TraceLaw.lean": "local-results/G018/verified/TraceLimits/lean/TraceLaw.lean",
+        "lean/TraceReference.lean": "local-results/G018/verified/TraceLimits/lean/TraceReference.lean",
+        "lean/TraceTape.lean": "local-results/G018/verified/TraceLimits/lean/TraceTape.lean",
+        "lean/TraceThreshold.lean": "local-results/G018/verified/TraceLimits/lean/TraceThreshold.lean",
+        "programs.json": "local-results/G018/verified/TraceLimits/programs.json",
+        "witnesses.json": "local-results/G018/verified/TraceLimits/witnesses.json",
+        "reference.json": "local-results/G018/verified/TraceLimits/reference.json",
+        "order.txt": "local-results/G018/verified/TraceLimits/order.txt",
+        "verify_sequences.py": "local-results/G018/verified/TraceLimits/verify_sequences.py",
+        "replay.sh": "local-results/G018/verified/TraceLimits/replay.sh (default checkout path adjusted for the archive directory)",
+        "evidence/verification.json": "local-results/G018/verified/TraceLimits/verification.json",
+        "SHA256SUMS": "Archive checksum list for replay inputs"
+      },
+      "other_artifacts": {
+        "programs.json": "4393d7b20f7829b24b313be062d03c60957b212956e75caaf8851cc3a279452f",
+        "witnesses.json": "62e3bc1f86c1ec1f0fffb2bd1b1c1cbdf7f6f8c109792b15a8a8a79dde22742c",
+        "reference.json": "97afb72642beb598f811ca58df9f3b4774c7088bf0930d212130dbbd4d895441",
+        "order.txt": "ebd64c75d984752c14b7676071f4e80fd66c71e81a370947da905478ac274160",
+        "verify_sequences.py": "8a0171cd387a12a7b5b06318c4daa780c18d8f4de3a78aa36cfc17e1c09144d5",
+        "replay.sh": "9a0b4d4cd86dd0c92258660e5c3b47a9d3c5b6e085bc07c8c505f1c974ae31da",
+        "evidence/verification.json": "46fde3c20c208b65fe781e4c4a1e7d51801832a75764783bbdf09563c0769e6a",
+        "SHA256SUMS": "7a4e7eec518b7be8126a1e53feea56729bf652a3975ab76bd872dec7a8e457d9"
       }
     }
   ]

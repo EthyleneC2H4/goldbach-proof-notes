@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Eventual Periodicity of Integer Costs and Its Sharp Onset}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Eventual Periodicity of Integer Costs and Its Sharp Onset},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{The frozen cost problem}
+Let $V$ be finite and allow an infinite constraint index set $I$. Write
+\[
+ F(t)=\{y\in\NN^V : L_i\cdot y+t a_i=R_i\cdot y+t b_i\quad(i\in I)\}.
+\]
+From $x\in F(1)$ one has $tx\in F(t)$. For nonnegative integer costs $w$, let $f(t)=\min_{y\in F(t)} w\cdot y$. The submitted proposition proves that some $h>0$ minimizes unit cost, expressed as $f(h)t\le f(t)h$ for every $t$, and that eventually
+\[
+ f(t+h)=f(t)+f(h).
+\]
+The local continuation gives the explicit onset $(h-1)(H-1)$ and a compatible optimizer construction. \cite{source}
+\section{A finite cover and the eventual recurrence}
+Feasible pairs $(t,y)$ add. If one pair dominates another coordinatewise, their difference is feasible. Dickson's lemma applied to the positive-size subset of $\NN\times\NN^V$ gives a finite cover $T$, so every such pair dominates some element of $T$. Infinitely many constraint indices remain permissible because feasibility is checked row by row and the well-quasi-order acts on finitely many coordinates.
+
+Choose an element of $T$ of least unit cost. Removing a covered element and inducting on size shows that this cost is minimal everywhere. Use the optimum at its size $h$ and set
+\[
+ g(t)=hf(t)-tf(h),\qquad C(t)=\sum_{i<h}g(t+i).
+\]
+The shifted cost $g$ is nonnegative and subadditive, and it is nonincreasing along steps of length $h$. Since $C(t+1)+g(t)=C(t)+g(t+h)$, the sequence $C$ of natural numbers is nonincreasing. After a point realizing its minimum, it is constant. The identity then gives $g(t+h)=g(t)$ and the claimed recurrence. \cite{source}
+\section{An explicit onset from record positions}
+Let $H$ be the largest size in $T$. Remove a covered element from an optimal vector at size $t$, obtaining $t=u+v$ with $1\le v\le H$. Optimality and subadditivity give $f(t)=f(u)+f(v)$. Splitting a pair already of minimum unit cost shows that this unit cost can be attained at some $1\le h\le H$. In particular $H$ depends on the feasible set independently of the costs.
+
+Call $t$ a record if $g(t)$ is strictly below every earlier value in its residue class modulo $h$. Define
+\[
+ A_t=\{s\bmod h:s\le t,\ g(s)\le g(t)\}.
+\]
+If $t$ splits as $u+v$ with cost equality, $u$ must be a record. An earlier competing $u'$ would give an earlier competitor $u'+v$ for $t$. Moreover $A_u\subsetneq A_t$, with $t\bmod h$ among the new residues. Induction gives $t+H\le|A_t|H\le hH$. If the recurrence fails at $n$, then $n+h$ is a record and $n+h\le(h-1)H$. Thus $n<(h-1)(H-1)$. At or above the stated onset, adding one fixed optimal vector at size $h$ preserves optimality. \cite{source}
+\section{A three-variable sharp example}
+For $h\ge2$, minimize $a$ subject to $a+hb+(h+1)c=t$ and nonnegative integer variables. The least positive zero-cost size is $h$. The least bound on pieces of a cost-preserving split is $H=h+1$. Take $t_*=h(h-1)-1$. A zero-cost representation would give $t_*=h(b+c)+c$ and $b+c<h-1$, whereas reduction modulo $h$ requires $h\mid(c+1)$. This is impossible. At $t_*+h=(h-1)(h+1)$ the cost is zero. So the last failure is exactly one step below the uniform onset. \cite{source}
+\section{Verification scope}
+The frozen entry passed platform LECK and was archived as an alternative. The explicit onset, optimizer lift, and sharp example have separate local Lean modules, with 15 recorded axiom reports. A computable $H$ for a particular application can be supplied by a cover certificate. \cite{verification}
+\par The frozen task, archived sources and verification are documented in \cite{source,verification,task,publication}.
+\section{Lean statements, implementation and replay}
+The excerpts render Lean symbols in ASCII and link to their original source lines.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/lean/IntegerCostEventualPeriod.lean#L145}{\path{IntegerCostEventualPeriod}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.IntegerCostEventualPeriod : (by
+  classical
+  exact forall  (V I : Type) [Fintype V] (L R : I  ->  V  ->  Nat) (a b : I  ->  Nat)
+    (w x : V  ->  Nat),
+    let cost := fun u y : V  ->  Nat => sum  v, u v * y v
+    let ok := fun t (y : V  ->  Nat) => forall  i, cost (L i) y + t*a i = cost (R i) y + t*b i
+    ok 1 x  ->  exists  f : Nat  ->  Nat,
+      (forall  t, (exists  y, ok t y  /\  cost w y = f t)  /\  (forall  y, ok t y  ->  f t <= cost w y))  /\
+      exists  h : Nat, 0 < h  /\  (forall  t, f h * t <= f t * h)  /\
+        exists  N : Nat, forall  t >= N, f (t+h) = f t + f h) := by
+  intro V I inst L R a b w x
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/lean/IntegerCostOnset.lean#L386}{\path{ray_bound}}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/lean/IntegerCostSharp.lean#L106}{\path{sharp}}
+\par\medskip Replay script \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/replay.sh}{\path{replay.sh}}. Use Lean 4.36.0 and the pinned Mathlib.
+\par\smallskip Codex prepared this note from the local Lean sources and verification records.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean sources. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/IntegerCostEventualPeriod/lean}{Source}.
+\bibitem{verification} Verification, frozen statement and source fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/evidence/verification.json}{Source}.
+\bibitem{task} Frozen task. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-integer-cost-eventual-period}{Source}.
+\bibitem{publication} Published platform proof. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e32a81c6b08d5482ee2d009d1107fe2d9c6a0f}{Source}.
+\end{thebibliography}
+\end{document}

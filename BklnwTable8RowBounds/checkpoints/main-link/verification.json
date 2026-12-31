@@ -1,0 +1,126 @@
+{
+  "checked": "2026-12-29 19:29:30",
+  "originals": 803,
+  "units": 175,
+  "qualified_or_adjusted": 14,
+  "base": "9222c56ac1e84a1a0962626ceab6ed5ad2910d86",
+  "local": [
+    {
+      "module": "Entry",
+      "sha256": "31a8a647d24aa9f3372dd8d912f19c11363b491aae19a786495bf81c5a5a6dde",
+      "log": "e06775bf981fbfdded4c82d294b29e3930bf424a69d636ab43a8dc5e8da0fa29",
+      "printed": [
+        "riemannHypothesis",
+        "riemannZeta_eq_zero_re",
+        "LFunction_ne_zero_of_half_lt_re",
+        "LFunction_eq_zero_re",
+        "LFunction_eq_zero_re_of_isPrimitive"
+      ]
+    },
+    {
+      "module": "Slope",
+      "sha256": "4c9b0df3088d02404056925db7e9f77e4b0e9e38e5bba13e99b7ed6bbe5c7b72",
+      "log": "390b36d939a4ad1190f6b793e6bf35def9f4d009d6f490bbeff266b807804c90",
+      "printed": [
+        "G018Grid.between",
+        "G018Grid.covered",
+        "G018Grid.last_values",
+        "G018Grid.all_from_samples",
+        "G018Grid.from_subunit"
+      ]
+    },
+    {
+      "module": "IntegerSamples",
+      "sha256": "4f93a651b1b22359337a818ddb0df7fa5d4ee69ba25b3fdd26f6c3cdf54e958f",
+      "log": "16b73bfb3efaa76cc8b564b70572ec922a2e66b0fcfa352a4342e0f4cdc3446e",
+      "printed": [
+        "G018Grid.log_interval",
+        "G018Grid.log_height",
+        "G018Grid.site_eq",
+        "G018Grid.bit_works",
+        "G018Grid.natural_suffices",
+        "G018Grid.bit_of_subunit"
+      ]
+    },
+    {
+      "module": "TableMain",
+      "sha256": "ba8bf1ecda1ff1841577b8fd53656bb90c42b2ae304b0b202bb496a7981d87a0",
+      "log": "c62c72f272ec97a6bb19e79fbcfd0c25faaa8841c5999cdab8cfbe946f9beab8",
+      "printed": [
+        "riemannHypothesis",
+        "G018TableMain.signs",
+        "G018TableMain.later",
+        "G018TableMain.high_part",
+        "G018TableMain.reduced",
+        "G018TableMain.from_nine",
+        "G018TableMain.from_published"
+      ]
+    },
+    {
+      "module": "JointMain",
+      "sha256": "d34812c18033304bb9be43714b8d5f9293b6839257bfef610aa96e1f3bba30da",
+      "log": "04596187b39c3ba6eaa597ad56b0ab3973f2bacb24c3c9b32a7e41eb55cdef0f",
+      "printed": [
+        "LFunction_ne_zero_of_half_lt_re",
+        "G018JointMain.large",
+        "G018JointMain.sharper",
+        "G018JointMain.small",
+        "G018JointMain.medium_iff",
+        "G018JointMain.from_bounded"
+      ]
+    },
+    {
+      "module": "TableBoth",
+      "sha256": "f4f0574b720767da7f1f591897575347d95ab67edda2da53f59b1895ff66ea5b",
+      "log": "b8155cbef8f3558508ef33c5099bae2de2c3636a4b5f095cc10dbdb365d9ed57",
+      "printed": [
+        "G018CompleteGrid.from_rows",
+        "G018CompleteGrid.restricted",
+        "G018CompleteGrid.from_six",
+        "G018CompleteGrid.from_grid",
+        "G018CompleteGrid.from_bits",
+        "G018CompleteGrid.six_suffice",
+        "G018CompleteGrid.both"
+      ]
+    },
+    {
+      "module": "MainTail",
+      "sha256": "8b3d2e7faaeea17a275dd23d57e1b46ccc3e9907fe6a61f5f82318edd9ce30e4",
+      "log": "8dc24b79ae89793abfdc3a4369a83e5104435775399acec815545e4fdb107344",
+      "printed": [
+        "G018Fine.effective_tail",
+        "G018Fine.unconditional_large",
+        "G018Fine.from_finite_data"
+      ]
+    },
+    {
+      "module": "MainBridge",
+      "sha256": "0fa1227ccaf98a26842602ca248f5eb9edd48e7e068f1032783b4bd2927c90ea",
+      "log": "7077a1c20cd84182293abed1e1549e9fcdc284e17b8b54c73278a5b53d9a42d3",
+      "printed": [
+        "G018Tail.finite_suffices",
+        "G018Tail.all_large"
+      ]
+    },
+    {
+      "module": "ProofSuite",
+      "sha256": "7953e7fe8c114b1d2e40eb97dd2184c4773cab53608d04187c6f26fc62a04413",
+      "log": "74693bef7276dcbd318d5761bbfec3f0bab7fddf37714b9783b3857b88d46555",
+      "printed": [
+        "G018Medium.three_targets"
+      ]
+    },
+    {
+      "module": "RampMain",
+      "sha256": "8c1120d6b78fe5fa0e6ec6f7bd6bfa4d09b964d1a153bfabbd5e5e5a28b38d5a",
+      "log": "961265d5aa95ccb905d3c6b5846688dae27b9546ed4f2472fa6f1ef58db833ec",
+      "printed": [
+        "G018Ramp.above",
+        "G018Ramp.finite_iff"
+      ]
+    }
+  ],
+  "axiom_reports": 44,
+  "submitted": false,
+  "whole_table": false
+}

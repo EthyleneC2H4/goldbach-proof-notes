@@ -1,0 +1,22 @@
+{
+  "13": {
+    "matched": 63,
+    "observed_stop_within_500": 63
+  },
+  "14": {
+    "matched": 74,
+    "observed_stop_within_500": null
+  },
+  "reaches14": {
+    "matched": 73,
+    "observed_stop_within_500": 73
+  },
+  "15": {
+    "matched": 189,
+    "observed_stop_within_500": 255
+  },
+  "16": {
+    "matched": 204,
+    "observed_stop_within_500": 204
+  }
+}

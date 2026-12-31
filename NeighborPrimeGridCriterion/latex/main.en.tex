@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{The Neighbor Prime Grid Criterion and Sharp Centers}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={The Neighbor Prime Grid Criterion and Sharp Centers},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Statement and the two corner tests}
+Take natural numbers $p,q,h,n$ with $p+q=n$, $h\le p$, and $2h\le q$. Form the three rows $p-h,p,p+h$ and the two columns $q-2h,q+2h$. The frozen grid condition requires prime entries and a central-window test at all six intersections. It also tests each row against the original complement $q$. The submitted proposition is equivalent to
+\[
+\begin{gathered}
+p-h,\ p,\ p+h,\ q-2h,\ q+2h\text{ are prime},\\
+q+4h<2p,\qquad p+5h<2q,\qquad n+h<\operatorname{minFac}(q)^5 .
+\end{gathered}
+\]
+
+The window for $x,y$ is equivalent to $y<2x$ and $x<2y$. The first inequality is tightest at $x=p-h,y=q+2h$, the second at $x=p+h,y=q-2h$. Rearranging these two tests yields the displayed linear inequalities. By monotonicity they cover all other corners and the middle column. The middle complements $n-p$, $(n-h)-(p-h)$, and $(n+h)-(p+h)$ all equal $q$. Primality of $q-2h$ gives $q>1$, so the largest of the three sieve arguments, $n+h$, gives the common least-prime-factor test. The proof includes $h=0$ and keeps the frozen primality hypotheses. \cite{source}
+\section{Positive steps and the four sharp centers}
+For $h>0$, the two window inequalities give $13h<3p$, $14h<3q$, and $9h<n$. In particular $p-h>3$. All three row primes are odd, so $2\mid h$. If $3\nmid h$, the three rows fill the three classes modulo three, forcing a prime greater than three to be divisible by three. Thus $6\mid h$. With $n\le72$, only $h=6$ is possible. The finite exclusions for $27\le p\le36$ give $p\ge37$, and $p+30<2q$ with $q$ odd forces $q\ge35$. Direct checking attains the minimum at $(p,q,h)=(37,35,6)$.
+
+Put $a=\operatorname{minFac}(q)$ and let $j$ count prime factors of $q$ with multiplicity. Since $6\mid h$ and $q+2h$ is prime, $a\ge5$. The sieve gives $a^j\le q<n+h<a^5$. In particular $1\le j\le4$.
+\[
+\begin{array}{c|r|c}
+j & n_{\min} & (p,q,h)\\ \hline
+1 & 78  & (37,41,6)\\
+2 & 72  & (37,35,6)\\
+3 & 226 & (101,125,12)\\
+4 & 998 & (373,625,24)
+\end{array}
+\]
+For $j=3,4$, any prime factor greater than five implies $q\ge6\cdot5^{j-1}$. Combine this with $3q+4h<2n$ below the corresponding proposed minimum. This leaves $q=125,625$, respectively. Lean checks each minimum and its uniqueness. An independent enumeration checks 2281 positive-step tuples through $n=998$. \cite{source}
+\section{Packing grids in a prime progression}
+Use Green--Tao to obtain a long progression and take every $(B+1)$st term to obtain a step $d>B$. Put $w=5(k+1)$ and $m=wk+k+1$. In an appropriate part of the progression use
+\[
+p=a+id,\qquad q=a+(5m+1+j)d,\qquad 0\le i,j\le m.
+\]
+For each fixed $0\le r\le k$, select $i=wv$, $j=wk-wv+r$ for $0\le v\le k$. Every pair has common center $2a+(5m+1+wk+r)d$. Consecutive left and right centers are separated by $wd$, more than four times the largest chosen step. This yields disjoint closed intervals for a fixed center and step. Every selected point stays in the progression, and the steps can be chosen separately from $d,2d,\ldots,(k+1)d$. The conclusion is existence of selectable centers with arbitrarily many disjoint grids. \cite{source}
+\section{Verification and attribution}
+The frozen entry passed platform compilation and LECK. The platform classified it as an alternative and adopted a separate earlier proof. The sharp centers and packing are local extensions, covered by 23 recorded axiom reports. With the locked absolute \path{LEAN_PATH}, \path{replay.sh} checks the finite statements. Its \path{gt} mode also extracts and checks fourteen pinned upstream modules from the Goldbach checkout. \cite{source}
+\par The frozen task, archived sources and verification are documented in \cite{source,verification,task,publication,input1}.
+\section{Lean statements, implementation and replay}
+The excerpts render Lean symbols in ASCII and link to their original source lines.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/lean/NeighborPrimeGridCriterion.lean#L8}{\path{NeighborPrimeGridCriterion}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.NeighborPrimeGridCriterion : (by
+  classical
+  exact forall  (n p q h : Nat), p+q = n  ->  h <= p  ->  2*h <= q  ->
+    let pair := fun N x y : Nat => x.Prime  /\  y.Prime  /\  x+y=N  /\  N < 3*x  /\  3*x < 2*N
+    let keep := fun N : Nat => (Finset.range N).filter fun x =>
+      x.Prime  /\  N < 3*x  /\  3*x < 2*N  /\  1 < N-x  /\  N < (N-x).minFac^5
+    ((pair (n-3*h) (p-h) (q-2*h)  /\  pair (n-2*h) p (q-2*h)  /\
+      pair (n-h) (p+h) (q-2*h)  /\  pair (n+h) (p-h) (q+2*h)  /\
+      pair (n+2*h) p (q+2*h)  /\  pair (n+3*h) (p+h) (q+2*h))  /\
+      (p  in  keep n  /\  p-h  in  keep (n-h)  /\  p+h  in  keep (n+h)))  <->
+      ((p-h).Prime  /\  p.Prime  /\  (p+h).Prime  /\  (q-2*h).Prime  /\  (q+2*h).Prime  /\
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/lean/NeighborGridSharp.lean#L128}{\path{sharp}}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/lean/NeighborGridPacking.lean#L97}{\path{packing_of_square}}
+\par\medskip Replay script \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/replay.sh}{\path{replay.sh}}. Use Lean 4.36.0 and the pinned Mathlib.
+\par\smallskip Codex prepared this note from the local Lean sources and verification records.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean sources. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/NeighborPrimeGridCriterion/lean}{Source}.
+\bibitem{verification} Verification, frozen statement and source fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/NeighborPrimeGridCriterion/evidence/verification.json}{Source}.
+\bibitem{task} Frozen task. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-neighbor-prime-grid-criterion}{Source}.
+\bibitem{publication} Published platform proof. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fbc0edec7ecfe3ab66b1373e17553ffd3939a185}{Source}.
+\bibitem{input1} Green and Tao, The primes contain arbitrarily long arithmetic progressions. \href{https://arxiv.org/abs/math/0404188}{Source}.
+\end{thebibliography}
+\end{document}

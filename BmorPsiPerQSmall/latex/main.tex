@@ -27,8 +27,15 @@
 低段以 $105000$ 的初值接入逐页模 30 位筛，在每页的八条通道上同时恢复 167 类余数配置。页群内部按素数和素数幂分别更新上下界。各组用独立起始状态核算，只有当本组起点与上组终点逐格相等才接合。最后把整数比较推广到闭实区间，得到 \path{StrictPrefix32}。
 
 在 $10^{11}<n<10^{12}$，低奇模数使用四倍模数的两个互素类，还原主项并支付 $2$ 的高幂。剩余 $29,31,37,41,43,47$ 用 $1/32768$ 步长的新网格，定点尺度 $2^{112}$，逐项预留偶倍模数的误差。高段其余范围接入三条历史区间证明。超过 $10^{12}$ 使用低零点泊松估计，依赖右半平面非零性。 \cite{source,provenance}
+
+\section{无穷尾段的已核验接合}
+新增 \path{G018JointMain.small} 调用平台 \path{Main} 中已重建的右半平面非零定理。于是对 $3\le q\le105$ 的既约类及 $x\ge10^{12}$，在当前实际依赖中证明
+\[
+ D(x;q,a)<\frac{0.00096\,x}{\log x}.
+\]
+这与候选包中 \path{InfiniteRange} 使用的尾界对应。有限低段、奇模数高段和三条历史区间输入仍按各自的已有证明记录归档，因而可以从代码区分每一段的核验和接合。 \cite{update1}
 \section{适用范围与核验状态}
-两次早稿被平台的导入守卫拒绝，现有版本用四倍投影和六素数网格消除了问题依赖。127 个辅助模块本地复编，入口核对将三个区间输入和半平面输入显式化。完整历史闭包未在同次核验重建，平台采用另一稿。 \cite{provenance}
+127 个辅助模块及有限区间见本地核验记录。新增材料给出无穷尾段的具体上游接合，已采用的整题证明归原平台作者。 \cite{provenance}
 冻结题面见 \cite{task1}。
 平台发布记录见 \cite{publication}。
 数学来源及复用记录见 \cite{ref1}。
@@ -70,5 +77,6 @@ theorem Conjectures.Goldbach.BmorPsiPerQSmall :
 \bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-psi-per-q-small}{来源}.
 \bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/66b452fa369adb4c245e5b6e2fad784b04d027cf}{来源}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{来源}.
+\bibitem{update1} \path{checkpoints/main-link/lean/JointMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorPsiPerQSmall/checkpoints/main-link/lean/JointMain.lean}{来源}.
 \end{thebibliography}
 \end{document}

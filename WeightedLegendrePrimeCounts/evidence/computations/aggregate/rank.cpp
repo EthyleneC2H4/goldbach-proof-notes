@@ -16,14 +16,14 @@
 using N=std::uint64_t;
 using W=__int128_t;
 using U=__uint128_t;
-constexpr N limit=400000000000000ULL;
+constexpr N limit=800000000000000ULL;
 constexpr W S=W(1)<<70;
-// 4e14 is below 2^49. Even 4 copies of an initial factorial log
+// 8e14 is below 2^50. Even 4 copies of an initial factorial log
 // with the scale S and log n bounded above by 36 fit in the positive
 // range of signed int128. All interval widths are guarded below.
-static_assert(limit < (N(1)<<49));
+static_assert(limit < (N(1)<<50));
 static_assert(U(4)*limit*36*U(S)<(U(1)<<127));
-static_assert((U(1)<<50) > limit);
+static_assert((U(1)<<25)*(U(1)<<25)>limit);
 constexpr int b=12;
 constexpr W D=W(1)<<b;
 void check(bool ok,const char* msg){if(!ok)throw std::runtime_error(msg);}

@@ -1,0 +1,96 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{三条整数约束下的最优射线统一起点}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={三条整数约束下的最优射线统一起点},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{最优步长及统一起点}
+令 $A$ 的整数列在 $\ZZ^3$ 中张成满秩矩阵。所有三阶子式均被正整数 $d$ 整除，且绝对值至多 $dB$，其中 $B\ge1$。令 $b=Ax$，且 $x$ 为非负整数向量。记
+\[
+ f(t)=\min\{w\cdot y:y\in\NN^V,\ Ay=tb\}.
+\]
+称 $h>0$ 最优，当且仅当 $f(h)t\le f(t)h$ 对所有 $t$ 成立。送验定理证明存在 $h\le B$ 的最优步长，且对每个最优步长均有
+\[
+ t\ge (B-1)(B-2)\quad\Longrightarrow\quad f(t+h)=f(t)+f(h).
+\]
+自然数减法采用截断。这个统一起点精确。零目标的最优费用恒为零，以下讨论 $b\ne0$。 \cite{source}
+\section{平面投影保留了整数步长}
+取两列 $X,Y$，使 $R=\det(b,X,Y)\ne0$。在满足 $d\mid c\cdot A_i$ 的整数向量 $c$ 中，取最小正增益 $\lambda=c\cdot b$。由叉积产生候选，再在 $b$ 上做带余除法，得 $\lambda\mid\det(b,A_i,A_j)$。同时 $d\mid\lambda$。记 $m=\lambda/d$。把一个列 $v$ 投到
+\[
+ W(v)=(\det(b,X,v),\det(b,Y,v)),\qquad g(v)=c\cdot v .
+\]
+对 $D(u,v)=\det_2(W(u),W(v))$，两个恒等式为
+\[
+\begin{aligned}
+D(u,v)&=R\det(b,u,v),\\
+D(u,v)g(w)-D(u,w)g(v)+D(v,w)g(u)&=R\lambda\det(u,v,w).
+\end{aligned}
+\]
+按一个可行向量展开有标签的列副本，并在环境中保留每种列的额外副本来满足平面秩条件。用上游平面增益定理得最小非空零投影块的归一化增益 $|\sum_i g(A_i)/d|\le B$。
+
+从规模 $t>0$ 的可行副本中取基数最小的正整数倍 $kb$ 的子集 $U$。若真非空子集已经是整数倍 $\ell b$，$\ell>0$ 直接违反最小性，$\ell\le0$ 则取补集。对任一零投影子集，若其归一化增益同余为零模 $m$，投影恢复式说明它正是整数倍的 $b$。每删除一个最小零投影块，当前全子集的余类在剩余非空零投影子集中消失，否则相应补集违反上述最小性。至多删除 $m$ 次，故 $mk\le mB$，即 $k\le B$。这给出 \path{ray_piece} 的整数分拆。 \cite{source}
+\section{从小步长到所有步长}
+Dickson 有限覆盖保证最小单位成本达到。将任意正规模最优解按上一步分拆，得到 $t=u+v$、$1\le v\le B$、$f(t)=f(u)+f(v)$。拆开一个最优步长后各正规模部分仍然最优，所以可选 $1\le h\le B$。
+
+固定这样的 $h$，考察 $g_h(t)=hf(t)-tf(h)$ 在同余类中的严格纪录。对保持成本的分拆，$u$ 也是纪录点，且 $v\ne h$。每退到 $u$ 便失去一个在当前偏差预算内可达的余类。令 $K=B-1$ 当 $h=B$，否则令 $K=B$。这样所有纪录至多到 $(h-1)K$。若 $n$ 处递推失败，$n+h$ 是纪录点，故 $n<(h-1)(K-1)\le(B-1)(B-2)$。对 $h>B$ 的最优步长递归分成两个更小的最优步长，连续应用归纳，统一起点保持相同。 \cite{source}
+\section{统一界的反例与核验}
+取 $B\ge3$ 和 $h=B-1$，五列为 $e_1,h e_1,(h+1)e_1,e_2,e_3$，只给第一列单位费用，目标为 $e_1$。三阶子式已满足 $d=1$ 的界，$f(h)=0$。在 $t_*=h(h-1)-1$，若有零成本表示，则 $t_*=h(u+v)+v$，$u+v<h-1$，却须 $h\mid v+1$。故 $f(t_*)>0$，而 $f(t_*+h)=0$。因此恰好在统一界前一项失败。
+
+平台 LECK 接受本账户的冻结入口并归为备选。该证明只调用一份固定的上游平面增益模块，局部审计核验了原目标和 51 项公理打印。130 个有限系统中的 52943 次比较用于交叉核查统一起点。 \cite{source}
+\par 参见冻结题面、归档源码和核验报告 \cite{source,verification,task,publication,input1}。
+\section{原 Lean 类型、实现和复编入口}
+下列片段将 Lean 符号转写为 ASCII。链接指向完整源码的相应行。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/lean/OptimalRayThreshold.lean#L431}{\path{ray_piece}}
+\begin{Verbatim}
+lemma ray_piece (x : V  ->  Nat) (hb : b != 0) (hx : act A x = b)
+    (hr : exists  i j k, det (A i) (A j) (A k) != 0)
+    (hd : 0 < d) (hA : forall  i j k, d  dvd  det (A i) (A j) (A k)  /\
+      |det (A i) (A j) (A k)| <= d * B)
+    (y : V  ->  Nat) (hn : 0 < t) (hy : act A y = t  *  b) :
+    exists  z <= y, exists  k : Nat, 0 < k  /\  k <= B  /\  act A z = k  *  b := by
+  obtain <i,j,hij> := rankB hr hb
+  obtain <c,hc,hdot,hdvd> := smallest hb hr (fun i j k => (hA i j k).1)
+  have hdiv : d  dvd  dot c b := by
+    rw [ <-  hx,dotAct]
+    exact dvd_sum fun i _ => dvd_mul_of_dvd_right (hc i) _
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/lean/OptimalRayThreshold.lean#L777}{\path{all_periods}}
+\begin{Verbatim}
+theorem all_periods (hc : Cut f H) (ha : forall  i j, f (i+j) <= f i+f j)
+    (h : Nat) (hp : 0<h) (hl : forall  t, f h*t <= f t*h)
+    (n : Nat) (ht : (H-1)*(H-2) <= n) : f (n+h) = f n + f h := by
+  induction h using Nat.strong_induction_on generalizing n with
+  | ind h ih =>
+    by_cases he : h <= H
+    * exact onset hc ha hp hl he ht
+    obtain <u,v,huv,hv,hv',hf> := hc h hp
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/lean/OptimalRayThreshold.lean#L942}{\path{necessary}}
+\par\medskip 复编脚本见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/replay.sh}{\path{replay.sh}}. 使用 Lean 4.36.0 及锁定的 Mathlib。
+\par\smallskip Codex 根据本地源码和核验记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/OptimalRayThreshold/lean}{来源}.
+\bibitem{verification} 核验状态、冻结目标与源码指纹. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/OptimalRayThreshold/evidence/verification.json}{来源}.
+\bibitem{task} 平台冻结题面. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-optimal-ray-threshold}{来源}.
+\bibitem{publication} 公开采用版本. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/aef499ecf9079832d091fe15584d05b70e86322b}{来源}.
+\bibitem{input1} Accepted planar gain bound. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6d70ea769b2dc38a08574694bafdca40ffb976a6}{来源}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{Sharp Reference-Trace Limits for 13 to 16 States}
+\author{Goldbach Formal Proof Archive}
+\hypersetup{pdftitle={Sharp Reference-Trace Limits for 13 to 16 States},pdfauthor={Goldbach Formal Proof Archive},pdflang={en}}
+\begin{document}
+\maketitle
+\section{Reference trace and exact limits}
+Start on a two-way blank binary tape with the head at the origin in state zero. Compare the written symbol and the move at each step against the published 17-state reference. The two machines may name their internal states differently. Length counts matched actions, with the first action numbered zero. Lean proves both upper bounds and witnesses for
+\[
+\begin{array}{c|r|r|r}
+\text{states} & \text{an undefined action exists} & \text{the blank run halts} & \text{witness halt time}\\ \hline
+13&63&63&63\\
+14&74&73&73\\
+15&189&189&255\\
+16&204&204&204
+\end{array}
+\] \cite{source}
+\section{State separation from a common output prefix}
+With the same blank tape, an action determines the next relative tape, so a common output prefix determines the read sequence too. Equal states reading the same symbol must take the same action and have equal successor states. Consequently, two positions with equal subsequent reads but different subsequent outputs must start in different states. The direct conflict check needs a lookahead of at most six actions. Equality propagation can then be iterated.
+
+Maintain a list of distinct state representatives. If a transition is undefined, its state is a marked representative that is excluded at positions reading the corresponding symbol while still matching the prefix. The proof handles the missing-read-zero and missing-read-one cases separately. A new position either matches a representative and propagates equalities, or adds one more distinct state. Exceeding the budget gives a contradiction. The upper certificates are Lean proof terms, and the lower witnesses are explicit tables with kernel-checked executions. \cite{source}
+\section{The one-action gap and the restricted 16-state question}
+For 14 states, a table missing an action and matching all 74 actions is forced to satisfy $q_{13}=q_{20}=q_{74}$. From step 74 on, \path{TraceDrift.lean} verifies an invariant that restores the control conditions after seven actions with the head shifted one cell to the right. This yields an infinite run and makes 73 the maximum among tables whose blank run actually halts.
+
+For 16 states, a table missing an action and matching 204 actions must halt at step 204. The frozen time bound would supply a counterexample at most $2\cdot204+4=412$, which the finite Lean computation excludes. The original existence statement still permits total tables. If every even integer has a prime-pair representation, complete the missing actions of the 204-action witness. It keeps that prefix and runs forever. Thus the existence statement with this prefix constraint is equivalent to binary Goldbach. Different traces and enumeration orders fall outside the added prefix condition. \cite{source}
+\section{Verification and scope}
+The 22 local Lean files carry 40 recorded axiom reports. The optional \path{reference} replay retrieves the exact upstream reference machine and checks its 34 transitions and one-step semantics. The result is archived as progress on the specified trace family. \cite{source}
+\par The frozen task, archived sources and verification are documented in \cite{source,verification,task,input1}.
+\section{Lean statements, implementation and replay}
+The excerpts render Lean symbols in ASCII and link to their original source lines.
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/lean/TraceFinal.lean#L51}{\path{all_bounds}}
+\begin{Verbatim}
+theorem all_bounds :
+    IsGreatest {L : Nat | reachable 13 L} 63  /\
+    IsGreatest {L : Nat | reachable 14 L} 73  /\
+    IsGreatest {L : Nat | reachable 15 L} 189  /\
+    IsGreatest {L : Nat | reachable 16 L} 204 :=
+  <reachable13,reachable14,reachable15,reachable16>
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/lean/TraceCut.lean#L65}{\path{forced204}}
+\begin{Verbatim}
+theorem forced204 {M : Table 16} (hf : Follows M 204)
+    (hm : missing M) : haltAt M 204 := by
+  obtain <x,b,hx> := hm
+  have ht := get_trace M hf (inputs (by decide))
+  obtain <m,hs,he> := marked ht x hx
+  cases b with
+  | true => exact (Law.Early1absurd m).elim
+  | false =>
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/lean/TraceCut.lean#L133}{\path{restricted_statement}}
+\par\medskip Replay script \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/replay.sh}{\path{replay.sh}}. Use Lean 4.36.0 and the pinned Mathlib.
+\par\smallskip Codex prepared this note from the local Lean sources and verification records.
+\begin{thebibliography}{9}
+\bibitem{source} Archived Lean sources. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/TmGoldbachReferenceTraceLimits/lean}{Source}.
+\bibitem{verification} Verification, frozen statement and source fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/evidence/verification.json}{Source}.
+\bibitem{task} Frozen task. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach16-blank-search}{Source}.
+\bibitem{input1} Dukedomlyx's 17-state reference machine. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/18907f35d5d7f9b31c3ae4941987166c03a012dc}{Source}.
+\end{thebibliography}
+\end{document}

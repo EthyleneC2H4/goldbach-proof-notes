@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-29 21:55:27",
+  "reports": 40,
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "modules": [
+    {
+      "file": "TraceLaw",
+      "imports": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Image",
+        "Mathlib.Data.List.Nodup",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "source": "a5d2d05bcb0bc9fef520ed9e804501599f142261bf49b18a448dc0f736104ed9",
+      "log": "a18e95d701cc7bc9eb08d089c92b8e9ac276be62077e74a0d6c22003f339f85a",
+      "branch_declarations": 0,
+      "checked": {}
+    },
+    {
+      "file": "TraceTape",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "756caaafdf4b82bd574e95a4e150806b1d19731c3af4be84da25f2e34b94683e",
+      "log": "f626f166796a7456df867846d0e4043082f6b6129a6d9eb4e98f5ff4f183d349",
+      "branch_declarations": 0,
+      "checked": {
+        "TraceProof.inputs": "propext, Classical.choice, Quot.sound",
+        "TraceProof.get_trace": "propext, Quot.sound",
+        "TraceProof.contradiction_of_missing": "propext, Classical.choice, Quot.sound",
+        "TraceProof.follows_of_trace": "propext, Quot.sound"
+      }
+    },
+    {
+      "file": "TraceExamples",
+      "imports": [
+        "TraceTape"
+      ],
+      "source": "ed3390d5bec43f96b82c97a721805fc094d72920dab23c2026a8463252feab7b",
+      "log": "2ebbffbbd8b38cd5b163dc8012889b42a99d01c2b426d38a372705d4cfcfcd0d",
+      "branch_declarations": 0,
+      "checked": {
+        "TraceProof.referenceRun": "propext, Classical.choice, Quot.sound",
+        "TraceProof.witness13Run": "propext, Classical.choice, Quot.sound",
+        "TraceProof.witness14Run": "propext, Classical.choice, Quot.sound",
+        "TraceProof.witness15Run": "propext, Classical.choice, Quot.sound",
+        "TraceProof.witness16Run": "propext, Classical.choice, Quot.sound",
+        "TraceProof.last_step": "propext, Classical.choice, Quot.sound"
+      }
+    },
+    {
+      "file": "MissFull0",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "20f5af5b22835ebc2fdcd63e3ad1d4b7e60899cb9da091836c817317c404c10d",
+      "log": "cffc546853d2141ed96a2e4fad1252ce776da79b71f7807ee043b90e2b669902",
+      "branch_declarations": 182,
+      "checked": {}
+    },
+    {
+      "file": "MissFull1",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "9e18c0aea27c79b950ccb8655024c1e07174d34072643d0cb92ccac123a94886",
+      "log": "071ad2c6ead555eee44a84b9a38348505d913a9d144453619635b623970b9cca",
+      "branch_declarations": 883,
+      "checked": {}
+    },
+    {
+      "file": "Trace13b0",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "dd60b9ea840f804e8535d466f5394b3f2e3cd3d8120dc804f8375d6b0ec3a421",
+      "log": "f0ffb3d0c5a8b5f49236ba873988c02d1e9018a04d590e9f95cac0e9cf73ee39",
+      "branch_declarations": 0,
+      "checked": {}
+    },
+    {
+      "file": "Trace13b1",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "988004ed24635d637b67d733e29f385191e4fdadcb356b7c7217e329a28eb0d4",
+      "log": "800e0c41eeccfd6b335572827587080c8f8d1b310cfaa60550af857fcbffbf70",
+      "branch_declarations": 429,
+      "checked": {}
+    },
+    {
+      "file": "Trace14b0",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "7dd16c4cf7e5d16739b84305604692d0db8231c25cae8593a6e2b2f576c95f79",
+      "log": "5bfb2a0b9578b8813ff9022f920cf69a5ef26d71b02a8c9f101ee32ae1dbfc72",
+      "branch_declarations": 184,
+      "checked": {}
+    },
+    {
+      "file": "Trace14b1",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "89a73ab1021999a2bdf0c72cd91dfa3ba8343788778df70b350977c1f2122dae",
+      "log": "f5a0a2b3c7ffbf9a854e83b28aeddb39ecb83d817fed2a0227ff5150ebbd72c2",
+      "branch_declarations": 37,
+      "checked": {}
+    },
+    {
+      "file": "Trace15b0",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "5981423eb71ef0053455426ca319dbe219882b29286bd4a8bda2ea165e6e9dd9",
+      "log": "38ebfa3d3cf0ff1315d1083b5a6d783aef72e42778491873f7af25f6eaa1642d",
+      "branch_declarations": 220,
+      "checked": {}
+    },
+    {
+      "file": "Trace15b1",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "ff41e0a907694130e93bd0a504bdf127696e0b981462d42ce31358ad65cd845d",
+      "log": "d4a4b536b4d248fbc9a2562701e5b3a7ae9acdbd1f5bf82c64865119138647db",
+      "branch_declarations": 136,
+      "checked": {}
+    },
+    {
+      "file": "TraceThreshold",
+      "imports": [
+        "Mathlib.Data.Nat.Prime.Basic",
+        "TraceExamples",
+        "MissFull0",
+        "MissFull1",
+        "Trace13b0",
+        "Trace13b1",
+        "Trace14b0",
+        "Trace14b1",
+        "Trace15b0",
+        "Trace15b1"
+      ],
+      "source": "7721a8013bfe545ddef9bc663c9761659757f0520015b0b01f014c187c68735d",
+      "log": "dc46fba3e6cc1afa3ec10b7f7b966a31089cb0594757e17afe88571037724c02",
+      "branch_declarations": 0,
+      "checked": {
+        "TraceProof.exact13": "propext, Classical.choice, Quot.sound",
+        "TraceProof.exact14": "propext, Classical.choice, Quot.sound",
+        "TraceProof.exact15": "propext, Classical.choice, Quot.sound",
+        "TraceProof.exact16": "propext, Classical.choice, Quot.sound",
+        "TraceProof.total16": "propext, Classical.choice, Quot.sound",
+        "TraceProof.no_halt16": "propext, Classical.choice, Quot.sound",
+        "TraceProof.maximal_reachable": "propext, Classical.choice, Quot.sound",
+        "TraceProof.remaining16": "propext, Classical.choice, Quot.sound"
+      }
+    },
+    {
+      "file": "TraceDrift",
+      "imports": [
+        "TraceExamples"
+      ],
+      "source": "be3dd87fcb17914241424dbed29698513fb733ce8044faeceb62b8c669b0f3e0",
+      "log": "ffc7a9b23c46c0dde0f6b492ec9e266f74606f36273e68d0348c7d94e4453ee2",
+      "branch_declarations": 0,
+      "checked": {
+        "TraceProof.halt13": "propext, Quot.sound",
+        "TraceProof.halt15": "propext, Quot.sound",
+        "TraceProof.drift": "propext, Classical.choice, Quot.sound",
+        "TraceProof.reaches14Run": "propext, Classical.choice, Quot.sound",
+        "TraceProof.halt14": "propext, Quot.sound"
+      }
+    },
+    {
+      "file": "Forced1J20",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "83bca2771951bdfd3163c18f0505fd726b919d494b3e8fbdf2c797f9844ce76d",
+      "log": "b27608000c5b46b8f80f227a1ac90609b768026947eda0ea0b288b103a42b183",
+      "branch_declarations": 42,
+      "checked": {}
+    },
+    {
+      "file": "Forced1J74",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "962ab5052dfecdae1c882a0a4e16e6d36933c0bc0d9df87bf046c729a51b3694",
+      "log": "96774f274fcdbeb2f4dd1875602e119633b027eec4d923ad69fb57b44d12889e",
+      "branch_declarations": 35,
+      "checked": {}
+    },
+    {
+      "file": "Forced0J20",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "94d327429c0deeb4d695446c3e0b11d1094bf57532aa9affcd2e31c159f7ef09",
+      "log": "881e40091b3bdf9949a2d610d84dfe4f31e07529033319889995d75867b95b63",
+      "branch_declarations": 900,
+      "checked": {}
+    },
+    {
+      "file": "Forced0J74",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "320cb37d2b5a2fd759067cdecd09821c12c5f69cb4793b67505fd8fef81418b3",
+      "log": "2e3b4366b33870fd51f7082bfea2adbb4aa07cb591bf8350be55a57d0971304f",
+      "branch_declarations": 907,
+      "checked": {}
+    },
+    {
+      "file": "TraceFinal",
+      "imports": [
+        "TraceDrift",
+        "TraceThreshold",
+        "Forced0J20",
+        "Forced0J74",
+        "Forced1J20",
+        "Forced1J74"
+      ],
+      "source": "dae622f616a8393754e206ba2bdaf9623c3ab0429aef85deea45edc38f9be61a",
+      "log": "f04a433d7fd6a1485db32870095ae16fc20a81f0632d614fcf92c74be5256cff",
+      "branch_declarations": 0,
+      "checked": {
+        "TraceProof.forced": "propext, Classical.choice, Quot.sound",
+        "TraceProof.drift": "propext, Classical.choice, Quot.sound",
+        "TraceProof.reachable13": "propext, Classical.choice, Quot.sound",
+        "TraceProof.reachable14": "propext, Classical.choice, Quot.sound",
+        "TraceProof.reachable15": "propext, Classical.choice, Quot.sound",
+        "TraceProof.reachable16": "propext, Classical.choice, Quot.sound",
+        "TraceProof.all_bounds": "propext, Classical.choice, Quot.sound"
+      }
+    },
+    {
+      "file": "Early0",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "1e5e3fdaf234fe23483e5f294839c8c59836dfab9b04ebd20957216c0e963e02",
+      "log": "2d69fda2511510d0d1b31e4b36f2bf83e948b7f5c2d4b5c58e90f364f839c5bb",
+      "branch_declarations": 184,
+      "checked": {}
+    },
+    {
+      "file": "Early1",
+      "imports": [
+        "TraceLaw"
+      ],
+      "source": "5f1fa7f19fcfa948e59d23aeb84eff4db732bb1a37cc9b52b388102540d4d406",
+      "log": "d7a700798c2050dd6f1a3e9423b61400842ddd960dbf70de5802782e9679a0ec",
+      "branch_declarations": 896,
+      "checked": {}
+    },
+    {
+      "file": "TraceCut",
+      "imports": [
+        "Early1",
+        "TraceThreshold",
+        "Early0"
+      ],
+      "source": "90eed88e8cc79746e3d8b4a921b9abfcc9704b6a8999886646dacc0cec7c562f",
+      "log": "bcd03e3f93d9a62729c06eb5ee702b470dea9efcda16694c44723bfcfc217747",
+      "branch_declarations": 0,
+      "checked": {
+        "TraceProof.forced204": "propext, Classical.choice, Quot.sound",
+        "TraceProof.exclude412": "propext, Classical.choice, Quot.sound",
+        "TraceProof.conditional204": "propext, Classical.choice, Quot.sound",
+        "TraceProof.filled_tracks": "propext, Classical.choice, Quot.sound",
+        "TraceProof.step_for_step": "propext, Quot.sound",
+        "TraceProof.restricted_statement": "propext, Classical.choice, Quot.sound"
+      }
+    },
+    {
+      "file": "TraceReference",
+      "imports": [
+        "TraceFinal",
+        "TraceCut",
+        "Conjectures.Goldbach.TmGoldbach17BlankSearch"
+      ],
+      "source": "e7b1e536a5f89232c6867bb18a2fd057a95e4ea5aefa54ad4a901b340879f818",
+      "log": "fcf71645374ec9dedd0eddb8f4e209af8be1e2ea1f7dd543a0d4b1f279d4e42a",
+      "branch_declarations": 0,
+      "checked": {
+        "TraceProof.agrees_table": "propext, Classical.choice, Quot.sound",
+        "TraceProof.agrees_step": "propext, Classical.choice, Quot.sound",
+        "TraceProof.all_bounds": "propext, Classical.choice, Quot.sound",
+        "TraceProof.restricted_statement": "propext, Classical.choice, Quot.sound"
+      }
+    }
+  ],
+  "branch_declarations": 5035,
+  "reference_checked_in_lean": true,
+  "original_task_solved": false,
+  "submitted": false
+}

@@ -1,0 +1,118 @@
+{
+  "rev": "f95db77bd6bbd8b1c86c0fc173f179c8ba506cca",
+  "rows": [
+    {
+      "module": "Conjectures.Erdos.P792",
+      "sha256": "0eedfa476c6a661047517f1321e108b5b4c0a2c00a757a54bf8dd2004701f6ba",
+      "file": "lean/Conjectures/Erdos/P792.lean",
+      "deps": []
+    },
+    {
+      "module": "Conjectures.Goldbach.R32TaoZieglerPartialSumsets.ArithmeticPrep",
+      "sha256": "cba767b2ee6db381744ff857f43e43d0084ca115b0653118fb45f955a025652e",
+      "file": "lean/Conjectures/Goldbach/R32TaoZieglerPartialSumsets/ArithmeticPrep.lean",
+      "deps": []
+    },
+    {
+      "module": "Conjectures.Goldbach.R32TaoZieglerPartialSumsets.HarmonicSquarefree",
+      "sha256": "9f12544cb74a5a962d72433b90fd8791f178e7535c2dda5ccb625246dd1a40ce",
+      "file": "lean/Conjectures/Goldbach/R32TaoZieglerPartialSumsets/HarmonicSquarefree.lean",
+      "deps": [
+        "Conjectures.Goldbach.R32TaoZieglerPartialSumsets.ArithmeticPrep"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.Base",
+      "sha256": "16834aaffb8b8a02ddfc0d7219b5efaeed654f63850e55f678c2db58553594cf",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/Base.lean",
+      "deps": [
+        "Conjectures.Erdos.P792",
+        "Conjectures.Goldbach.R32TaoZieglerPartialSumsets.HarmonicSquarefree"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.Varnavides",
+      "sha256": "1dbd2747d8cdc20668cf20d31dab8e65f8f4dd948a7389f80bc833e3b680c2c0",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/Varnavides.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.Base"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.DenseModel",
+      "sha256": "c96fd3d8c95c3e00cea11eea251eb9b2d951b422920c91d2c5147bf1a86a02dc",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/DenseModel.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.Base"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.CsStrongLf",
+      "sha256": "3c18d280f326529cb4ce81be458f1db7c77b972f3c3afae7761923dfffafb9b1",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/CsStrongLf.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.Base"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.SelbergWeights",
+      "sha256": "18e4500005ee105213ec48a073464d87b0cbb716081d80fdad251fcfdb3f9e5c",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/SelbergWeights.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.Base"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.CountingDensify",
+      "sha256": "9eca2cd6bab0583d4b7116b534208abf45d0535f5eedf02b2c3971786904a65c",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/CountingDensify.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.CsStrongLf"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.LinearForms",
+      "sha256": "83416d5e54587d1b1341dacc592673a92ebc013c1671249a1c83209878c74bf9",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/LinearForms.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.SelbergWeights"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.PrimeDensity",
+      "sha256": "c6802783a9ec7f81e285d2a6ad943113a7e2a79a073440796c03c961be20f408",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/PrimeDensity.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.SelbergWeights"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.RelativeSzemeredi",
+      "sha256": "6870d18cd92ccfd238f7d32fda8c809ab6e6f12b8269225abddbf6d2ddce6d65",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/RelativeSzemeredi.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.Varnavides",
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.DenseModel",
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.CountingDensify"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.MainProof",
+      "sha256": "6af65faa1b6ea9f9c32a09eda6d08aa7622cc1a57c87fe8998b236d89e2aa748",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi/MainProof.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.RelativeSzemeredi",
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.LinearForms",
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.PrimeDensity"
+      ]
+    },
+    {
+      "module": "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi",
+      "sha256": "3ca52fd7febf7cfa62f068ce626468d32a71257d0d7867a4948bf663a041092b",
+      "file": "lean/Conjectures/Goldbach/GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.lean",
+      "deps": [
+        "Conjectures.Goldbach.GreenTao2008PrimesArbitrarilyLongApAndRelativeSzemeredi.MainProof"
+      ]
+    }
+  ]
+}

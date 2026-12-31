@@ -31,8 +31,13 @@
 参数从大到小更新，右侧仍读旧状态。再补各个 $p^k,\ k\ge2$ 的 $\log p$ 即得 $\psi$。
 
 以小参数和阶乘余量递推初始化较大参数，采用对数奇幂级数向外舍入。端点对照按整数区间交集检验。另行重算极值见证及左极限，不需要读取原筛的素数序列。 \cite{source,provenance}
+
+\section{新增商值核算记录}
+独立商值法现已核对 32 个端点和 34 个极值见证。端点的交集记录采用 $2^{-70}$ 的整数尺度。在每个目标端点，先将互素余类区间求和，再补入整除模数的素数幂，最后与商值递推的 $\psi$ 区间取交集。见证记录采用 $10^{-12}$ 尺度，对左极限使用 $\psi(x-1)$，对实际值使用 $\psi(x)$。
+
+第十七行新增两个见证。它们与更新后的包络表相符。这次重算核对的是具体位置和商值区间，并为逐段筛法提供独立对照。 \cite{update1,update2}
 \section{适用范围与核验状态}
-Lean 核验递推、误差传播和位宽不变量。外部 C++ 的整段轨迹与执行结果以计算记录归档。 \cite{provenance}
+Lean 核验递推、误差传播和位宽不变量。32 个端点的交集与 34 个极值见证的执行证据以计算数据归档。 \cite{provenance}
 \clearpage
 \section{Lean 声明与核验线索}
 下列片段用 ASCII 展示 Lean 记号。各入口链接指向完整源码和实际行号。
@@ -66,5 +71,7 @@ end G018Legendre
 \begin{thebibliography}{9}
 \bibitem{source} 归档 Lean 源码. \path{lean/WeightedLegendre.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/lean/WeightedLegendre.lean}{来源}.
 \bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
+\bibitem{update1} \path{evidence/computations/aggregate/intersections.json}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/evidence/computations/aggregate/intersections.json}{来源}.
+\bibitem{update2} \path{evidence/computations/aggregate/witnesses.json}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/evidence/computations/aggregate/witnesses.json}{来源}.
 \end{thebibliography}
 \end{document}

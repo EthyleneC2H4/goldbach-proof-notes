@@ -1,0 +1,23 @@
+{
+  "snapshot": "2026-12-30T00:57:26+08:00",
+  "task": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-neighbor-prime-grid-criterion",
+  "submitted_theorem": "Conjectures.Goldbach.NeighborPrimeGridCriterion",
+  "source_sha256": "5cb6ca52aebf130c77c964722382b507aa7be887b8cd2dcb14d4ee4512b5ab11",
+  "frozen_statement_sha256": "40ea35c3663dbbed29c95413d86ae63b6aad374e8c820c8857bea7980dfc6e64",
+  "kernel_verdict": "ACCEPTED",
+  "archive_status": "alternative",
+  "account_state": "superseded",
+  "account_points_awarded": 0,
+  "platform_completed_CST": "2026-12-29 22:37:16",
+  "canonical_author": "fchvvjchvccj-cmyk",
+  "canonical_publication": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fbc0edec7ecfe3ab66b1373e17553ffd3939a185",
+  "canonical_source_sha256": "5d40e152dc4045c00c3c42c7b91e6845193a14398a0df8c538362170d4c4b8ef",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "local_axiom_reports": 23,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean": "4.36.0"
+}

@@ -25,11 +25,29 @@ Under RH, 640 zero-disk certificates and the last 49 rows of Table 8 have been c
 Each candidate center is $1/2+\mathrm{i}u/10^{24}$ and the disk radius is $10^{-14}$. Two Schwarz-lemma estimates control variation of a divided difference. Values of $\zeta$ at the center and one boundary point give a positive lower bound on the whole circle. If the disk were zero-free, the maximum-modulus principle for $1/\zeta$ would contradict the center estimate. RH places the zero on the critical line. A continuous real nonzero extension of $\xi(1/2+it)/(t-g)$ then gives the sign change.
 
 The two function evaluations use $2^{192}$ fixed-point arithmetic, 512 terms and twenty Euler--Maclaurin corrections. The certificate checks factorization, logarithm and square-root values, and remainder propagation. Signed zero pairs and piecewise trigonometric enclosures control the explicit formula in the last 49 rows. The first row needs only the weaker square-root input stated above. \cite{source,provenance}
+
+\section{The linked Main proof and a certificate for the first row}
+\path{G018TableMain.signs} passes \path{riemannHypothesis} from the upstream \path{Main} to the 640 certified zero disks. Hence \path{later} and \path{high_part} have types giving rows 2 through 50 and the range $x\ge3156000000^2$ in row 1 directly. The source records the upstream theorem and retains the original disk and phase certificates.
+
+The remaining interval in the first row is $e^{40}\le x<3156000000^2$. Set
+\[
+c_i=480000000^2(1017/1000)^i,\qquad
+x_{ij}=c_i(1+17j/10^9).
+\]
+For $0\le i<224$ and $0\le j<10^6$, add the endpoint $c_{224}$ to get 224,000,001 endpoints. Consecutive ratios are at most $1+17/10^9$. An error cap $2x/10^9$ at each endpoint gives the required square-root bound between endpoints by monotonicity of $\psi$.
+
+\path{IntegerSamples.lean} turns the endpoint tests into natural-number inequalities. Put $N=\lfloor x\rfloor$ and $b=\lfloor\log_2\operatorname{lcm}(1,\ldots,N)\rfloor$. It suffices to show
+\[
+\begin{aligned}
+999999998000000(N+1)&\le 693147180559945\,b,\\
+693147180559946(b+1)&\le 1000000002000000N .
+\end{aligned}
+\]
+The two factors around $10^{15}\log 2$ enclose the conversion from binary length to the logarithm of the least common multiple. \path{TableBoth.lean} proves that the resulting certificate implies the frozen target and that the last six rows of Büthe Table 1 suffice for these checks. \cite{update1,update2,update3}
 \section{Scope and verification}
-The recorded Lean replay covers the 640 disks and the last 49 rows, with RH explicit. The literature supplies a paper route for the first interval. Its corresponding Lean input is still pending. \cite{provenance}
+The current kernel-verified range is the last 49 rows and the high part of row 1. The integer reduction specifies the remaining 224,000,001 endpoint tests. The Main replay records 803 original source hashes, 175 grouped build units and 14 further adjustments. This archive update rechecked the grouped source generation. \cite{provenance}
 The task statements are recorded in \cite{task1}.
 Related mathematical sources and upstream inputs are listed in \cite{ref1,ref2}.
-\clearpage
 \section{Lean declarations and replay}
 The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
 \par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/lean/Delivery.lean#L19}{\path{all_signs}}
@@ -65,5 +83,8 @@ Recorded workspace checks
 \bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bklnw-table8-row-bounds}{Source}.
 \bibitem{ref1} BKLNW, Table 8. \href{https://arxiv.org/abs/2002.11068}{Source}.
 \bibitem{ref2} Büthe, Theorem 2. \href{https://arxiv.org/abs/1511.02032}{Source}.
+\bibitem{update1} \path{checkpoints/main-link/lean/TableMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/checkpoints/main-link/lean/TableMain.lean}{Source}.
+\bibitem{update2} \path{checkpoints/main-link/lean/TableBoth.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/checkpoints/main-link/lean/TableBoth.lean}{Source}.
+\bibitem{update3} \path{checkpoints/main-link/verification.json}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/checkpoints/main-link/verification.json}{Source}.
 \end{thebibliography}
 \end{document}

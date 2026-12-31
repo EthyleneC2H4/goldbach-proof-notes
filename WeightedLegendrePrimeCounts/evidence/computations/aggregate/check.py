@@ -55,7 +55,7 @@ def fun():
     require(q==j and c==sum(gcd(k,q)==1 for k in range(q)),x,j)
     join(a,b,t['scale'])
   short=f'through-{x}.txt'
-  for folder in ('production','cross-early','cross-medium','joinLeadA','joinLeadB','joinA','joinB','joinC',*('joinAdd'+ch for ch in 'ABCDEF')):
+  for folder in ('production','cross-early','cross-medium','joinLeadA','joinLeadB','joinA','joinB','joinC',*('joinAdd'+ch for ch in 'ABCDEF'),*(f'joinNext{j:02}'for j in range(12))):
    p=R/'buthe'/folder/('end.txt' if folder.startswith('join')else short)
    if not p.exists():continue
    u=dict((k,int(v))for k,v in map(str.split,p.read_text().splitlines()[:8]))
@@ -91,6 +91,8 @@ def fun():
   print('PASS',x,'pi',pi,'higher powers',pp,'psi projections',projs,*keys)
  if 'full' in sys.argv:require({10**14,128*10**12,200*10**12}.issubset({j['x']for j in results}),'missing high anchor')
  if 'extended' in sys.argv:require({a*10**12 for a in [100,128,200,244,284,320,352,380,400]}.issubset({j['x']for j in results}),'extended anchors')
+ if 'seventeenth' in sys.argv:
+  require({(400+400*k//12)*10**12 for k in range(1,13)}.issubset({j['x']for j in results}),'row 17')
  (D/'intersections.json').write_text(json.dumps(results,indent=1)+'\n')
  print('PASS points',len(results),'intersections',sum(row['projections']for row in results))
 if __name__=='__main__':fun()

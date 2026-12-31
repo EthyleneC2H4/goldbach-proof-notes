@@ -25,8 +25,13 @@ Under Dirichlet half-plane nonvanishing, variable-width unsmoothing gives $D(x;d
 Extract the steps of the accepted explicit formula that only need $c\ge2$ and $\delta=c/\sqrt x\le1/18$. Recheck unsmoothing on both sides, including primitive and imprimitive characters and the principal contribution. Set $c=d$. With $L=\log x$, $t=\log(2/\delta)$ and $u=\log d_{\max}$, one gets $t+u\le L/2+\log2$. Bound the quadratic kernel in terms of that sum to obtain $.0615L^2$ for the main zero contribution.
 
 At most five distinct primes divide $d\le10000$, so $d/\varphi(d)\le77/16$. Adding the principal, truncation and unsmoothing errors gives $.0685$. Finally $L^3/\sqrt x\le .0173$ implies the strict comparison with $x/(840\log x)$. \cite{source,provenance}
+
+\section{The Main entry for the variable-width tail}
+The original unsmoothing derivation took half-plane nonvanishing as a parameter. In \path{MainTail.lean}, the platform's \path{Main} supplies that parameter. The theorem \path{effective_tail} gives the original type \path{Tail}. Its specialization \path{unconditional_large} proves $D(x;d,a)<x/(840\log x)$ for $3\le d\le10^4$, $(a,d)=1$, and $x\ge1.7\cdot10^{12}$. The formal application retains the established constants and width choice.
+
+With the finite data denoted by \path{Remaining}, \path{from_finite_data} also gives optimality of the finite square-root bound, the two small-modulus consequences, and the equivalence of the blanket problem with its medium-modulus interval. Its Lean type keeps that finite input explicit. \cite{update1}
 \section{Scope and verification}
-The half-plane condition remains a hypothesis. The two stronger small-modulus consequences also use a specified finite square-root estimate. \cite{provenance}
+The linked large-argument tail has been recompiled. The stronger small-modulus and all-range joins use the finite input listed in \path{Remaining}. \cite{provenance}
 Related mathematical sources and upstream inputs are listed in \cite{ref1}.
 \section{Lean declarations and replay}
 The main Lean declarations are \path{G018Fine.combine_verified}.
@@ -67,5 +72,6 @@ Recorded workspace checks
 \bibitem{source} Archived Lean source. \path{lean/TwoResults.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorVariableWidthSmoothing/lean/TwoResults.lean}{Source}.
 \bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{Source}.
+\bibitem{update1} \path{checkpoints/main-link/lean/MainTail.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorVariableWidthSmoothing/checkpoints/main-link/lean/MainTail.lean}{Source}.
 \end{thebibliography}
 \end{document}

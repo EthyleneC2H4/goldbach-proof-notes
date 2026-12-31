@@ -1,0 +1,7 @@
+{
+  "module": "Conjectures.Goldbach.TmGoldbach17BlankSearch",
+  "sha256": "20530f9974ac66c980d69fb45786f7fcb697a8cd92e9cb01f6e4bd3439825ea3",
+  "file": "lean/Conjectures/Goldbach/TmGoldbach17BlankSearch.lean",
+  "commit": "18907f35d5d7f9b31c3ae4941987166c03a012dc",
+  "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/18907f35d5d7f9b31c3ae4941987166c03a012dc/lean/Conjectures/Goldbach/TmGoldbach17BlankSearch.lean"
+}

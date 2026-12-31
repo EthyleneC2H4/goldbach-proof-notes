@@ -47,4 +47,4 @@ def audit(maximum):
   out[x]=dict(primes_through_root=n,higher_powers=k,extra_l=l,extra_h=h)
  (D/'powers.json').write_text(json.dumps(dict(scale=A,first_million=small,rows=out),indent=1)+'\n')
  print('PASS',len(data))
-if __name__=='__main__':audit(int(sys.argv[1])if len(sys.argv)>1 else 4*10**14)
+if __name__=='__main__':audit(int(sys.argv[1])if len(sys.argv)>1 else 8*10**14)

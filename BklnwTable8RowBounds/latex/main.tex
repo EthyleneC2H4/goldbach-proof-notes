@@ -27,8 +27,27 @@
 每个候选中心为 $1/2+\mathrm{i}u/10^{24}$，圆盘半径 $10^{-14}$。两次 Schwarz 引理控制除差变化，用圆心及一边界点的 $\zeta$ 模下上界推出整个边界的正下界。若圆盘无零点，对 $1/\zeta$ 应用最大模原理矛盾。再使用 RH 把零点固定在临界线，验证 $\xi(1/2+it)/(t-g)$ 的连续实值非零延拓，便得到符号切换。
 
 两个 $\zeta$ 值以 $2^{192}$ 定点运算核查。采用 512 项和 20 阶 Euler--Maclaurin，逐项核对因子、对数、平方根和余项。把有符号零点对纳入显式公式后，用分段三角包络控制相位和，得到后 49 行。第一行通过较弱的平方根界即可接合。 \cite{source,provenance}
+
+\section{接入平台 Main 后的证明与第一行证书}
+\path{G018TableMain.signs} 将 \path{Main} 中的 \path{riemannHypothesis} 传给已经核验的 640 个圆盘。因而 \path{later} 和 \path{high_part} 的类型已直接给出第 2 至 50 行和第一行中 $x\ge3156000000^2$ 的区间，不再需要调用者另给 RH。这里使用的是上游 Main 的定理，640 个圆盘和相位计算仍是原有数值证书。
+
+首行剩余 $e^{40}\le x<3156000000^2$。定义
+\[
+c_i=480000000^2(1017/1000)^i,\qquad
+x_{ij}=c_i(1+17j/10^9).
+\]
+取 $0\le i<224$、$0\le j<10^6$，再加入 $c_{224}$，一共有 224000001 个端点。相邻点比值至多 $1+17/10^9$。若端点 $x$ 的误差不超过 $2x/10^9$，用 $\psi$ 单调性在相邻端点间比较即可推出所需的 $9\sqrt{x}$ 级别界。
+
+\path{IntegerSamples.lean} 将每个端点的检查改成自然数算术。置 $N=\lfloor x\rfloor$、$b=\lfloor\log_2\operatorname{lcm}(1,\ldots,N)\rfloor$，只需
+\[
+\begin{aligned}
+999999998000000(N+1)&\le 693147180559945\,b,\\
+693147180559946(b+1)&\le 1000000002000000N .
+\end{aligned}
+\]
+证明用 $\psi(x)=\log\operatorname{lcm}(1,\ldots,N)$ 和经过核对的 $\log 2$ 包络。\path{TableBoth.lean} 把这个证书接到完整冻结目标，同时证明 Büthe 表 1 的末六行足以给出全部端点条件。 \cite{update1,update2,update3}
 \section{适用范围与核验状态}
-640 个圆盘的数值及后 49 行由已记录的 Lean 复编支持，RH 仍是显式输入。第一段的文献界已有纸面衔接，对应整段的 Lean 形式化尚待完成。 \cite{provenance}
+当前内核验证范围是后 49 行和第一行高端。第一行低端已有自然数端点归约，224000001 个端点尚待核验。Main 重建清单保留 803 个原始源码哈希、175 个重建单元和 14 处额外调整。此更新重新核对了成组源码的生成摘要。 \cite{provenance}
 冻结题面见 \cite{task1}。
 数学来源及复用记录见 \cite{ref1,ref2}。
 \clearpage
@@ -67,5 +86,8 @@ theorem only_first (hRH : RiemannHypothesis) : Target  <->  G018Phase.StartOnly 
 \bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bklnw-table8-row-bounds}{来源}.
 \bibitem{ref1} BKLNW, Table 8. \href{https://arxiv.org/abs/2002.11068}{来源}.
 \bibitem{ref2} Büthe, Theorem 2. \href{https://arxiv.org/abs/1511.02032}{来源}.
+\bibitem{update1} \path{checkpoints/main-link/lean/TableMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/checkpoints/main-link/lean/TableMain.lean}{来源}.
+\bibitem{update2} \path{checkpoints/main-link/lean/TableBoth.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/checkpoints/main-link/lean/TableBoth.lean}{来源}.
+\bibitem{update3} \path{checkpoints/main-link/verification.json}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BklnwTable8RowBounds/checkpoints/main-link/verification.json}{来源}.
 \end{thebibliography}
 \end{document}

@@ -25,8 +25,15 @@ Set $D(x;q,a)=|\psi(x;q,a)-x/\varphi(q)|$. Lean directly verifies $D<.00096x/\lo
 Start the low-range computation at $105000$ and sieve eight mod-$30$ bit channels per page, recovering 167 residue configurations. Update the lower and upper states for primes and prime powers separately. The independently initialized page groups join only when every starting coordinate equals the preceding ending coordinate. Moving from the certified integer states to real intervals gives \path{StrictPrefix32}.
 
 For $10^{11}<n<10^{12}$, recover the small odd moduli from two reduced classes at four times the modulus, including a correction for powers of two. The remaining primes $29,31,37,41,43,47$ use a refined $1/32768$ mesh with fixed-point scale $2^{112}$ and explicit allowance for doubled moduli. Historical interval bounds supply the other high ranges. Beyond $10^{12}$, use the low-zero Poisson estimate under half-plane nonvanishing. \cite{source,provenance}
+
+\section{The linked verification of the infinite tail}
+\path{G018JointMain.small} invokes the right-half-plane nonvanishing theorem in the platform's reconstructed \path{Main}. For every reduced class of $3\le q\le105$ and $x\ge10^{12}$ it proves
+\[
+ D(x;q,a)<\frac{0.00096\,x}{\log x}.
+\]
+This is the infinite-range tail used by the local candidate. Its lower interval, high-range odd moduli, and three historical finite inputs retain their separate source and verification records. \cite{update1}
 \section{Scope and verification}
-The upload guard rejected two early versions. The revised source removes the contested dependency. All 127 auxiliary modules compiled locally, and the entry check makes the three historical intervals and nonvanishing explicit. The platform adopted another proof. \cite{provenance}
+The 127 auxiliary modules and the certified intervals are recorded in the local checks. The new entry supplies the actual upstream dependency for the infinite tail. The adopted all-range proof remains attributed to its platform author. \cite{provenance}
 The task statements are recorded in \cite{task1}.
 The upstream publication is recorded in \cite{publication}.
 Related mathematical sources and upstream inputs are listed in \cite{ref1}.
@@ -68,5 +75,6 @@ Recorded workspace checks
 \bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-psi-per-q-small}{Source}.
 \bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/66b452fa369adb4c245e5b6e2fad784b04d027cf}{Source}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{Source}.
+\bibitem{update1} \path{checkpoints/main-link/lean/JointMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorPsiPerQSmall/checkpoints/main-link/lean/JointMain.lean}{Source}.
 \end{thebibliography}
 \end{document}

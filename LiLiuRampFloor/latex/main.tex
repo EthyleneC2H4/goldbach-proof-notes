@@ -28,8 +28,15 @@ $J_N(z)=\sum_{d\le z,(d,N)=1}\mu(d)\log(z/d)/\varphi(d)$。独立 Lean 理论给
 先从四次多项式权的调和和估计出发，把 $\mu(d)/d$ 的估计转成 $\mu(d)/\varphi(d)$ 的权。排除偶因子后用几何级数处理主项；进一步排除整除 $N$ 的奇素数时，单调性保证下界不会减小。小参数部分以整数检查及对数端点补齐所有实数 $z$。
 
 应用层将短除数和拆成 $J_N$ 主项和带素数分布余差的尾项。调用半平面下的算术级数界再吸收尾项，得到严格线性余量。独立程序逐偶数检查到 $196608$，又用 22 个倍增区间将外部检查延伸到 $25769803776$。 \cite{source,provenance}
+
+\section{已接入的上游定理和有限剩余}
+\path{RampMain.lean} 从平台 \path{Main} 取得先前应用所需的半平面非零性。复编后的 \path{G018Ramp.above} 在每个偶数 $X\ge10^{30}$ 上直接证明
+\[
+ \frac{X}{3}+\frac{X}{3000}<\operatorname{total}(X).
+\]
+此外 \path{finite_iff} 将原冻结目标与 \path{FiniteFloor} 等价起来：既有大参数证明覆盖阈值以上，只须处理该有限版量化的偶数。这里的本地外部核算和平台已验收的另一稿仍有各自的记录。 \cite{update1}
 \section{适用范围与核验状态}
-Lean 的解析大阈值和外部有限核验各有范围，两者之间仍须拼接。平台采用另一稿的完整证明。 \cite{provenance}
+当前本地入口给定大参数上界域的核验证明和全题的有限归约。更早的外部有限范围不覆盖 $10^{30}$ 之前的整个区间。主台采用另一份完整证明。 \cite{provenance}
 冻结题面见 \cite{task1}。
 平台发布记录见 \cite{publication}。
 \section{Lean 声明与核验线索}
@@ -60,5 +67,6 @@ end G018Ramp
 \bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
 \bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-liu-ramp-floor}{来源}.
 \bibitem{publication} 上游发布。 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b7456ec48edea00921c59fa82074b4f02a97aba2}{来源}.
+\bibitem{update1} \path{checkpoints/main-link/lean/RampMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuRampFloor/checkpoints/main-link/lean/RampMain.lean}{来源}.
 \end{thebibliography}
 \end{document}

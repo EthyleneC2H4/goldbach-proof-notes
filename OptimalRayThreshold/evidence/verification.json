@@ -1,0 +1,23 @@
+{
+  "snapshot": "2026-12-30T00:57:26+08:00",
+  "task": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-optimal-ray-threshold",
+  "submitted_theorem": "Conjectures.Goldbach.OptimalRayThreshold",
+  "source_sha256": "01f5e589b1d8aba3cd8e42b8a3aa0e0369f44ed9682de71bacc95d4bb9f3e15c",
+  "frozen_statement_sha256": "abe65861e4e2700bb16384b10dd4f110c367c69c781130b30310bc18752e06bd",
+  "kernel_verdict": "ACCEPTED",
+  "archive_status": "alternative",
+  "account_state": "superseded",
+  "account_points_awarded": 0,
+  "platform_completed_CST": "2026-12-29 23:10:42",
+  "canonical_author": "carl-joseph-lee",
+  "canonical_publication": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/aef499ecf9079832d091fe15584d05b70e86322b",
+  "canonical_source_sha256": "a31f8bf4492c50b296d9cad2c0f01656b879c0d249ddef1d28e51255dbad50d5",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "local_axiom_reports": 51,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean": "4.36.0"
+}

@@ -29,8 +29,13 @@ Store only arguments at most $\sqrt X$ and quotients $\lfloor X/i\rfloor$, a set
 Updating in descending $v$ leaves the source states unchanged until they are read. Add $\log p$ for each higher prime power to recover $\psi$.
 
 Initialize large arguments from small sums and a controlled factorial remainder. Use outward-rounded odd-power logarithm series. Compare checkpoint enclosures by integer interval intersection, and recompute extremal witnesses including left limits. This computation does not read the primes produced by the original sieve. \cite{source,provenance}
+
+\section{The added quotient-sieve cross-checks}
+The independent quotient method now covers 32 checkpoints and 34 extremal witnesses. The interval intersections are stored on an integer scale of $2^{-70}$. At each checkpoint, add the reduced-residue intervals and the omitted prime powers dividing the modulus, then intersect the result with the quotient recurrence enclosure for $\psi$. Witness data use scale $10^{-12}$, with $\psi(x-1)$ for a left limit and $\psi(x)$ for the actual value.
+
+The seventeenth row contributes two new witnesses, both consistent with the updated enclosure table. The individual value checks give independent evidence for the reported extrema and join endpoints. \cite{update1,update2}
 \section{Scope and verification}
-Lean checks the recurrence, propagation and width hypotheses. The external C++ execution and its checkpoint outputs are computational evidence. \cite{provenance}
+Lean checks the recurrence, propagation, and width invariants. The 32 interval intersections and 34 witness computations are archived as external evidence. \cite{provenance}
 \clearpage
 \section{Lean declarations and replay}
 The following excerpts render Lean symbols in ASCII. Each link leads to the full source at the corresponding line.
@@ -64,5 +69,7 @@ Recorded workspace checks
 \begin{thebibliography}{9}
 \bibitem{source} Archived Lean source. \path{lean/WeightedLegendre.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/lean/WeightedLegendre.lean}{Source}.
 \bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
+\bibitem{update1} \path{evidence/computations/aggregate/intersections.json}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/evidence/computations/aggregate/intersections.json}{Source}.
+\bibitem{update2} \path{evidence/computations/aggregate/witnesses.json}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/WeightedLegendrePrimeCounts/evidence/computations/aggregate/witnesses.json}{Source}.
 \end{thebibliography}
 \end{document}

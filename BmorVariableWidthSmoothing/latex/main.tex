@@ -27,8 +27,13 @@
 从已验收显式公式抽出只需 $c\ge2$ 与 $\delta=c/\sqrt x\le1/18$ 的步骤。对本原、非本原与主特征分别重证上下去平滑界，再令 $c=d$。以 $L=\log x$、$t=\log(2/\delta)$、$u=\log d_{\max}$，得到 $t+u\le L/2+\log2$。对显式核的二次式用 $t+u$ 上界，主零点部分因而至多 $.0615L^2$。
 
 由于 $d\le10000$ 至多有五个不同素因子，$d/\varphi(d)\le77/16$。加入主特征、截断及去平滑余量，得到 $.0685$。最后用 $L^3/\sqrt x\le .0173$ 使指数型误差严格小于 $x/(840\log x)$。 \cite{source,provenance}
+
+\section{变宽尾估计的 Main 入口}
+原去平滑推导以半平面非零性为参数。新增 \path{MainTail.lean} 一次性把平台 \path{Main} 的对应定理代入。\path{effective_tail} 得到原定义的 \path{Tail}，而 \path{unconditional_large} 对 $3\le d\le10^4$、$(a,d)=1$，在 $x\ge1.7\cdot10^{12}$ 给出严格的 $D(x;d,a)<x/(840\log x)$。这一步沿用已证的常数和宽度选择。
+
+若另提供原 \path{Remaining} 中的有限材料，\path{from_finite_data} 还会建立有限平方根界的最优性、两项小模数推论，以及覆盖界与中模数区间的等价。其类型保存 \path{Remaining} 作为显式前提。 \cite{update1}
 \section{适用范围与核验状态}
-半平面条件仍在声明中。更强的小模数常数和提前的起点还调用一个指定的有限平方根界；本条目保留原始充分条件。 \cite{provenance}
+关联 Main 的大型参数尾界已复编。小模数的加强和全区间组合仍需代码中列出的有限输入。 \cite{provenance}
 数学来源及复用记录见 \cite{ref1}。
 \section{Lean 声明与核验线索}
 入口及主要核验声明为 \path{G018Fine.combine_verified}。
@@ -69,5 +74,6 @@ theorem applied (hgrh : HalfPlane) : Tail := by
 \bibitem{source} 归档 Lean 源码. \path{lean/TwoResults.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorVariableWidthSmoothing/lean/TwoResults.lean}{来源}.
 \bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{来源}.
+\bibitem{update1} \path{checkpoints/main-link/lean/MainTail.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorVariableWidthSmoothing/checkpoints/main-link/lean/MainTail.lean}{来源}.
 \end{thebibliography}
 \end{document}

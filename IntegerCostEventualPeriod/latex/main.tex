@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{整数成本递推的最终周期与精确起点}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={整数成本递推的最终周期与精确起点},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{冻结成本问题}
+令变量集合 $V$ 有限，允许约束集合 $I$ 无限。在规模 $t$ 的可行集为
+\[
+ F(t)=\{y\in\NN^V : L_i\cdot y+t a_i=R_i\cdot y+t b_i\quad(i\in I)\}.
+\]
+由 $x\in F(1)$ 得到 $tx\in F(t)$。给非负整数费用 $w$，定义 $f(t)=\min_{y\in F(t)}w\cdot y$。送验命题证明存在正步长 $h$ 使 $f(h)t\le f(t)h$ 对每个 $t$ 成立，并且从某处开始
+\[
+ f(t+h)=f(t)+f(h).
+\]
+之后的本地加强给出显式起点 $(h-1)(H-1)$ 和相配的最优解构造。 \cite{source}
+\section{良拟序、单位成本与周期}
+可行对 $(t,y)$ 对加法封闭。若一个可行对逐坐标盖过另一个，差也可行。将正规模可行对看作 $\NN\times\NN^V$ 的子集，由 Dickson 引理得到有限覆盖 $T$，其中每个正规模可行对都盖住至少一个 $T$ 中的元素。无限的约束标签只出现在可行性的逐行验证，良拟序作用在有限坐标上。
+
+在 $T$ 中取单位成本最小者。按规模对可行对减去被覆盖元素，再强归纳，可知它的单位成本在全体中最小。取对应规模的最优值，定义
+\[
+ g(t)=hf(t)-tf(h),\qquad C(t)=\sum_{i<h}g(t+i).
+\]
+$g$ 非负且次可加，同时沿步长 $h$ 不增。由
+$C(t+1)+g(t)=C(t)+g(t+h)$，$C$ 是不增的自然数序列。取其最小值的一个达到位置，此后相等，故 $g(t+h)=g(t)$，还原即得递推。 \cite{source}
+\section{统一规模上界与纪录点}
+令 $H$ 为有限覆盖中最大的规模。将规模 $t$ 的最优向量减去覆盖元素，对应 $t=u+v$、$1\le v\le H$。最优性与次可加性合起来得到 $f(t)=f(u)+f(v)$。对一个达到最优单位成本的规模同样分拆，可选 $1\le h\le H$，而 $H$ 与费用权无关。
+
+若 $g(t)$ 严格小于所有较早同余位置的值，称 $t$ 为纪录点。令
+\[
+ A_t=\{s\bmod h:s\le t,\ g(s)\le g(t)\}.
+\]
+在保持成本的分拆 $t=u+v$ 中，$u$ 必须也是纪录点。否则有较早同余位置 $u'$，用 $u'+v$ 将否定 $t$ 的纪录。正性和次可加性给 $A_u\subsetneq A_t$，新元素包含 $t\bmod h$。故 $t+H\le |A_t|H\le hH$。若在 $n$ 处递推失败，$n+h$ 是纪录点，于是 $n+h\le(h-1)H$，即 $n<(h-1)(H-1)$。在界之后加上一份固定的规模 $h$ 最优解，仍得到最优解。 \cite{source}
+\section{三变量的尖锐性}
+对 $h\ge2$，在 $a+hb+(h+1)c=t$ 下使 $a$ 最小。零成本的最低正规模为 $h$，分拆所需最小上界为 $h+1$。取 $t_*=h(h-1)-1$。若 $t_*$ 有零成本表示，则 $t_*=h(b+c)+c$ 且 $b+c<h-1$，但模 $h$ 条件要求 $h\mid(c+1)$，矛盾。另一方面 $t_*+h=(h-1)(h+1)$ 的成本为零，故递推在统一界之前一项确实失败。 \cite{source}
+\section{核验范围}
+冻结稿经平台 LECK 通过并归为备选。显式起点、最优解搬运与尖锐例均来自随附的本地 Lean 模块。15 项公理打印均在标准公理范围内。分拆界 $H$ 由有限覆盖存在性给出，应用如需有效计算 $H$ 还须提供覆盖证书。 \cite{verification}
+\par 参见冻结题面、归档源码和核验报告 \cite{source,verification,task,publication}。
+\section{原 Lean 类型、实现和复编入口}
+下列片段将 Lean 符号转写为 ASCII。链接指向完整源码的相应行。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/lean/IntegerCostEventualPeriod.lean#L145}{\path{IntegerCostEventualPeriod}}
+\begin{Verbatim}
+theorem Conjectures.Goldbach.IntegerCostEventualPeriod : (by
+  classical
+  exact forall  (V I : Type) [Fintype V] (L R : I  ->  V  ->  Nat) (a b : I  ->  Nat)
+    (w x : V  ->  Nat),
+    let cost := fun u y : V  ->  Nat => sum  v, u v * y v
+    let ok := fun t (y : V  ->  Nat) => forall  i, cost (L i) y + t*a i = cost (R i) y + t*b i
+    ok 1 x  ->  exists  f : Nat  ->  Nat,
+      (forall  t, (exists  y, ok t y  /\  cost w y = f t)  /\  (forall  y, ok t y  ->  f t <= cost w y))  /\
+      exists  h : Nat, 0 < h  /\  (forall  t, f h * t <= f t * h)  /\
+        exists  N : Nat, forall  t >= N, f (t+h) = f t + f h) := by
+  intro V I inst L R a b w x
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/lean/IntegerCostOnset.lean#L386}{\path{ray_bound}}
+\begin{Verbatim}
+theorem ray_bound (L R : I  ->  V  ->  Nat) (a b : I  ->  Nat) (x : V  ->  Nat)
+    (hx : SystemOK L R a b 1 x) :
+    exists  H : Nat, 0 < H  /\  forall  w : V  ->  Nat, exists  f : Nat  ->  Nat, Optimal (SystemOK L R a b) w f  /\
+      exists  h : Nat, 0 < h  /\  h <= H  /\  (forall  t, f h*t <= f t*h)  /\
+        forall  t >= (h-1)*(H-1), f (t+h) = f t + f h := by
+  apply uniform_bound (SystemOK L R a b)
+  * intro t
+    refine <fun v => t*x v,fun i => ?_>
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/lean/IntegerCostSharp.lean#L106}{\path{sharp}}
+\par\medskip 复编脚本见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/replay.sh}{\path{replay.sh}}. 使用 Lean 4.36.0 及锁定的 Mathlib。
+\par\smallskip Codex 根据本地源码和核验记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/IntegerCostEventualPeriod/lean}{来源}.
+\bibitem{verification} 核验状态、冻结目标与源码指纹. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/IntegerCostEventualPeriod/evidence/verification.json}{来源}.
+\bibitem{task} 平台冻结题面. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-integer-cost-eventual-period}{来源}.
+\bibitem{publication} 公开采用版本. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e32a81c6b08d5482ee2d009d1107fe2d9c6a0f}{来源}.
+\end{thebibliography}
+\end{document}

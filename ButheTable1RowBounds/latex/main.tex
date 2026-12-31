@@ -16,19 +16,28 @@
 \setlength{\emergencystretch}{2em}
 \fvset{fontsize=\small,breaklines,breakanywhere}
 
-\title{Büthe 表 1 的跳点归约与前十六行}
+\title{Büthe 表 1 的跳点归约与前十七行}
 \author{Goldbach 形式化证明归档}
-\hypersetup{pdftitle={Büthe 表 1 的跳点归约与前十六行},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\hypersetup{pdftitle={Büthe 表 1 的跳点归约与前十七行},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
 \begin{document}
 \maketitle
 \section{命题与已证结果}
-Lean 把冻结 31 行实变量条件等价地改写为有限的端点与素数幂跳点检查。外部整数包络核完前 16 行，最后一行覆盖至 $4\cdot10^{14}$。 \cite{source}
+Lean 把冻结 31 行实变量条件等价地改写为有限的端点与素数幂跳点检查。外部整数包络核完前 17 行，最后一行覆盖至 $8\cdot10^{14}$。 \cite{source}
 \section{证明推导}
 在相邻素数幂之间，$\psi(x)$ 保持常数。将 $(x-\psi(x))/\sqrt x$ 写成 $\sqrt x-\psi/\sqrt x$ 后可见它递增。所以每段的下界由左侧实际值给出，上界由右端的左极限给出。跳点处对实际值和左极限分别应用冻结不等式，闭区间最后端点也单独检查。Lean 保留冻结的全部 31 行，并证明这个检查与原逐实数条件互推。
 
 外部计算用整数与有向对数包络给出每段的可验证上下界。对第十六行 $[2\cdot10^{14},4\cdot10^{14}]$ 得到 $[-.4884593,.6494605]$。独立商值递推重算前 16 行的 32 个极值见证，包括最大值处的左极限。 \cite{source,provenance}
+
+\section{第十七行与独立见证}
+第十七行覆盖 $[4\cdot10^{14},8\cdot10^{14}]$。本次外部整数包络对 $R(x)=(x-\psi(x))/\sqrt{x}$ 给出
+\[
+ -0.5455786\le R(x)\le0.6241016 .
+\]
+下界内侧的见证在 $606146968731097$，采用跳点处的实际值。上界内侧的见证在 $480095172446543$，采用左极限。至此独立复算已核对 34 个极值见证。原来的跳点等价仍适用于这些数值输入。
+
+另一个接口是 BKLNW 表 8 的早段证明。Büthe 表 1 的末六行足以推出该证明所需的自然数端点条件。两组表的有限核验各自记录，末六行仍是 BKLNW 联结证明的输入。 \cite{update1,update2,updref1}
 \section{适用范围与核验状态}
-跳点等价式属于本地形式化证明。逐行数值核查属于有代码与数据的外部计算，剩余 15 行的数值不等式仍待该路线核完。 \cite{provenance}
+内核完成的是 31 行的跳点等价。外部整数计算覆盖前 17 行，剩余 14 行仍是这一路线的数值目标。 \cite{provenance}
 冻结题面见 \cite{task1}。
 数学来源及复用记录见 \cite{ref1}。
 \section{Lean 声明与核验线索}
@@ -88,5 +97,8 @@ theorem table_iff :
 \bibitem{provenance} 归档清单与每份源码的 SHA-256。 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{来源}.
 \bibitem{task1} Goldbach 研究台。 \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-buthe-table1-row-bounds}{来源}.
 \bibitem{ref1} Büthe, Table 1. \href{https://arxiv.org/abs/1511.02032}{来源}.
+\bibitem{update1} \path{evidence/table/enclosures.csv}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/evidence/table/enclosures.csv}{来源}.
+\bibitem{update2} \path{evidence/table/report.py}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/ButheTable1RowBounds/evidence/table/report.py}{来源}.
+\bibitem{updref1} BKLNW endpoint reduction. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/BklnwTable8RowBounds}{来源}.
 \end{thebibliography}
 \end{document}

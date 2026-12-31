@@ -26,8 +26,15 @@ $J_N(z)=\sum_{d\le z,(d,N)=1}\mu(d)\log(z/d)/\varphi(d)$. The local Lean proof g
 Begin with a harmonic estimate with quartic polynomial weight and convert the coefficient $\mu(d)/d$ to $\mu(d)/\varphi(d)$. A geometric-series argument removes the even divisors. Monotonicity under removal of the additional odd prime divisors of $N$ gives the comparison with $J_2$. Small arguments are covered by finite bounds and a logarithmic endpoint argument for real $z$.
 
 The application splits the short-divisor sum into the $J_N$ main term and progression errors. Apply the half-plane progression bound and absorb the tail, retaining the positive linear margin. External computations check each even integer through $196608$ and extend the interval checks through $25769803776$ in 22 dyadic ranges. \cite{source,provenance}
+
+\section{Linked upstream theorem and the finite remainder}
+\path{RampMain.lean} supplies the half-plane input from the platform's \path{Main}. The recompiled \path{G018Ramp.above} directly proves
+\[
+ \frac{X}{3}+\frac{X}{3000}<\operatorname{total}(X)
+\]
+for every even integer $X\ge10^{30}$. In addition, \path{finite_iff} identifies the frozen statement with \path{FiniteFloor}. The large-argument theorem discharges the tail, leaving the finite range quantified by that type. The local computations and the platform's adopted independent proof have separate records. \cite{update1}
 \section{Scope and verification}
-The external finite range and the formal large threshold have distinct coverage. This route still needs the intervening range. Another contribution supplied the platform's published proof. \cite{provenance}
+The linked entry certifies the large range and reduces the whole problem to a finite version. The earlier external computations cover only part of that finite range. A separate contribution supplied the platform's published proof. \cite{provenance}
 The task statements are recorded in \cite{task1}.
 The upstream publication is recorded in \cite{publication}.
 \section{Lean declarations and replay}
@@ -58,5 +65,6 @@ Recorded workspace checks
 \bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
 \bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-li-liu-ramp-floor}{Source}.
 \bibitem{publication} Upstream publication. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b7456ec48edea00921c59fa82074b4f02a97aba2}{Source}.
+\bibitem{update1} \path{checkpoints/main-link/lean/RampMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/LiLiuRampFloor/checkpoints/main-link/lean/RampMain.lean}{Source}.
 \end{thebibliography}
 \end{document}

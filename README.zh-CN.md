@@ -1,8 +1,17 @@
 # Lean 证明与双语笔记
 
-[English](README.md) · **简体中文** · [证明清单](proofs.json) · [研究进展](#新增的本地证明与研究进展) · [复编 Lean](#复编-lean)
+[English](README.md) · **简体中文** · [证明清单](proofs.json) · [最新进展](#最新进展) · [研究进展](#新增的本地证明与研究进展) · [复编 Lean](#复编-lean)
 
-归档收录 87 个条目，其中 9 项由平台以 EthyleneC2H4 名义发布。首批为 G009 早期快照，增补包含 G009 后续至 G018 的工作台成果。每个条目都有 Lean 源码、中文和英文 LaTeX 及 PDF。新增说明从假设、推导到 Lean 声明逐步对照，并写明已核验范围。
+归档收录 91 个条目，其中 9 项由平台以 EthyleneC2H4 名义发布。每项附 Lean 源码和 AMS 格式的中英文 LaTeX 与 PDF。进展说明区分平台核验、公开采用、本地复编和外部计算。
+
+## 最新进展
+
+工作台快照为北京时间 2026 年 12 月 30 日 00:57。新增三个通过平台内核、收录为备选证明的题目，以及一个 13 至 16 态参考轨迹的精确界。详细说明与复编输入均在各命题目录。 [相邻素数网格](NeighborPrimeGridCriterion/) · [整数成本最终周期](IntegerCostEventualPeriod/) · [最优射线统一起点](OptimalRayThreshold/) · [参考轨迹上限](TmGoldbachReferenceTraceLimits/)
+
+- BKLNW 表 8 的后 49 行和首行高端已接入上游 Main。首行余段归约为 224000001 个自然数端点条件。 [表 8 更新](BklnwTable8RowBounds/) · [Main 接合包](BklnwTable8RowBounds/checkpoints/main-link/)
+- BMOR 覆盖界的已接合尾段始于 $6.4\cdot10^{11}$，$1.7\cdot10^{12}$ 起用更紧常数。小模数尾段和变宽去平滑已接入同一套上游依赖。李–刘短除数的已接合范围始于 $10^{30}$。 [覆盖界](BmorThm11PsiBlanket/) · [小模数](BmorPsiPerQSmall/) · [变宽去平滑](BmorVariableWidthSmoothing/) · [短除数](LiLiuRampFloor/)
+- Büthe 表 1 的外部核验覆盖 17 行，至 $8\cdot10^{14}$。独立商值核验有 32 个检查点和 34 个极值见证。首百万平方根估计的拆题提案已进入上游题库。 [Büthe 表](ButheTable1RowBounds/) · [独立商值核算](WeightedLegendrePrimeCounts/) · [首百万证书](BmorThm19PsiSqrt/)
+- 本地两步循环证明的说明已补上平台采用的独立 17 态真停机构造与参考轨迹结果。 [17 态两步循环](TmGoldbach17BlankSearch/)
 
 ## 按核验状态阅读
 
@@ -185,7 +194,7 @@ G018 · 本人获平台发布 · [发布记录](https://github.com/CGandGameEngi
 同一目标的多轮推进收在相应命题目录。状态以工作台的核验记录为依据。有限区间核验、外部计算、带条件归约和未被采用的提交均有独立的结论范围，详见各篇说明。
 
 <details>
-<summary>独立稿获平台内核通过，平台采用先稿 (3)</summary>
+<summary>独立稿获平台内核通过，平台采用先稿 (6)</summary>
 
 **[平方自由模数 Kloosterman 和的公因子界](SquarefreeKloostermanCommonDivisor/)**<br>
 [Lean](SquarefreeKloostermanCommonDivisor/lean/Conjectures/Goldbach/SquarefreeKloostermanCommonDivisor.lean) · [中文 PDF](SquarefreeKloostermanCommonDivisor/proof.pdf) · [中文 TeX](SquarefreeKloostermanCommonDivisor/latex/main.tex) · [English PDF](SquarefreeKloostermanCommonDivisor/proof.en.pdf) · [EN TeX](SquarefreeKloostermanCommonDivisor/latex/main.en.tex)<br>
@@ -198,6 +207,18 @@ G016 · 独立稿获平台内核通过，平台采用先稿 · [上游发布](ht
 **[可变 Fourier 截点的哥德巴赫例外集界](RedMovingCutoffGoldbachExceptions/)**<br>
 [Lean](RedMovingCutoffGoldbachExceptions/lean/Conjectures/Goldbach/RedMovingCutoffGoldbachExceptions.lean) · [中文 PDF](RedMovingCutoffGoldbachExceptions/proof.pdf) · [中文 TeX](RedMovingCutoffGoldbachExceptions/latex/main.tex) · [English PDF](RedMovingCutoffGoldbachExceptions/proof.en.pdf) · [EN TeX](RedMovingCutoffGoldbachExceptions/latex/main.en.tex)<br>
 G016 · 独立稿获平台内核通过，平台采用先稿 · [上游发布](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/d3580173718b10e561f79bbb9183403471a752c8) · [题面](https://www.goldbach.tech/api/v1/tasks/L-goldbach-red-moving-cutoff-goldbach-exceptions)
+
+**[相邻素数网格判据与最小中心](NeighborPrimeGridCriterion/)**<br>
+[Lean](NeighborPrimeGridCriterion/lean/NeighborPrimeGridCriterion.lean) · [中文 PDF](NeighborPrimeGridCriterion/proof.pdf) · [中文 TeX](NeighborPrimeGridCriterion/latex/main.tex) · [English PDF](NeighborPrimeGridCriterion/proof.en.pdf) · [EN TeX](NeighborPrimeGridCriterion/latex/main.en.tex)<br>
+G018 · 独立稿获平台内核通过，平台采用先稿 · [上游发布](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fbc0edec7ecfe3ab66b1373e17553ffd3939a185) · [题面](https://www.goldbach.tech/api/v1/tasks/L-goldbach-neighbor-prime-grid-criterion)
+
+**[整数成本递推的最终周期与精确起点](IntegerCostEventualPeriod/)**<br>
+[Lean](IntegerCostEventualPeriod/lean/IntegerCostEventualPeriod.lean) · [中文 PDF](IntegerCostEventualPeriod/proof.pdf) · [中文 TeX](IntegerCostEventualPeriod/latex/main.tex) · [English PDF](IntegerCostEventualPeriod/proof.en.pdf) · [EN TeX](IntegerCostEventualPeriod/latex/main.en.tex)<br>
+G018 · 独立稿获平台内核通过，平台采用先稿 · [上游发布](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e32a81c6b08d5482ee2d009d1107fe2d9c6a0f) · [题面](https://www.goldbach.tech/api/v1/tasks/L-goldbach-integer-cost-eventual-period)
+
+**[三条整数约束下的最优射线统一起点](OptimalRayThreshold/)**<br>
+[Lean](OptimalRayThreshold/lean/OptimalRayThreshold.lean) · [中文 PDF](OptimalRayThreshold/proof.pdf) · [中文 TeX](OptimalRayThreshold/latex/main.tex) · [English PDF](OptimalRayThreshold/proof.en.pdf) · [EN TeX](OptimalRayThreshold/latex/main.en.tex)<br>
+G018 · 独立稿获平台内核通过，平台采用先稿 · [上游发布](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/aef499ecf9079832d091fe15584d05b70e86322b) · [题面](https://www.goldbach.tech/api/v1/tasks/L-goldbach-optimal-ray-threshold)
 
 </details>
 
@@ -284,7 +305,7 @@ G018 · 提案命题的完整本地证明 · [题面](https://www.goldbach.tech/
 </details>
 
 <details>
-<summary>已核验的阶段成果 (9)</summary>
+<summary>已核验的阶段成果 (10)</summary>
 
 **[李氏 S2 原筛集下界与高模数缺口](WeakChenLi2026S2SieveLower/)**<br>
 [Lean](WeakChenLi2026S2SieveLower/lean/LiS2Direct.lean) · [中文 PDF](WeakChenLi2026S2SieveLower/proof.pdf) · [中文 TeX](WeakChenLi2026S2SieveLower/latex/main.tex) · [English PDF](WeakChenLi2026S2SieveLower/proof.en.pdf) · [EN TeX](WeakChenLi2026S2SieveLower/latex/main.en.tex)<br>
@@ -322,12 +343,16 @@ G018 · 已核验的阶段成果 · [题面](https://www.goldbach.tech/api/v1/ta
 [Lean](TmGoldbach17BlankSearch/lean/Cycle17.lean) · [中文 PDF](TmGoldbach17BlankSearch/proof.pdf) · [中文 TeX](TmGoldbach17BlankSearch/latex/main.tex) · [English PDF](TmGoldbach17BlankSearch/proof.en.pdf) · [EN TeX](TmGoldbach17BlankSearch/latex/main.en.tex)<br>
 G018 · 已核验的阶段成果 · [题面](https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach17-blank-search)
 
+**[13 至 16 态空带机的参考轨迹上限](TmGoldbachReferenceTraceLimits/)**<br>
+[Lean](TmGoldbachReferenceTraceLimits/lean/TraceFinal.lean) · [中文 PDF](TmGoldbachReferenceTraceLimits/proof.pdf) · [中文 TeX](TmGoldbachReferenceTraceLimits/latex/main.tex) · [English PDF](TmGoldbachReferenceTraceLimits/proof.en.pdf) · [EN TeX](TmGoldbachReferenceTraceLimits/latex/main.en.tex)<br>
+G018 · 已核验的阶段成果 · [题面](https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach16-blank-search)
+
 </details>
 
 <details>
 <summary>有限区间成果，附计算及形式化核验 (4)</summary>
 
-**[Büthe 表 1 的跳点归约与前十六行](ButheTable1RowBounds/)**<br>
+**[Büthe 表 1 的跳点归约与前十七行](ButheTable1RowBounds/)**<br>
 [Lean](ButheTable1RowBounds/lean/TableReduction.lean) · [中文 PDF](ButheTable1RowBounds/proof.pdf) · [中文 TeX](ButheTable1RowBounds/latex/main.tex) · [English PDF](ButheTable1RowBounds/proof.en.pdf) · [EN TeX](ButheTable1RowBounds/latex/main.en.tex)<br>
 G018 · 有限区间成果，附计算及形式化核验 · [题面](https://www.goldbach.tech/api/v1/tasks/L-goldbach-buthe-table1-row-bounds)
 

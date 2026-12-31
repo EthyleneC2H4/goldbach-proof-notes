@@ -1,0 +1,23 @@
+{
+  "snapshot": "2026-12-30T00:57:26+08:00",
+  "task": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-integer-cost-eventual-period",
+  "submitted_theorem": "Conjectures.Goldbach.IntegerCostEventualPeriod",
+  "source_sha256": "de3d74d022f39ef91fa5c5c9cff68076e145a93ad8d9de054b20dff11ee7b17e",
+  "frozen_statement_sha256": "423ce671ea0d8c1963755dcc5aac207b8182655f6f0dfc5115886c08933ef441",
+  "kernel_verdict": "ACCEPTED",
+  "archive_status": "alternative",
+  "account_state": "superseded",
+  "account_points_awarded": 0,
+  "platform_completed_CST": "2026-12-29 23:00:50",
+  "canonical_author": "fchvvjchvccj-cmyk",
+  "canonical_publication": "https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/72e32a81c6b08d5482ee2d009d1107fe2d9c6a0f",
+  "canonical_source_sha256": "39b213e70b195a2044867c77aa7b037967a3b5bd13064fe4b6ff0ea7749f4092",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "local_axiom_reports": 15,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean": "4.36.0"
+}

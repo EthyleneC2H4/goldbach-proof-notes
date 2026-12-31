@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmathrm{lmroman10-regular.otf}
+\renewcommand{\refname}{参考文献}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\setlength{\emergencystretch}{2em}
+\fvset{fontsize=\small,breaklines,breakanywhere}
+
+\title{13 至 16 态空带机的参考轨迹上限}
+\author{Goldbach 形式化证明归档}
+\hypersetup{pdftitle={13 至 16 态空带机的参考轨迹上限},pdfauthor={Goldbach 形式化证明归档},pdflang={zh-CN}}
+\begin{document}
+\maketitle
+\section{比较对象与四个精确上限}
+从双向全零带、原点读头和编号 0 状态出发，逐步比较候选机与公开 17 态参考机的写入位与移动方向。两台机器的内部状态可以重新编号。长度为匹配的动作数，第一步编号为 0。Lean 证明下表的两类最大值均可以达到。
+\[
+\begin{array}{c|r|r|r}
+\text{状态数} & \text{有未定义动作} & \text{空带运行最终停机} & \text{停机见证时刻}\\ \hline
+13&63&63&63\\
+14&74&73&73\\
+15&189&189&255\\
+16&204&204&204
+\end{array}
+\] \cite{source}
+\section{如何从相同输出迫使状态分离}
+从同一空带出发，某一步写入内容和方向决定下一张相对磁带。因此匹配的输出前缀也确定了两机共同的读入串。若时刻 $i,j$ 有相同的状态与读入符号，则确定性迫使相同动作和相同后继状态。反过来，在后续若干步保持相同读入、输出却分歧时，两处的当下状态就不同。单个直接冲突只需向后看至多六步，状态相等可以沿相同读入传播多次。
+
+用这些推理维护一列已证互不相等的状态代表。若转移表至少缺一处动作，其状态作为额外的代表，所有读取相应符号而仍在前缀内的状态都不能取它。对缺的是读 0 还是读 1 分别展开。每一时刻若等于一个代表则传播确定性，否则产生新代表；超过预算时矛盾。上界的分支证书均为 Lean 证明项。下界是具体小机器表和空带执行，由内核规约检查。原始枚举只用于寻找见证及分支顺序。 \cite{source}
+\section{14 态的差一步和 16 态的冻结推论}
+14 态候选若有缺失动作且匹配 74 步，强制状态 $q_{13}=q_{20}=q_{74}$。从第 74 步起，\path{TraceDrift.lean} 证明七步后控制条件恢复，读头右移一格。该不变量产生无限运行，故确实停机的一列只能匹配 73 步。
+
+16 态候选若匹配前 204 步且表中留有缺失动作，则在时刻 204 停机。冻结的时间界会给出不超过 $2\cdot204+4=412$ 的偶数反例。Lean 的有限区间检查排除了这样的反例。冻结存在式仍允许总表。若所有偶数均满足双素数表示，就可将见证的缺失动作全部补齐，使 204 步前缀不变且其后永不停机。由此，加上指定前缀的 16 态存在式与二元哥德巴赫猜想等价。其他枚举次序或轨迹仍属于原题的搜索范围。 \cite{source}
+\section{核验与范围}
+22 个本地 Lean 文件记录了 40 项公理打印。复编脚本可以单独添加 \path{reference}，从固定上游提交核对 17 态机的 34 项指令及一步语义。该限制结论作为研究进展归档，原平台任务仍具有允许任意轨迹的完整量词。 \cite{source}
+\par 参见冻结题面、归档源码和核验报告 \cite{source,verification,task,input1}。
+\section{原 Lean 类型、实现和复编入口}
+下列片段将 Lean 符号转写为 ASCII。链接指向完整源码的相应行。
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/lean/TraceFinal.lean#L51}{\path{all_bounds}}
+\begin{Verbatim}
+theorem all_bounds :
+    IsGreatest {L : Nat | reachable 13 L} 63  /\
+    IsGreatest {L : Nat | reachable 14 L} 73  /\
+    IsGreatest {L : Nat | reachable 15 L} 189  /\
+    IsGreatest {L : Nat | reachable 16 L} 204 :=
+  <reachable13,reachable14,reachable15,reachable16>
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/lean/TraceCut.lean#L65}{\path{forced204}}
+\begin{Verbatim}
+theorem forced204 {M : Table 16} (hf : Follows M 204)
+    (hm : missing M) : haltAt M 204 := by
+  obtain <x,b,hx> := hm
+  have ht := get_trace M hf (inputs (by decide))
+  obtain <m,hs,he> := marked ht x hx
+  cases b with
+  | true => exact (Law.Early1absurd m).elim
+  | false =>
+-- ...
+\end{Verbatim}
+\par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/lean/TraceCut.lean#L133}{\path{restricted_statement}}
+\par\medskip 复编脚本见 \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/replay.sh}{\path{replay.sh}}. 使用 Lean 4.36.0 及锁定的 Mathlib。
+\par\smallskip Codex 根据本地源码和核验记录整理本说明。
+\begin{thebibliography}{9}
+\bibitem{source} 归档 Lean 源码. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/TmGoldbachReferenceTraceLimits/lean}{来源}.
+\bibitem{verification} 核验状态、冻结目标与源码指纹. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/TmGoldbachReferenceTraceLimits/evidence/verification.json}{来源}.
+\bibitem{task} 平台冻结题面. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-tm-goldbach16-blank-search}{来源}.
+\bibitem{input1} Dukedomlyx's 17-state reference machine. \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/18907f35d5d7f9b31c3ae4941987166c03a012dc}{来源}.
+\end{thebibliography}
+\end{document}

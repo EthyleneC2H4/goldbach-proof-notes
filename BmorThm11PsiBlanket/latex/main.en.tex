@@ -25,8 +25,13 @@ For the blanket problem with $3\le q\le10000$, Lean gives the tail $D<x/(840\log
 Subtract the logarithmic derivatives of the completed $L$-function at $2$ and $-1$ to cancel the Hadamard constant. The low-zero estimate weights each zero by $3/(2(|\rho|^2+2))$ and subtracts conductor-dependent contributions at $2,3,5$. Below height $16$, use $1/r\le1/16+2.91(3/2)/(r^2+2)$ to recover the weight needed in the explicit formula. The constant contribution cancels the boundary term from partial summation over high zeros.
 
 Choose smoothing width $\min(4\varphi(q)/\sqrt x,1/128)$ and certify the strict final comparison. \path{CombinedEstimate} joins its stronger tail with three finite inputs. The external medium-modulus run covers all 9895 moduli from $10^9$ to $8\cdot10^9$, then all 30,394,112 reduced classes through $1.7\cdot10^{12}$. \cite{source,provenance}
+
+\section{Connecting the analytic tail to the accepted upstream theorem}
+\path{JointMain.lean} supplies the half-plane input of the Poisson estimate and explicit formula using \path{LFunction_ne_zero_of_half_lt_re} from the platform's \path{Main}. Its theorem \path{large} gives $D(x;q,a)<x/(840\log x)$ for every reduced class with $3\le q\le10000$ and $x\ge640000000000$. The theorem \path{sharper} gives $D<x/(1240\log x)$ for $x\ge1700000000000$.
+
+For the blanket task, \path{medium_iff} shows that, given the small-modulus bound, the original statement is equivalent to testing $106\le q\le10000$ and $8\cdot10^9\le x<6.4\cdot10^{11}$. This partitions the original quantifiers into the proved tail, the small-modulus branch and the residual finite interval. The medium-modulus computation supplies external evidence. The entry \path{from_bounded} retains finite input hypotheses for a kernel certificate of the full result. \cite{update1,updref1}
 \section{Scope and verification}
-The analytic bound and the finite-to-infinite joins have Lean evidence. The numerical ranges have external integer checks. The combined $1/1240$ statement uses nonvanishing and the finite-input interfaces. \cite{provenance}
+The linked analytic tail has been recompiled with the reconstructed upstream dependency. The all-range blanket estimate also uses the small-modulus input and the remaining finite certificate. The archive records the external and kernel-checked scopes separately. \cite{provenance}
 The task statements are recorded in \cite{task1}.
 Related mathematical sources and upstream inputs are listed in \cite{ref1}.
 \section{Lean declarations and replay}
@@ -45,18 +50,6 @@ theorem broader_tail (h : Nonvanishing)
   have hy : 800000 <= Y := Real.le_sqrt_of_sq_le (by linarith)
   have hy' : 0 < Y := by linarith
   have hm : 1 <= m := by unfold m;exact_mod_cast (show 1 <= d.totient from Nat.totient_pos.mpr (by omega))
-  obtain <hw,hdelta',hw'> := width_size hd hy
-  have hcp : 0 < c := lt_of_lt_of_le (by norm_num) hw
-  have hdelta : 0 < delta := by unfold delta; positivity
-  have hY : (d:Real)<Real.sqrt x :=
-    lt_of_le_of_lt (show (d:Real) <= 10000 by exact_mod_cast hu) (by linarith)
-  have hp := priced hd hu (by linarith : 0 < x) (large_log (show 640000000000 <= x by linarith only [hx])) hy
-  have hv := (log_u_small hd hu).2
-  have hu' : Real.log (qmaxNat d:Real) <= 9.22 :=
-    (Real.log_le_log (by unfold qmaxNat;split <;> norm_cast <;> omega)
-      (show (qmaxNat d:Real) <= d by unfold qmaxNat;split <;> norm_cast <;> omega)).trans hv
-  have hb := bounds_uniform hw hw' hp (large_log (show 640000000000 <= x by linarith only [hx])) hdelta.le hdelta' hu' hv hm hy
-  have he' := g018_price_part2_norm_error_bound h hd ha (by linarith) hY hw
 -- ...
 \end{Verbatim}
 \par\medskip\noindent\href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm11PsiBlanket/lean/CombinedEstimate.lean#L142}{\path{joined}}
@@ -72,7 +65,7 @@ theorem joined (h : Nonvanishing) (v : FiniteInputs) : Strong := by
   refine (v.large q a x (by omega) hu ha hx (by linarith)).trans_lt ?_
   have hp : 0 < Real.log x := Real.log_pos (by linarith)
   field_simp
-  linarith
+-- ...
 \end{Verbatim}
 Recorded workspace checks
 \begin{itemize}
@@ -85,5 +78,7 @@ Recorded workspace checks
 \bibitem{provenance} Archive manifest, verification provenance, and SHA-256 fingerprints. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/proofs.json}{Source}.
 \bibitem{task1} Goldbach research desk. \href{https://www.goldbach.tech/api/v1/tasks/L-goldbach-bmor-thm1-1-psi-blanket}{Source}.
 \bibitem{ref1} Bennett, Martin, O'Bryant and Rechnitzer. \href{https://arxiv.org/abs/1802.00085}{Source}.
+\bibitem{update1} \path{checkpoints/main-link/lean/JointMain.lean}. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/blob/main/BmorThm11PsiBlanket/checkpoints/main-link/lean/JointMain.lean}{Source}.
+\bibitem{updref1} Main reconstruction package. \href{https://github.com/EthyleneC2H4/goldbach-proof-notes/tree/main/BklnwTable8RowBounds/checkpoints/main-link}{Source}.
 \end{thebibliography}
 \end{document}

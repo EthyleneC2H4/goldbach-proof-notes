@@ -118,6 +118,17 @@ def report():
    tail=merge(tail,y) if tail is not None else y
    if tail['end']==400*T:
     results[15]=tail;break
+ if 15 in results:
+  output17=None;starts=D/'joinAddF/end.txt'
+  for k in range(12):
+   r=D/'row17'/f'bin{k:02}/relative.txt'
+   if not r.exists():break
+   h,piece=combine(starts,r)
+   must(piece['start']==(400+400*k//12)*T and piece['end']==(400+400*(k+1)//12)*T,'bounds',k)
+   save(h,piece,D/f'joinNext{k:02}')
+   starts=D/f'joinNext{k:02}/end.txt'
+   output17=piece if output17 is None else merge(output17,piece)
+   if k==11:results[16]=output17
  must(sorted(results)==list(range(len(results)))and results,'noncontiguous')
  output=[take(z,rows,i)for i,z in sorted(results.items())]
  with (D/'enclosures.csv').open('w')as f:
@@ -126,5 +137,6 @@ def report():
   print(i,z['start'],z['end'],'inf',z['inf_lower_Q'],z['inf_upper_Q'],'sup',z['sup_lower_Q'],z['sup_upper_Q'])
  print('PASS',len(output),'of',len(rows),'rows','scale',Q,'through',output[-1]['end'])
  if 'full15' in sys.argv:must(len(output)>=15,'unfinished')
- if 'full16' in sys.argv:must(len(output)==16,'unfinished')
+ if 'full16' in sys.argv:must(len(output)>=16,'unfinished')
+ if 'full17' in sys.argv:must(len(output)==17,'unfinished')
 if __name__=='__main__':report()

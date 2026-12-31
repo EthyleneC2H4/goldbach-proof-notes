@@ -1,0 +1,7 @@
+{
+  "module": "Conjectures.Goldbach.PrimitiveGainDivisor",
+  "sha256": "09471c697af6cf2a9edeed7d607b3300baf537ae61288bdfc74abb5f8f991141",
+  "file": "lean/Conjectures/Goldbach/PrimitiveGainDivisor.lean",
+  "commit": "6d70ea769b2dc38a08574694bafdca40ffb976a6",
+  "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/6d70ea769b2dc38a08574694bafdca40ffb976a6/lean/Conjectures/Goldbach/PrimitiveGainDivisor.lean"
+}
